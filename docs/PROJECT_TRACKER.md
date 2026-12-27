@@ -7,7 +7,7 @@
 >
 **Working method:** treat this like a client engagement on a live system. Before each task, read the affected files; after each task, run `npm run build`, test the flow you touched, commit with a clear message, and log it below.
 
-**Owner:** Ship Crest Way · **Repo:** github.com/ojrandy/primeFreight · **Target:** shipcrestway.com on Hostinger (Node.js app)
+**Owner:** Ship Crest Way · **Repo:** github.com/webspectron/shipcrestway · **Target:** shipcrestway.com on Hostinger (Node.js app)
 **Status legend:** `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (see Needs owner)
 
 ---
@@ -115,7 +115,7 @@ Same setup (production build, compression on, Lighthouse 12.8.2). Main JS **707 
 - [x] 6.7 **Remove ALL demo data before launch (launch blocker).** No mock shipments, demo seed, fake timeline or demo map dot in the code; `SEED_DEMO_DATA` no longer does anything; the production database starts empty. `grep -rn "DEMO DATA" src server` returns nothing.
 
 ## Phase 7 — Deploy (DEPLOYMENT.md)
-- [x] 7.0 GitHub repo (`origin` = ojrandy/primeFreight).
+- [x] 7.0 GitHub repo (`origin` = webspectron/shipcrestway).
 - [ ] 7.1 Hostinger Node.js app connected to that repo (`main`); Node 22.x (≥ 22.5); install `npm install`, start `npm start`.
 - [ ] 7.2 Env vars: `NODE_ENV=production`, new `ADMIN_PASSWORD_HASH` + `SESSION_SECRET`, `DB_PATH` and `UPLOADS_DIR` outside the deploy folder (DEPLOYMENT §4).
 - [ ] 7.3 Domain `shipcrestway.com`, `www.` redirecting to the root; SSL on both, force HTTPS.
@@ -224,6 +224,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 - 2026-12-27 `brand:` rebrand to Ship Crest Way: new logo and icons from `images/Logo.png`, info@shipcrestway.com, shipcrestway.com, default database `shipcrestway.db`. Colours unchanged.
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-27 | **GitHub preparation** | Added README and stricter `.gitignore`; corrected the repo address. |
 | 2026-12-27 | **Delivery time in Edit Shipment** | Optional time field beside the delivery date; typed times are saved as "by 9:00 PM". |
 | 2026-12-27 | **Admin-to-track-page check** | Quote conversion, Edit Shipment delivery date and Scanner events run through the admin console on a scratch database. History table now shows each scan's customer-facing message (it was never displayed); the quote-conversion message no longer contains the quote ID. |
 | 2026-12-27 | **Tracking history table + WhatsApp** | Owner reference: scan history as a Date / Time / Location / Tracking event table on Track Result. WhatsApp number added to `brand.ts` (shows on Contact and Track Result). |

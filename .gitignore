@@ -5,3 +5,9 @@ dist-server/
 .env
 *.local
 .claude/
+.env.*
+!.env.example
+*.db
+*.db-*
+/uploads/
+*.log
