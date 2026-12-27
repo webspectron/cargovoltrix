@@ -224,7 +224,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 - 2026-12-27 `brand:` rebrand to Ship Crest Way: new logo and icons from `images/Logo.png`, info@shipcrestway.com, shipcrestway.com, default database `shipcrestway.db`. Colours unchanged.
 | Date | Task | Note |
 |---|---|---|
-| 2026-12-27 | **GitHub preparation** | Added README and stricter `.gitignore`; corrected the repo address. |
+| 2026-12-27 | **GitHub preparation** | Added README, CI workflow (install, build, test on Linux) and stricter `.gitignore`; corrected the repo address. |
 | 2026-12-27 | **Delivery time in Edit Shipment** | Optional time field beside the delivery date; typed times are saved as "by 9:00 PM". |
 | 2026-12-27 | **Admin-to-track-page check** | Quote conversion, Edit Shipment delivery date and Scanner events run through the admin console on a scratch database. History table now shows each scan's customer-facing message (it was never displayed); the quote-conversion message no longer contains the quote ID. |
 | 2026-12-27 | **Tracking history table + WhatsApp** | Owner reference: scan history as a Date / Time / Location / Tracking event table on Track Result. WhatsApp number added to `brand.ts` (shows on Contact and Track Result). |
