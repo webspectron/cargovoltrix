@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, ArrowRight, Save, Building, User, Package } from 'lucide-react';
 import { Shipment } from '../../types/shipment';
 import { resolveLocation } from '../../services/geocodingService';
+import { toDeliveryWindow } from '../../shared/deliveryTime';
 import { ShipmentImagesPanel } from './ShipmentImagesPanel';
 import { ShipmentPaymentPanel } from './ShipmentPaymentPanel';
 import './EditShipmentModal.css';
@@ -63,6 +64,9 @@ export const EditShipmentModal: React.FC<EditShipmentModalProps> = ({
     typeof shipment.estimatedDelivery === 'string'
       ? shipment.estimatedDelivery
       : ((shipment.estimatedDelivery as any)?.date || '')
+  );
+  const [estTime, setEstTime] = useState(
+    ((shipment as any).estimatedDeliveryDetail || (shipment.estimatedDelivery as any)?.timeWindow || '').replace(/^by\s+/i, '')
   );
 
   // Cargo-type-specific state — initialized from whatever is already persisted for this
@@ -172,6 +176,8 @@ export const EditShipmentModal: React.FC<EditShipmentModalProps> = ({
       totalPieces: parseInt(totalPieces, 10) || shipment.totalPieces || 1,
       // Left empty, the stored delivery date is kept (no invented placeholder date).
       estimatedDelivery: estDelivery.trim() || shipment.estimatedDelivery,
+      // Optional: clearing the box removes the time.
+      estimatedDeliveryDetail: toDeliveryWindow(estTime),
       origin: {
         city: senderCity.trim() || originGeo?.city || 'Origin',
         state: senderState.trim() || originGeo?.state || '',
@@ -548,13 +554,22 @@ export const EditShipmentModal: React.FC<EditShipmentModalProps> = ({
                   placeholder="e.g. Automotive components, Electronics"
                 />
               </div>
-              <div className="edit-field span-2">
-                <label>Estimated Delivery Schedule</label>
+              <div className="edit-field">
+                <label>Estimated Delivery Date</label>
                 <input
                   type="text"
                   value={estDelivery}
                   onChange={(e) => setEstDelivery(e.target.value)}
                   placeholder="e.g. Aug 28, 2026"
+                />
+              </div>
+              <div className="edit-field">
+                <label>Delivery Time (optional)</label>
+                <input
+                  type="text"
+                  value={estTime}
+                  onChange={(e) => setEstTime(e.target.value)}
+                  placeholder="e.g. 9:00 PM"
                 />
               </div>
             </div>

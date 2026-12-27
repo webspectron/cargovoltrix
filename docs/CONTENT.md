@@ -360,6 +360,7 @@ Replaces the hero banner, summary card and help banner. Layout follows the owner
 - Delivered line: `Your shipment was delivered in {city}. Signed by {masked name}.`
 - Card footer: `Tracking number` · `Need help with this shipment?` · `Contact Support`
 - Timeline stages: **Booked** (only before collection) · **Accepted** · **In transit** · **Preparing for delivery** · **Out for delivery** · **Delivered**
+- Admin Edit Shipment fields: `Estimated Delivery Date` · `Delivery Time (optional)`
 - Under the current stage: its latest scan only
 - History table: **Item tracking history** · columns `Date` · `Time` · `Location` · `Tracking event` · each scan's customer message shows under its event · `Times are local to each location.` · `Show more` / `Show less` (4 rows first) · `No scans recorded yet.`
 - Card link: `WhatsApp` (shown when a number is set)
