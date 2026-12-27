@@ -1,0 +1,484 @@
+/* Track Result: expected-delivery card, stage timeline and collapsible panels (CONTENT §6.9). */
+
+.ngf-tr-column {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* The advisory banners and panels keep their own look; only the column spacing is ours. */
+.ngf-tr-column > * {
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ngf-tr-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--ngf-primary-700);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Expected delivery card */
+.ngf-tr-card {
+  background: var(--ngf-accent-50);
+  border-left: 8px solid var(--ngf-accent-500);
+  padding: 1.5rem 1.5rem 1.25rem;
+  color: var(--ngf-primary-900);
+}
+
+.ngf-tr-card h1 {
+  margin: 0 0 1rem;
+  font-family: var(--ngf-font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ngf-primary-900);
+}
+
+.ngf-tr-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem 1.25rem;
+}
+
+.ngf-tr-weekday {
+  display: block;
+  font-family: var(--ngf-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.ngf-tr-dayline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ngf-tr-day {
+  font-family: var(--ngf-font-display);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ngf-tr-month {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ngf-tr-month span {
+  display: block;
+}
+
+.ngf-tr-time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--ngf-primary-300);
+}
+
+.ngf-tr-time small {
+  font-size: 1rem;
+  color: var(--ngf-primary-700);
+}
+
+.ngf-tr-time strong {
+  font-family: var(--ngf-font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.ngf-tr-date-text {
+  font-family: var(--ngf-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.ngf-tr-zone {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ngf-primary-600);
+}
+
+.ngf-tr-message {
+  margin: 1.1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ngf-tr-reason {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+  color: var(--ngf-accent-700);
+}
+
+.ngf-tr-card-foot {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ngf-primary-900);
+}
+
+.ngf-tr-number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.ngf-tr-number strong {
+  font-family: var(--ngf-font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.ngf-tr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--ngf-accent-600);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ngf-tr-help-title {
+  margin: 0.9rem 0 0.1rem;
+  font-weight: 800;
+}
+
+.ngf-tr-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+/* Stage timeline: newest at the bottom of the reached stages, unreached stages greyed above. */
+.ngf-tr-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.25rem;
+  scroll-margin-top: 6rem;
+}
+
+.ngf-tr-item {
+  position: relative;
+  padding: 0 0 1.4rem 2.5rem;
+}
+
+/* Rail segment running from this marker down to the next one. */
+.ngf-tr-item::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0.75rem;
+  bottom: -0.75rem;
+  width: 4px;
+  background: var(--ngf-primary-900);
+}
+
+.ngf-tr-item.upcoming::before {
+  background: var(--ngf-primary-300);
+}
+
+.ngf-tr-item:last-child::before {
+  display: none;
+}
+
+.ngf-tr-dot {
+  position: absolute;
+  left: 3px;
+  top: 0.3rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ngf-primary-900);
+}
+
+.ngf-tr-item.upcoming .ngf-tr-dot {
+  background: var(--ngf-primary-400);
+}
+
+.ngf-tr-item.current > .ngf-tr-dot {
+  left: -1px;
+  top: 2.05rem;
+  width: 18px;
+  height: 18px;
+}
+
+.ngf-tr-stage-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ngf-primary-500);
+}
+
+.ngf-tr-item.done .ngf-tr-stage-name {
+  color: var(--ngf-primary-900);
+}
+
+.ngf-tr-item.current > .ngf-tr-stage-name {
+  font-family: var(--ngf-font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--ngf-accent-500);
+}
+
+.ngf-tr-scan {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ngf-tr-scan + .ngf-tr-scan {
+  position: relative;
+  margin-top: 1.25rem;
+}
+
+/* Small marker beside each earlier scan in the same stage. */
+.ngf-tr-scan + .ngf-tr-scan::before {
+  content: '';
+  position: absolute;
+  left: calc(-2.5rem + 3px);
+  top: 0.35rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ngf-primary-900);
+}
+
+.ngf-tr-scan strong {
+  display: block;
+  font-weight: 800;
+  color: var(--ngf-primary-900);
+}
+
+.ngf-tr-scan span {
+  display: block;
+  color: var(--ngf-primary-600);
+}
+
+/* Collapsible panels */
+.ngf-tr-panels {
+  border-top: 1px solid var(--ngf-primary-300);
+}
+
+.ngf-tr-panel {
+  border-bottom: 1px solid var(--ngf-primary-300);
+}
+
+.ngf-tr-panel-head {
+  margin: 0;
+}
+
+.ngf-tr-panel-head button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ngf-primary-900);
+  font-family: var(--ngf-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ngf-tr-panel-head svg {
+  flex: none;
+  color: var(--ngf-accent-500);
+  transition: transform 0.2s ease;
+}
+
+.ngf-tr-panel-head button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.ngf-tr-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+}
+
+/* The column is narrow at every screen size, so two-column blocks inside it stack early. */
+.ngf-tr-panel-body .parties-two-col-layout {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.ngf-tr-barcode {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  background: var(--ngf-white);
+  overflow-x: auto;
+}
+
+.ngf-tr-barcode svg {
+  max-width: 100%;
+}
+
+.ngf-tr-back:focus-visible,
+.ngf-tr-link:focus-visible,
+.ngf-tr-panel-head button:focus-visible {
+  outline: 2px solid var(--ngf-color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .ngf-tr-card {
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .ngf-tr-day {
+    font-size: 3.5rem;
+  }
+
+  /* "at 12:18 PM UTC+1" is too long to sit beside the date on a phone. */
+  .ngf-tr-card.delivered .ngf-tr-time {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngf-tr-panel-head svg {
+    transition: none;
+  }
+}
+
+/* The payment accounts follow the column's width, not the screen's. */
+.ngf-tr-column .ngf-pay-methods-list:not(.is-accordion) {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Item tracking history table */
+.ngf-tr-history {
+  background: var(--ngf-white);
+  padding: 1.25rem 1rem 0.75rem;
+  scroll-margin-top: 6rem;
+}
+
+.ngf-tr-history h2 {
+  margin: 0 0 1rem;
+  font-family: var(--ngf-font-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--ngf-primary-800);
+}
+
+.ngf-tr-history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+  color: var(--ngf-primary-900);
+}
+
+.ngf-tr-history th {
+  padding: 0.75rem 0.75rem;
+  background: var(--ngf-primary-100);
+  font-weight: 700;
+  text-align: left;
+}
+
+.ngf-tr-history td {
+  padding: 1.1rem 0.75rem;
+  vertical-align: top;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Date and time stay on one line where there is room. */
+.ngf-tr-history td:nth-child(-n + 2) {
+  white-space: nowrap;
+}
+
+.ngf-tr-history-message {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ngf-primary-600);
+}
+
+.ngf-tr-history tbody tr:nth-child(even) {
+  background: var(--ngf-primary-100);
+}
+
+.ngf-tr-history-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+.ngf-tr-history-foot .ngf-tr-link {
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.ngf-tr-history-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ngf-primary-600);
+}
+
+@media (max-width: 480px) {
+  .ngf-tr-history {
+    padding: 1rem 0.5rem 0.5rem;
+  }
+
+  .ngf-tr-history h2 {
+    font-size: 1.4rem;
+  }
+
+  .ngf-tr-history table {
+    font-size: 0.76rem;
+  }
+
+  .ngf-tr-history th,
+  .ngf-tr-history td {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    overflow-wrap: break-word;
+  }
+
+  /* "27 Dec" on one line, the year on the next. */
+  .ngf-tr-history td:first-child {
+    white-space: normal;
+    min-width: 3.6rem;
+  }
+}

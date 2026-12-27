@@ -1,0 +1,42 @@
+/* Scroll motion (useReveal). Opacity and transform only. */
+.ngf-app-shell {
+  overflow-x: clip; /* side entrances never cause sideways scrolling */
+}
+
+[data-reveal='pending'] {
+  opacity: 0;
+}
+
+[data-reveal='in'] {
+  animation: ngf-reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--reveal-i, 0) * 110ms);
+}
+
+[data-reveal='in'][data-from='left'] {
+  animation-name: ngf-reveal-left;
+}
+
+[data-reveal='in'][data-from='right'] {
+  animation-name: ngf-reveal-right;
+}
+
+@keyframes ngf-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0);
+  }
+}
+
+@keyframes ngf-reveal-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-80px, 0, 0);
+  }
+}
+
+@keyframes ngf-reveal-right {
+  from {
+    opacity: 0;
+    transform: translate3d(80px, 0, 0);
+  }
+}
