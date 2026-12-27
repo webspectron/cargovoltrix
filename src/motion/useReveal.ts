@@ -8,6 +8,8 @@ const TARGETS = [
   '.about-text-content', '.service-card', '.industry-tabs-bar', '.hubs-preview-grid > *', '.trust-pillar-card',
   '.barcode-text-col', '.barcode-visual-col', '.commitment-card', '.mode-card', '.callback-inner', '.faq-item-card',
   '.ngf-pro-footer-wrapper [class*="-col"]',
+  // Only when it's below the fold (phones and tablets); on desktop the slider moves it.
+  '.corp-hero-service-showcase',
   // About
   '.about-story-grid > *', '.about-stat-card', '.division-card', '.about-pillars-grid > *', '.timeline-cards-grid > *',
   '.compliance-badges-grid > *', '.about-cta-card',
@@ -22,6 +24,7 @@ const TARGETS = [
 
 /** Which side an element comes from: its side of the screen, or alternating when cards are stacked. */
 function direction(el: HTMLElement, index: number, count: number): 'left' | 'right' | 'up' {
+  if (el.classList.contains('corp-hero-service-showcase')) return 'left';
   const { left, width } = el.getBoundingClientRect();
   if (width > window.innerWidth * 0.7) {
     if (window.innerWidth >= 768 || count < 2) return 'up';

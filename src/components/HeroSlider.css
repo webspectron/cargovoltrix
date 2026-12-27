@@ -152,7 +152,7 @@
    instead of a narrow slice stretched behind everything. */
 @media (max-width: 1024px) {
   .corp-hero-section {
-    --hero-photo-h: min(62.5vw, 520px);
+    --hero-photo-h: min(62.5vw, 40vh, 420px);
     display: block;
     padding-top: 0;
   }
@@ -168,7 +168,7 @@
   }
 
   .corp-hero-section .corp-hero-inner {
-    padding-top: calc(var(--hero-photo-h) + 0.5rem);
+    padding-top: calc(var(--hero-photo-h) - 3rem);
   }
 }
 
