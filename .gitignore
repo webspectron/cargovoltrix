@@ -11,3 +11,7 @@ dist-server/
 *.db-*
 /uploads/
 *.log
+
+# Image originals: kept on the owner's machine for scripts/optimize-images.mjs, not deployed
+/images/**/*.jpg
+/images/**/*.png

@@ -171,23 +171,23 @@ async function buildBrand() {
 // veltrix/* are Pexels photos (see images/veltrix/SOURCES.md); each slot has its own photo.
 // Outputs stay capped at STEP_WIDTHS / CARD_STEP_SIZES.
 const PHOTOS = [
-  { name: 'hero-home', src: 'veltrix/hero-home.jpg', kind: 'hero', aspect: 16 / 9, quality: { webp: 68, jpeg: 70 } },
-  { name: 'hero-home-mobile', src: 'veltrix/hero-home-mobile.jpg', kind: 'hero', aspect: 9 / 16, maxWidth: 1290, quality: { webp: 66, jpeg: 68 } },
-  { name: 'track-hero', src: 'veltrix/track-hero.jpg', kind: 'hero', aspect: 2 / 1 },
-  { name: 'locations-hero', src: 'veltrix/locations-hero.jpg', kind: 'hero', aspect: 2 / 1 },
+  { name: 'hero-home', src: 'veltrix/hero-home.jpg', kind: 'hero', aspect: 16 / 9, quality: { webp: 58, jpeg: 62 } },
+  { name: 'hero-home-mobile', src: 'veltrix/hero-home-mobile.jpg', kind: 'hero', aspect: 9 / 16, maxWidth: 1290, quality: { webp: 58, jpeg: 62 } },
+  { name: 'track-hero', src: 'veltrix/track-hero.jpg', kind: 'hero', aspect: 2 / 1, quality: { webp: 58, jpeg: 62 } },
+  { name: 'locations-hero', src: 'veltrix/locations-hero.jpg', kind: 'hero', aspect: 2 / 1, quality: { webp: 58, jpeg: 62 } },
   { name: 'callback-banner', src: 'veltrix/callback-banner.jpg', kind: 'hero', aspect: 3 / 1, quality: { webp: 66, jpeg: 70 } },
-  { name: 'services-hero', src: 'veltrix/services-hero.jpg', kind: 'hero', aspect: 12 / 5 },
-  { name: 'about-hero', src: 'veltrix/about-hero.jpg', kind: 'hero', aspect: 12 / 5 },
+  { name: 'services-hero', src: 'veltrix/services-hero.jpg', kind: 'hero', aspect: 12 / 5, quality: { webp: 58, jpeg: 62 } },
+  { name: 'about-hero', src: 'veltrix/about-hero.jpg', kind: 'hero', aspect: 12 / 5, quality: { webp: 58, jpeg: 62 } },
   { name: 'about-compliance', src: 'veltrix/about-compliance.jpg', kind: 'hero', aspect: 3 / 1 },
   // CSS background heroes (ShipPage.css and friends) reference the 1024 and 1600 widths.
   { name: 'ship-hero', src: 'veltrix/ship-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
-  { name: 'quote-result-hero', src: 'veltrix/quote-result-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'quote-result-hero', src: 'veltrix/quote-result-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 58, jpeg: 62 } },
   { name: 'quote-hero', src: 'veltrix/quote-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
   { name: 'contact-hero', src: 'veltrix/contact-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
   { name: 'help-hero', src: 'veltrix/help-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
   { name: 'legal-hero', src: 'veltrix/legal-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
   { name: 'service-priority-express', src: 'veltrix/service-priority-express.jpg', kind: 'card' },
-  { name: 'service-freight-linehaul', src: 'veltrix/service-freight-linehaul.jpg', kind: 'card' },
+  { name: 'service-freight-linehaul', src: 'veltrix/service-freight-linehaul.jpg', kind: 'card', quality: { webp: 58, jpeg: 62 } },
   { name: 'service-vehicle-transport', src: 'veltrix/service-vehicle-transport.jpg', kind: 'card', crop: { left: 1240, top: 440, width: 900, height: 900 } },
   { name: 'service-secure-vault', src: 'veltrix/service-secure-vault.jpg', kind: 'card', crop: { left: 0, top: 250, width: 2400, height: 2400 } },
   { name: 'industry-healthcare', src: 'veltrix/industry-healthcare.jpg', kind: 'card' },
@@ -226,7 +226,7 @@ async function buildPhotos(list = PHOTOS) {
       const base = Math.min(CARD_SIZE, maxSquare);
       const sizes = [base, ...CARD_STEP_SIZES.filter(s => s <= maxSquare)];
       for (const s of sizes) {
-        await writeVariants(factory, p.name, s, s);
+        await writeVariants(factory, p.name, s, s, p.position, p.quality);
         variants.push(s);
       }
       manifest[p.name] = { width: base, height: base, widths: variants };

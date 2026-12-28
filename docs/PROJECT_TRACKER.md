@@ -141,6 +141,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 
 | # | Item | Needed for |
 |---|---|---|
+| 64 | **Confirm the host before deploying.** DEPLOYMENT describes Hostinger (§1–3) and also GreenGeeks cPanel "in use" (§3a), whose paths are `primeFreight` / `primeFreight-data`, which look like another site's. Confirm this site's own folder, database and uploads paths. | 7 |
 | 55 | **Launch inputs:** Hostinger app and DNS access; the info@cargoveltrix.com mailbox (7.4). | 7 |
 | 62 | **Reviews:** approve the page design and CONTENT §14 copy. | R.6 |
 | 2 | **Phone number(s) + WhatsApp number.** `PHONE` and `WHATSAPP` in `brand.ts` are empty, so the UI hides them. Never invent them (PROMPTS.md Prompt O). | 1.1, 3.1, 3.10 |
@@ -227,6 +228,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 ## Change log
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-28 | `chore:` deploy clean-up | Fixed a corrupted checksum in `package-lock.json` (the rebrand's prefix replace hit it, so every fresh install failed). Patched vulnerable packages, recompressed large photos, removed old screenshots and an unused image size, and stopped tracking image originals (still on the owner's machine and in git history). Clean production install and smoke test passed. |
 | 2026-12-28 | `content:` card photos | Replaced six non-logistics card photos (vehicle transport, secure cargo, healthcare, technology, automotive, e-commerce) with freight photos from Pexels, with new alt text. |
 | 2026-12-28 | `brand:` inner page layouts | Diagonal-split banners and new desktop layouts on every inner page; About and Services sections reordered (`src/styles/veltrix-pages.css`). |
 | 2026-12-28 | `brand:` Cargo Veltrix | New name, domain, email, logo, palette, fonts, `CV` prefix, `cv` code prefix, database `cargoveltrix.db`, new photos, rewritten copy, restructured home page and new motion. WhatsApp number and live-chat key cleared. |
