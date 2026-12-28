@@ -24,7 +24,7 @@ import { messagesRouter } from './routes/messages.js';
 import { reviewsRouter } from './routes/reviews.js';
 import { mediaRouter } from './routes/media.js';
 import { seoRouter } from './seo.js';
-import { ADMIN_PATH, COMPANY } from '../src/config/brand.js';
+import { ADMIN_PATH, COMPANY, SITE_URL } from '../src/config/brand.js';
 import { requireAdminAuth, SESSION_COOKIE } from './middleware/auth.js';
 
 dotenv.config(); // reload trigger for tsx watch after .env changes
@@ -70,6 +70,14 @@ app.use(helmet({
 // and this process is slow, and sending the ~700 KB main bundle uncompressed made first visits
 // take 30–70 s. Responses that already carry a Content-Encoding (e.g. proxied ones) are left alone.
 app.use(compression());
+
+// One host only: www is sent to SITE_URL with the same path and query, so the admin session cookie
+// and the canonical URLs stay on a single address. 308 for other methods keeps the method and body.
+const WWW_HOST = `www.${new URL(SITE_URL).hostname}`;
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (req.hostname?.toLowerCase() !== WWW_HOST) return next();
+  res.redirect(req.method === 'GET' || req.method === 'HEAD' ? 301 : 308, `${SITE_URL}${req.originalUrl}`);
+});
 
 // robots.txt, sitemap.xml and the admin-path noindex header, before anything else.
 app.use(seoRouter);
