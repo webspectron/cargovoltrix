@@ -227,6 +227,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 ## Change log
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-28 | `content:` card photos | Replaced six non-logistics card photos (vehicle transport, secure cargo, healthcare, technology, automotive, e-commerce) with freight photos from Pexels, with new alt text. |
 | 2026-12-28 | `brand:` inner page layouts | Diagonal-split banners and new desktop layouts on every inner page; About and Services sections reordered (`src/styles/veltrix-pages.css`). |
 | 2026-12-28 | `brand:` Cargo Veltrix | New name, domain, email, logo, palette, fonts, `CV` prefix, `cv` code prefix, database `cargoveltrix.db`, new photos, rewritten copy, restructured home page and new motion. WhatsApp number and live-chat key cleared. |
 

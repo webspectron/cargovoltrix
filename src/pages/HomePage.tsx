@@ -64,14 +64,14 @@ const SERVICES: { title: string; body: string; cta: string; image: SiteImageName
     body: 'From a single motorcycle to a whole fleet, shipped by RoRo, container or covered transporter with the export paperwork done for you.',
     cta: 'See Vehicle Logistics',
     image: 'service-vehicle-transport',
-    alt: 'A car raised on a workshop lift while being checked'
+    alt: 'A car transporter trailer loaded with cars beside a road'
   },
   {
     title: 'High-Security Cargo',
     body: 'Numbered seals and named hand-offs protect valuables, confidential files, medicines and premium electronics from door to door.',
     cta: 'See High-Security',
     image: 'service-secure-vault',
-    alt: 'A row of locked security vault cabinets'
+    alt: 'A padlocked latch on a yellow cargo door'
   }
 ];
 
@@ -83,7 +83,7 @@ const INDUSTRIES: { id: IndustryTab; icon: React.ReactNode; title: string; body:
     body: 'Keep assembly lines fed and showrooms stocked, from a single component to finished cars.',
     bullets: ['Line-side parts express', 'Vehicle export & import documentation', 'Enclosed and container shipping'],
     image: 'industry-automotive',
-    alt: 'Robotic arms assembling a car on a production line'
+    alt: 'Rows of new vehicles waiting for shipment at a port terminal'
   },
   {
     id: 'medical',
@@ -92,7 +92,7 @@ const INDUSTRIES: { id: IndustryTab; icon: React.ReactNode; title: string; body:
     body: 'Traceable, carefully handled movement for devices, medicines and laboratory samples.',
     bullets: ['Temperature-sensitive handling (on request)', 'Sealed chain of custody', 'Priority customs lodgement'],
     image: 'industry-healthcare',
-    alt: 'A laboratory worker handling sample vials'
+    alt: 'A courier holding a box labelled for medical delivery'
   },
   {
     id: 'ecommerce',
@@ -101,7 +101,7 @@ const INDUSTRIES: { id: IndustryTab; icon: React.ReactNode; title: string; body:
     body: 'International orders, restocking runs and returns for online sellers and retailers.',
     bullets: ['Multi-piece shipments under one ID', 'Scheduled consolidations', 'Simple returns with linked tracking'],
     image: 'industry-ecommerce',
-    alt: 'A courier handing flat parcel boxes to a customer'
+    alt: 'Couriers loading parcel boxes into a delivery van'
   },
   {
     id: 'tech',
@@ -110,7 +110,7 @@ const INDUSTRIES: { id: IndustryTab; icon: React.ReactNode; title: string; body:
     body: 'Servers, boards and devices carried under tight security, with insurance available when you ask.',
     bullets: ['Secure vault option', 'Anti-static, protected packing guidance', 'Signature-only release'],
     image: 'industry-technology',
-    alt: 'A technician working on a circuit board'
+    alt: 'A warehouse worker handling a parcel marked fragile'
   }
 ];
 

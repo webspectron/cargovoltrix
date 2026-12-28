@@ -22,13 +22,16 @@ by the people shown. `scripts/optimize-images.mjs` crops and resizes them into `
 | legal-hero.jpg | https://www.pexels.com/photo/1427541/ |
 | service-priority-express.jpg | https://www.pexels.com/photo/4391478/ |
 | service-freight-linehaul.jpg | https://www.pexels.com/photo/1554646/ |
-| service-vehicle-transport.jpg | https://www.pexels.com/photo/4489702/ |
-| service-secure-vault.jpg | https://www.pexels.com/photo/8466227/ |
-| industry-healthcare.jpg | https://www.pexels.com/photo/9408640/ |
-| industry-technology.jpg | https://www.pexels.com/photo/3825581/ |
-| industry-automotive.jpg | https://www.pexels.com/photo/19233057/ |
-| industry-ecommerce.jpg | https://www.pexels.com/photo/4393426/ |
+| service-vehicle-transport.jpg | https://www.pexels.com/photo/34539243/ |
+| service-secure-vault.jpg | https://www.pexels.com/photo/41545745/ |
+| industry-healthcare.jpg | https://www.pexels.com/photo/7363162/ |
+| industry-technology.jpg | https://www.pexels.com/photo/6170410/ |
+| industry-automotive.jpg | https://www.pexels.com/photo/28966572/ |
+| industry-ecommerce.jpg | https://www.pexels.com/photo/6169668/ |
 | track-result-vehicle.jpg | https://www.pexels.com/photo/93398/ |
 | about-operations.jpg | https://www.pexels.com/photo/4483942/ |
 | about-story.jpg | https://www.pexels.com/photo/4484078/ |
 | about-team.jpg | https://www.pexels.com/photo/4484155/ |
+
+Six card photos (vehicle transport, secure vault and the four industries) were replaced on 2026-12-28. Edit made: the
+operator name on the trailer in service-vehicle-transport.jpg was painted out.

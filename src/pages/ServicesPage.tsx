@@ -127,7 +127,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Controlled hand-offs, priority customs lodgement and temperature-sensitive handling on request.',
     bullets: ['Temperature-sensitive handling (on request)', 'Sealed chain of custody', 'Priority customs lodgement'],
     image: 'industry-healthcare',
-    alt: 'A laboratory worker handling sample vials'
+    alt: 'A courier holding a box labelled for medical delivery'
   },
   {
     id: 'technology',
@@ -136,7 +136,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Secure vault options, protected packing guidance and signature-only release.',
     bullets: ['Secure vault option', 'Anti-static, protected packing guidance', 'Signature-only release'],
     image: 'industry-technology',
-    alt: 'A technician working on a circuit board'
+    alt: 'A warehouse worker handling a parcel marked fragile'
   },
   {
     id: 'automotive',
@@ -145,7 +145,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Parts express to keep lines moving, plus complete vehicle shipping.',
     bullets: ['Line-side parts express', 'Vehicle export & import documentation', 'Enclosed and container shipping'],
     image: 'industry-automotive',
-    alt: 'Robotic arms assembling a car on a production line'
+    alt: 'Rows of new vehicles waiting for shipment at a port terminal'
   },
   {
     id: 'commercial',
@@ -154,7 +154,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Scheduled consolidations, cross-border e-commerce and linked returns.',
     bullets: ['Multi-piece shipments under one ID', 'Scheduled consolidations', 'Simple returns with linked tracking'],
     image: 'industry-ecommerce',
-    alt: 'A courier handing flat parcel boxes to a customer'
+    alt: 'Couriers loading parcel boxes into a delivery van'
   }
 ];
 

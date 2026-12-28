@@ -591,12 +591,12 @@ No photo shows the Cargo Veltrix name or any other company's branding, so the al
 | locations-hero | images/free-stock/locations-hero.jpg | A cargo ship in harbour at dusk |
 | service-priority-express | images/free-stock/service-priority-express.jpg | A courier stacking boxes beside a delivery van |
 | service-freight-linehaul | images/free-stock/service-freight-linehaul.jpg | A container ship being loaded by cranes, seen from above |
-| service-vehicle-transport | images/free-cc0/service-vehicle-transport.webp | A car raised on a workshop lift while being checked |
-| service-secure-vault | images/free-cc0/service-secure-vault.webp | A row of locked security vault cabinets |
-| industry-healthcare | images/free-stock/industry-healthcare.jpg | A laboratory worker handling sample vials |
-| industry-technology | images/free-cc0/industry-technology.webp | A technician working on a circuit board |
-| industry-automotive | images/free-stock/industry-automotive.jpg | Robotic arms assembling a car on a production line |
-| industry-ecommerce | images/free-stock/industry-ecommerce.jpg | A courier handing flat parcel boxes to a customer |
+| service-vehicle-transport | images/veltrix/service-vehicle-transport.jpg | A car transporter trailer loaded with cars beside a road |
+| service-secure-vault | images/veltrix/service-secure-vault.jpg | A padlocked latch on a yellow cargo door |
+| industry-healthcare | images/veltrix/industry-healthcare.jpg | A courier holding a box labelled for medical delivery |
+| industry-technology | images/veltrix/industry-technology.jpg | A warehouse worker handling a parcel marked fragile |
+| industry-automotive | images/veltrix/industry-automotive.jpg | Rows of new vehicles waiting for shipment at a port terminal |
+| industry-ecommerce | images/veltrix/industry-ecommerce.jpg | Couriers loading parcel boxes into a delivery van |
 | track-result-vehicle | images/free-stock/track-result-vehicle.jpg | Lorry travelling along a highway beneath mountains at dusk |
 | about-operations | images/free-pexels/about-operations.jpg (Home only) | A warehouse worker scanning stock while holding a tablet |
 | about-team | images/free-pexels/about-team.jpg (cropped) | A warehouse coordinator checking a tablet |
