@@ -3,32 +3,32 @@
    Zero Freight/Train/Ship · 24/7 Dispatch Desk · Mobile-First
    ============================================================ */
 
-.ngf-page-legal {
+.cv-page-legal {
   display: flex;
   flex-direction: column;
   width: 100%;
   padding-bottom: 6rem;
   background-color: #f8fafc;
-  color: var(--ngf-ink-900);
+  color: var(--cv-ink-900);
 }
 
 /* ============================================================
    1. CINEMATIC HERO SECTION
    ============================================================ */
-.ngf-legal-hero {
+.cv-legal-hero {
   position: relative;
   /* Self-hosted copy of the Unsplash photo: 1600 here, 1024 on phones. */
   background-image: url('/images/site/legal-hero-1600.jpg');
   background-image: image-set(url('/images/site/legal-hero-1600.webp') type('image/webp'), url('/images/site/legal-hero-1600.jpg') type('image/jpeg'));
   background-size: cover;
   background-position: center 30%;
-  color: var(--ngf-white);
+  color: var(--cv-white);
   padding: 5.5rem 0 6rem;
   overflow: hidden;
 }
 
 @media (max-width: 767px) {
-  .ngf-legal-hero {
+  .cv-legal-hero {
     background-image: url('/images/site/legal-hero-1024.jpg');
     background-image: image-set(url('/images/site/legal-hero-1024.webp') type('image/webp'), url('/images/site/legal-hero-1024.jpg') type('image/jpeg'));
   }
@@ -39,8 +39,8 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(var(--ngf-ink-rgb), 0.88) 0%,
-    rgba(var(--ngf-ink-rgb), 0.58) 50%,
+    rgba(var(--cv-ink-rgb), 0.88) 0%,
+    rgba(var(--cv-ink-rgb), 0.58) 50%,
     rgba(15, 34, 56, 0.22) 100%
   );
   z-index: 1;
@@ -56,9 +56,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(var(--ngf-accent-rgb), 0.15);
-  color: var(--ngf-accent-400);
-  border: 1px solid rgba(var(--ngf-accent-rgb), 0.35);
+  background: rgba(var(--cv-accent-rgb), 0.15);
+  color: var(--cv-accent-400);
+  border: 1px solid rgba(var(--cv-accent-rgb), 0.35);
   padding: 0.375rem 0.875rem;
   border-radius: 9999px;
   font-size: 0.75rem;
@@ -71,22 +71,22 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--ngf-accent-500);
+  background-color: var(--cv-accent-500);
   animation: pulse-dot 2s infinite ease-in-out;
 }
 
 .legal-hero-title {
-  font-family: var(--ngf-font-display);
+  font-family: var(--cv-font-display);
   font-size: 3.25rem;
   font-weight: 800;
-  color: var(--ngf-white);
+  color: var(--cv-white);
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
 }
 
 .legal-highlight-accent {
-  color: var(--ngf-accent-500);
+  color: var(--cv-accent-500);
   font-weight: 800;
 }
 
@@ -100,7 +100,7 @@
 /* ============================================================
    2. CONTENT WRAPPER & SIDEBAR
    ============================================================ */
-.ngf-legal-content-wrap {
+.cv-legal-content-wrap {
   display: grid;
   grid-template-columns: 280px 1fr;
   gap: 2.5rem;
@@ -109,9 +109,9 @@
 }
 
 .legal-sidebar-card {
-  background: var(--ngf-white);
-  border: 1.5px solid var(--ngf-slate-200);
-  border-radius: var(--ngf-radius-xl);
+  background: var(--cv-white);
+  border: 1.5px solid var(--cv-slate-200);
+  border-radius: var(--cv-radius-xl);
   padding: 1.5rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   position: sticky;
@@ -122,7 +122,7 @@
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--ngf-slate-400);
+  color: var(--cv-slate-400);
   margin-bottom: 1rem;
   text-transform: uppercase;
 }
@@ -138,39 +138,39 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.8125rem 1rem;
-  border-radius: var(--ngf-radius-md);
+  border-radius: var(--cv-radius-md);
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--ngf-slate-600);
+  color: var(--cv-slate-600);
   text-align: left;
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: var(--ngf-transition);
+  transition: var(--cv-transition);
 }
 
 .legal-nav-btn:hover {
   background: #f1f5f9;
-  color: var(--ngf-ink-900);
+  color: var(--cv-ink-900);
 }
 
 .legal-nav-btn.active {
-  background: var(--ngf-accent-50);
-  color: var(--ngf-accent-500);
-  border-left: 3px solid var(--ngf-accent-500);
+  background: var(--cv-accent-50);
+  color: var(--cv-accent-500);
+  border-left: 3px solid var(--cv-accent-500);
 }
 
 /* Main Document Body */
-.ngf-legal-document {
-  background: var(--ngf-white);
-  border: 1.5px solid var(--ngf-slate-200);
-  border-radius: var(--ngf-radius-2xl);
+.cv-legal-document {
+  background: var(--cv-white);
+  border: 1.5px solid var(--cv-slate-200);
+  border-radius: var(--cv-radius-2xl);
   padding: 3rem 2.75rem;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
 }
 
 .legal-doc-header {
-  border-bottom: 1.5px solid var(--ngf-slate-100);
+  border-bottom: 1.5px solid var(--cv-slate-100);
   padding-bottom: 1.75rem;
   margin-bottom: 2.25rem;
 }
@@ -178,17 +178,17 @@
 .doc-type-tag {
   font-size: 0.6875rem;
   font-weight: 800;
-  color: var(--ngf-accent-500);
+  color: var(--cv-accent-500);
   letter-spacing: 0.08em;
   display: block;
   margin-bottom: 0.5rem;
 }
 
 .legal-doc-header h2 {
-  font-family: var(--ngf-font-display);
+  font-family: var(--cv-font-display);
   font-size: 2rem;
   font-weight: 800;
-  color: var(--ngf-ink-900);
+  color: var(--cv-ink-900);
   margin-bottom: 0.75rem;
 }
 
@@ -197,7 +197,7 @@
   align-items: center;
   gap: 0.75rem;
   font-size: 0.8125rem;
-  color: var(--ngf-slate-500);
+  color: var(--cv-slate-500);
   flex-wrap: wrap;
 }
 
@@ -211,12 +211,12 @@
   font-size: 1.25rem;
   font-weight: 800;
   margin-bottom: 0.75rem;
-  color: var(--ngf-ink-900);
+  color: var(--cv-ink-900);
 }
 
 .legal-section p {
   font-size: 0.9375rem;
-  color: var(--ngf-slate-600);
+  color: var(--cv-slate-600);
   line-height: 1.75;
   margin: 0;
 }
@@ -234,7 +234,7 @@
   flex-direction: column;
   gap: 0.375rem;
   font-size: 0.9375rem;
-  color: var(--ngf-slate-600);
+  color: var(--cv-slate-600);
   line-height: 1.65;
 }
 
@@ -242,7 +242,7 @@
    RESPONSIVE DESIGN & MOBILE BREAKPOINTS
    ============================================================ */
 @media (max-width: 900px) {
-  .ngf-legal-hero {
+  .cv-legal-hero {
     padding: 3.5rem 0 3rem;
   }
   .legal-hero-title {
@@ -252,7 +252,7 @@
   .legal-hero-lead {
     font-size: 1rem;
   }
-  .ngf-legal-content-wrap {
+  .cv-legal-content-wrap {
     /* minmax(0, …): a plain 1fr column grows to fit the tab row, pushing the page sideways. */
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
@@ -274,15 +274,15 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.8125rem;
     border-left: none;
-    border-radius: var(--ngf-radius-md);
+    border-radius: var(--cv-radius-md);
   }
   .legal-nav-btn.active {
     border-left: none;
-    border-bottom: 2px solid var(--ngf-accent-500);
+    border-bottom: 2px solid var(--cv-accent-500);
   }
-  .ngf-legal-document {
+  .cv-legal-document {
     padding: 1.75rem 1.25rem;
-    border-radius: var(--ngf-radius-xl);
+    border-radius: var(--cv-radius-xl);
   }
   .legal-doc-header h2 {
     font-size: 1.5rem;

@@ -69,19 +69,19 @@ const AddressFields: React.FC<AddressFieldsProps> = (f) => (
   <>
     <div className="form-group">
       <label htmlFor={`${f.idPrefix}-country`}>Country *</label>
-      <CountrySelect id={`${f.idPrefix}-country`} value={f.country} onChange={f.onCountry} className="ngf-input" required />
+      <CountrySelect id={`${f.idPrefix}-country`} value={f.country} onChange={f.onCountry} className="cv-input" required />
     </div>
     <div className="form-group">
       <label htmlFor={`${f.idPrefix}-city`}>City *</label>
-      <input id={`${f.idPrefix}-city`} type="text" required value={f.city} onChange={(e) => f.onCity(e.target.value)} className="ngf-input" placeholder={f.cityPlaceholder} />
+      <input id={`${f.idPrefix}-city`} type="text" required value={f.city} onChange={(e) => f.onCity(e.target.value)} className="cv-input" placeholder={f.cityPlaceholder} />
     </div>
     <div className="form-group">
-      <label htmlFor={`${f.idPrefix}-region`}>{regionLabel(f.country)} <span className="ngf-field-optional">(optional)</span></label>
-      <input id={`${f.idPrefix}-region`} type="text" value={f.region} onChange={(e) => f.onRegion(e.target.value)} className="ngf-input" />
+      <label htmlFor={`${f.idPrefix}-region`}>{regionLabel(f.country)} <span className="cv-field-optional">(optional)</span></label>
+      <input id={`${f.idPrefix}-region`} type="text" value={f.region} onChange={(e) => f.onRegion(e.target.value)} className="cv-input" />
     </div>
     <div className="form-group">
-      <label htmlFor={`${f.idPrefix}-postcode`}>{postcodeLabel(f.country)} <span className="ngf-field-optional">(optional)</span></label>
-      <input id={`${f.idPrefix}-postcode`} type="text" value={f.postcode} onChange={(e) => f.onPostcode(e.target.value)} className="ngf-input font-mono" />
+      <label htmlFor={`${f.idPrefix}-postcode`}>{postcodeLabel(f.country)} <span className="cv-field-optional">(optional)</span></label>
+      <input id={`${f.idPrefix}-postcode`} type="text" value={f.postcode} onChange={(e) => f.onPostcode(e.target.value)} className="cv-input font-mono" />
     </div>
   </>
 );
@@ -110,10 +110,10 @@ const STEP_TITLES = ['Sender & collection', 'Recipient & delivery', 'Pieces', 'S
 
 // CONTENT §7.3 "How booking works": stage names, bodies from §2.3 (as on Services §3.5).
 const BOOKING_STAGES = [
-  { title: 'Booking', body: `Book online or with a coordinator. You get your 8-character ${COMPANY_SHORT} tracking ID and a barcode label for every piece straight away.` },
-  { title: 'Gateway scan', body: 'We collect from your door, weigh and scan every piece at the origin gateway, and prepare the export and customs documents.' },
-  { title: 'Linehaul & border crossing', body: 'Your cargo travels on the fastest suitable lane: air, ocean or road. Customs clearance and each transfer are logged live.' },
-  { title: 'Proof of delivery', body: 'Final-mile delivery to the door, with a signed digital proof of delivery sent to you the moment it lands.' }
+  { title: 'Booking', body: `Book online or with our team and receive an 8-character ${COMPANY_SHORT} tracking ID plus a barcode label for each piece.` },
+  { title: 'Gateway scan', body: 'Your cargo is collected, weighed and scanned at the first gateway while we assemble the export paperwork.' },
+  { title: 'Linehaul & border crossing', body: 'Sea, air or road, whichever suits the deadline and the budget, with every transfer and customs step logged.' },
+  { title: 'Proof of delivery', body: 'The last mile ends with a signature, and the digital proof of delivery reaches you straight away.' }
 ];
 
 // CONTENT §7.3 next steps
@@ -285,7 +285,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
       countryCode
     });
 
-    // Piece ids and labels (SCxxxxxx-NN) are stamped from the server-assigned ID in createShipment.
+    // Piece ids and labels (CVxxxxxx-NN) are stamped from the server-assigned ID in createShipment.
     const piecesFormatted = piecesList.map((p, idx) => ({
       id: '',
       pieceNumber: idx + 1,
@@ -417,33 +417,33 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
   };
 
   return (
-    <div className="ngf-page-ship">
+    <div className="cv-page-ship">
       {/* =========================================================================
           1. CINEMATIC HERO SECTION
           ========================================================================= */}
-      <section className="ngf-ship-hero">
-        <div className="ngf-ship-hero-bg" />
-        <div className="ngf-container-wide ship-hero-container">
-          <nav className="ngf-ship-breadcrumbs" aria-label="Breadcrumb">
+      <section className="cv-ship-hero">
+        <div className="cv-ship-hero-bg" />
+        <div className="cv-container-wide ship-hero-container">
+          <nav className="cv-ship-breadcrumbs" aria-label="Breadcrumb">
             <a href="#/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} className="crumb-link">Home</a>
             <span className="crumb-sep">/</span>
-            <span className="crumb-current" aria-current="page">Book a shipment</span>
+            <span className="crumb-current" aria-current="page">Send your cargo</span>
           </nav>
 
-          <h1 className="ship-hero-title animate-fade-in">Book a shipment</h1>
+          <h1 className="ship-hero-title animate-fade-in">Send your cargo</h1>
         </div>
       </section>
 
       {/* =========================================================================
           2. MAIN FORM CONTAINER & STICKY LIVE SUMMARY
           ========================================================================= */}
-      <div className="ngf-container-wide ngf-ship-workspace">
+      <div className="cv-container-wide cv-ship-workspace">
         {submittedBooking ? (
           /* BOOKING CONFIRMATION SCREEN */
-          <div className="ngf-booking-confirmed-card animate-fade-in">
+          <div className="cv-booking-confirmed-card animate-fade-in">
             <div className="confirm-header" role="status">
               <CheckCircle2 size={56} className="confirm-check-icon text-emerald" />
-              <h2>Shipment booked</h2>
+              <h2>You’re booked in</h2>
               <p>
                 Your tracking ID is <strong className="font-mono">{generatedTracking}</strong>. Labels for each piece are ready to print.
               </p>
@@ -526,7 +526,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                 className="btn-corp-ghost"
                 onClick={() => onTrack(generatedTracking)}
               >
-                <span>Track a Shipment</span>
+                <span>Track My Cargo</span>
                 <ArrowRight size={16} />
               </button>
 
@@ -563,9 +563,9 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
           </div>
         ) : (
           /* MULTI-STEP BOOKING FORM + STICKY SIDEBAR */
-          <div className="ngf-ship-grid">
+          <div className="cv-ship-grid">
             {/* Left Column: Multi-Section Form */}
-            <div className="ngf-ship-main-form">
+            <div className="cv-ship-main-form">
               {/* Unified Responsive Step Stepper */}
               <div className="form-steps-nav">
                 <button
@@ -650,13 +650,13 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
 
                   <div className="form-fields-grid">
                     <div className="form-group span-2">
-                      <label htmlFor="ship-sender-company">Company <span className="ngf-field-optional">(optional)</span></label>
+                      <label htmlFor="ship-sender-company">Company <span className="cv-field-optional">(optional)</span></label>
                       <input
                         id="ship-sender-company"
                         type="text"
                         value={senderCompany}
                         onChange={(e) => setSenderCompany(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
 
@@ -668,13 +668,13 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                         required
                         value={senderContact}
                         onChange={(e) => setSenderContact(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
 
                     <div className="form-group">
                       <label htmlFor="sender-phone">Phone *</label>
-                      <PhoneInput id="sender-phone" required value={senderPhone} onChange={setSenderPhone} defaultCountry={senderCountry || 'US'} className="ngf-input" />
+                      <PhoneInput id="sender-phone" required value={senderPhone} onChange={setSenderPhone} defaultCountry={senderCountry || 'US'} className="cv-input" />
                     </div>
 
                     <div className="form-group span-2">
@@ -685,7 +685,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                         required
                         value={senderAddress}
                         onChange={(e) => setSenderAddress(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
 
@@ -741,7 +741,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                           id="ship-collection-window"
                           value={pickupWindow}
                           onChange={(e) => setPickupWindow(e.target.value)}
-                          className="ngf-input"
+                          className="cv-input"
                         >
                           {PICKUP_WINDOWS.map((w) => (
                             <option key={w} value={w}>{w}</option>
@@ -776,13 +776,13 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
 
                   <div className="form-fields-grid">
                     <div className="form-group span-2">
-                      <label htmlFor="ship-recipient-company">Company <span className="ngf-field-optional">(optional)</span></label>
+                      <label htmlFor="ship-recipient-company">Company <span className="cv-field-optional">(optional)</span></label>
                       <input
                         id="ship-recipient-company"
                         type="text"
                         value={recipientCompany}
                         onChange={(e) => setRecipientCompany(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
 
@@ -794,13 +794,13 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                         required
                         value={recipientContact}
                         onChange={(e) => setRecipientContact(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
 
                     <div className="form-group">
                       <label htmlFor="recipient-phone">Phone *</label>
-                      <PhoneInput id="recipient-phone" required value={recipientPhone} onChange={setRecipientPhone} defaultCountry={recipientCountry || senderCountry || 'US'} className="ngf-input" />
+                      <PhoneInput id="recipient-phone" required value={recipientPhone} onChange={setRecipientPhone} defaultCountry={recipientCountry || senderCountry || 'US'} className="cv-input" />
                     </div>
 
                     <div className="form-group span-2">
@@ -811,7 +811,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                         required
                         value={recipientAddress}
                         onChange={(e) => setRecipientAddress(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
 
@@ -829,13 +829,13 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                     />
 
                     <div className="form-group span-2">
-                      <label htmlFor="ship-delivery-instructions">Delivery instructions <span className="ngf-field-optional">(optional)</span></label>
+                      <label htmlFor="ship-delivery-instructions">Delivery instructions <span className="cv-field-optional">(optional)</span></label>
                       <input
                         id="ship-delivery-instructions"
                         type="text"
                         value={deliveryInstructions}
                         onChange={(e) => setDeliveryInstructions(e.target.value)}
-                        className="ngf-input"
+                        className="cv-input"
                       />
                     </div>
                   </div>
@@ -911,7 +911,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                                 required
                                 value={piece.weight}
                                 onChange={(v) => handleUpdatePiece(index, 'weight', v)}
-                                className="ngf-input"
+                                className="cv-input"
                               />
                             </div>
 
@@ -923,7 +923,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                                 min="0"
                                 value={piece.length}
                                 onChange={(v) => handleUpdatePiece(index, 'length', v)}
-                                className="ngf-input"
+                                className="cv-input"
                               />
                             </div>
 
@@ -935,7 +935,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                                 min="0"
                                 value={piece.width}
                                 onChange={(v) => handleUpdatePiece(index, 'width', v)}
-                                className="ngf-input"
+                                className="cv-input"
                               />
                             </div>
 
@@ -947,20 +947,20 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                                 min="0"
                                 value={piece.height}
                                 onChange={(v) => handleUpdatePiece(index, 'height', v)}
-                                className="ngf-input"
+                                className="cv-input"
                               />
                             </div>
                           </div>
 
                           <div className="p-field-desc">
-                            <label htmlFor={`ship-piece-${index}-contents`}>Contents <span className="ngf-field-optional">(optional)</span></label>
+                            <label htmlFor={`ship-piece-${index}-contents`}>Contents <span className="cv-field-optional">(optional)</span></label>
                             <input
                               id={`ship-piece-${index}-contents`}
                               type="text"
                               value={piece.description}
                               onChange={(e) => handleUpdatePiece(index, 'description', e.target.value)}
                               placeholder="e.g. Machine spare parts"
-                              className="ngf-input"
+                              className="cv-input"
                             />
                           </div>
                         </div>
@@ -1030,7 +1030,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                       id="ship-mode"
                       value={transportMode}
                       onChange={(e) => setTransportMode(e.target.value as TransportMode | '')}
-                      className="ngf-input"
+                      className="cv-input"
                     >
                       <option value="">Let {COMPANY} recommend</option>
                       <option value="Air">{TRANSPORT_MODE_LABELS.Air}</option>
@@ -1068,7 +1068,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                     </div>
 
                     <div className="declared-value-row">
-                      <label htmlFor="ship-declared-value">Declared value ({money.currency}) <span className="ngf-field-optional">(optional)</span></label>
+                      <label htmlFor="ship-declared-value">Declared value ({money.currency}) <span className="cv-field-optional">(optional)</span></label>
                       <div className="value-input-wrap">
                         <span className="curr-sym">{money.symbol}</span>
                         <MoneyInput
@@ -1076,7 +1076,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
                           min="0"
                           value={declaredValue}
                           onChange={setDeclaredValue}
-                          className="ngf-input font-mono"
+                          className="cv-input font-mono"
                         />
                       </div>
                     </div>
@@ -1117,7 +1117,7 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
             </div>
 
             {/* Right Column: Summary */}
-            <aside className="ngf-ship-sidebar">
+            <aside className="cv-ship-sidebar">
               <div className="sidebar-sticky-card">
                 <div className="sidebar-head">
                   <h2>Summary</h2>
@@ -1193,10 +1193,10 @@ export const ShipPage: React.FC<ShipPageProps> = ({ onTrack, onNavigate }) => {
       {/* =========================================================================
           3. HOW BOOKING WORKS (CONTENT §7.3)
           ========================================================================= */}
-      <section className="ngf-ship-process-section">
-        <div className="ngf-container-wide">
+      <section className="cv-ship-process-section">
+        <div className="cv-container-wide">
           <div className="section-center-header">
-            <h2>How booking works</h2>
+            <h2>What happens after you book</h2>
             <div className="section-header-line" />
           </div>
 

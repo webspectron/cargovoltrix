@@ -36,10 +36,10 @@ const FOOTER_COLUMNS: { title: string; links: FooterLinkDef[] }[] = [
   {
     title: 'Services',
     links: [
-      { label: 'Priority Express', page: 'services', param: 'priority-courier' },
-      { label: 'Freight & Linehaul', page: 'services', param: 'scheduled-freight' },
-      { label: 'Vehicle Shipping', page: 'services', param: 'vehicle-shipping' },
-      { label: 'Secure Vault', page: 'services', param: 'secure-vault' },
+      { label: 'Veltrix Express', page: 'services', param: 'priority-courier' },
+      { label: 'Freight Forwarding', page: 'services', param: 'scheduled-freight' },
+      { label: 'Vehicle Logistics', page: 'services', param: 'vehicle-shipping' },
+      { label: 'High-Security Cargo', page: 'services', param: 'secure-vault' },
     ],
   },
   {
@@ -55,9 +55,9 @@ const FOOTER_COLUMNS: { title: string; links: FooterLinkDef[] }[] = [
   {
     title: 'Support',
     links: [
-      { label: 'Track a Shipment', page: 'track' },
+      { label: 'Track My Cargo', page: 'track' },
       { label: 'Book a Shipment', page: 'ship' },
-      { label: 'Get a Quote', page: 'quote' },
+      { label: 'Get My Rate', page: 'quote' },
       { label: 'Help Centre', page: 'help' },
     ],
   },
@@ -99,48 +99,48 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="ngf-pro-footer-wrapper">
+    <footer className="cv-pro-footer-wrapper">
       {/* 1. TRUST FEATURE STRIP */}
       {showTrustStrip && (
-        <div className="ngf-footer-trust-strip">
-          <div className="ngf-container-wide ngf-trust-grid">
-            <div className="ngf-trust-card">
-              <div className="ngf-trust-icon">
+        <div className="cv-footer-trust-strip">
+          <div className="cv-container-wide cv-trust-grid">
+            <div className="cv-trust-card">
+              <div className="cv-trust-icon">
                 <Globe size={24} />
               </div>
-              <div className="ngf-trust-info">
+              <div className="cv-trust-info">
                 <h3>Worldwide Coverage</h3>
-                <p>Air, ocean and road, connected.</p>
+                <p>Sea, sky and road, joined up.</p>
               </div>
             </div>
 
-            <div className="ngf-trust-card">
-              <div className="ngf-trust-icon">
+            <div className="cv-trust-card">
+              <div className="cv-trust-icon">
                 <Clock size={24} />
               </div>
-              <div className="ngf-trust-info">
+              <div className="cv-trust-info">
                 <h3>Live Milestones</h3>
-                <p>Every hand-off scanned and time-stamped.</p>
+                <p>Scans stamped with local time.</p>
               </div>
             </div>
 
-            <div className="ngf-trust-card">
-              <div className="ngf-trust-icon">
+            <div className="cv-trust-card">
+              <div className="cv-trust-icon">
                 <Layers size={24} />
               </div>
-              <div className="ngf-trust-info">
+              <div className="cv-trust-info">
                 <h3>Piece-Level Labels</h3>
-                <p>Every carton individually barcoded.</p>
+                <p>One barcode for every box.</p>
               </div>
             </div>
 
-            <div className="ngf-trust-card">
-              <div className="ngf-trust-icon">
+            <div className="cv-trust-card">
+              <div className="cv-trust-icon">
                 <ShieldCheck size={24} />
               </div>
-              <div className="ngf-trust-info">
+              <div className="cv-trust-info">
                 <h4>Signed Delivery</h4>
-                <p>Digital proof of delivery on every shipment.</p>
+                <p>A signature closes every job.</p>
               </div>
             </div>
           </div>
@@ -148,34 +148,34 @@ export const Footer: React.FC<FooterProps> = ({
       )}
 
       {/* 2. MAIN EXECUTIVE FOOTER */}
-      <div className="ngf-pro-footer-main">
+      <div className="cv-pro-footer-main">
         {/* Subtle Map Watermark Background */}
         <div className="footer-world-map-bg" />
         
         {/* Glowing Accent Corner Swoosh */}
         <div className="footer-accent-swoosh" />
 
-        <div className="ngf-container-wide footer-content-relative">
-          <div className="ngf-pro-footer-grid">
+        <div className="cv-container-wide footer-content-relative">
+          <div className="cv-pro-footer-grid">
             {/* Column 1: Brand & Tagline */}
-            <div className="ngf-pro-brand-col">
-              <a className="ngf-pro-footer-logo" href={hrefFor('home')} onClick={go('home')}>
+            <div className="cv-pro-brand-col">
+              <a className="cv-pro-footer-logo" href={hrefFor('home')} onClick={go('home')}>
                 <img
                   src={LOGO_WHITE_WEB}
                   width={LOGO_WEB_WIDTH}
                   height={LOGO_WEB_HEIGHT}
                   loading="lazy"
                   alt={LOGO_ALT}
-                  className="ngf-pro-footer-logo-img"
+                  className="cv-pro-footer-logo-img"
                 />
               </a>
 
-              <p className="ngf-pro-brand-desc">
-                Express, freight and secure cargo across borders, with one tracking ID and one accountable team from pickup to proof of delivery.
+              <p className="cv-pro-brand-desc">
+                Global logistics by sea, sky and road: express, freight, vehicles and high-security cargo, followed on one tracking ID.
               </p>
 
               {SOCIAL_LINKS.some(s => SOCIAL[s.key]) && (
-                <div className="ngf-pro-socials">
+                <div className="cv-pro-socials">
                   {SOCIAL_LINKS.filter(s => SOCIAL[s.key]).map(({ key, label, Icon }) => (
                     <a key={key} href={SOCIAL[key]} className="pro-social-btn" aria-label={label} target="_blank" rel="noopener noreferrer">
                       <Icon size={15} />
@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </div>
               )}
 
-              <div className="ngf-pro-faster-tagline font-mono">
+              <div className="cv-pro-faster-tagline font-mono">
                 <span>{TAGLINE.toUpperCase()}</span>
                 <div className="tagline-bar" />
               </div>
@@ -192,12 +192,12 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Columns 2–5: Services · Company · Support · Legal */}
             {FOOTER_COLUMNS.map(({ title, links }) => (
-              <nav key={title} className="ngf-pro-links-col" aria-label={title}>
-                <h4 className="ngf-pro-col-title">
+              <nav key={title} className="cv-pro-links-col" aria-label={title}>
+                <h4 className="cv-pro-col-title">
                   {title}
                   <span className="title-accent-dash" />
                 </h4>
-                <ul className="ngf-pro-links-list">
+                <ul className="cv-pro-links-list">
                   {links.map(({ label, page, param }) => (
                     <li key={label}>
                       <a href={hrefFor(page, param)} onClick={go(page, param)}>
@@ -212,7 +212,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* 3. BOTTOM BAR */}
-          <div className="ngf-pro-footer-bottom">
+          <div className="cv-pro-footer-bottom">
             <div className="pro-copy-text">
               © {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.
               {address && <> · {address}</>}

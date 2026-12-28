@@ -17,9 +17,9 @@ const valid = {
   name: 'amara  okafor',
   email: 'amara@example.com',
   countryCode: 'ng',
-  service: 'priority express courier',
+  service: 'veltrix express',
   experienceDate: '2026-12-01',
-  trackingNumber: 'sc 7k2-m9p',
+  trackingNumber: 'cv 7k2-m9p',
   consent: true,
 };
 
@@ -37,8 +37,8 @@ test('validateReviewSubmission: accepts and normalises a valid review', () => {
   assert.equal(r.value.title, 'Good service');
   assert.equal(r.value.displayName, 'Amara O.');
   assert.equal(r.value.countryCode, 'NG');
-  assert.equal(r.value.service, 'Priority Express Courier');
-  assert.equal(r.value.trackingNumber, 'SC7K2M9P');
+  assert.equal(r.value.service, 'Veltrix Express');
+  assert.equal(r.value.trackingNumber, 'CV7K2M9P');
 });
 
 test('validateReviewSubmission: optional fields may be empty', () => {

@@ -4,13 +4,13 @@
 // Contact values left as '' are not known yet. UI that would show them must hide itself
 // (see useCompanyContact). Never fill these with made-up numbers or addresses.
 
-export const COMPANY = 'Ship Crest Way';
-export const COMPANY_SHORT = 'Ship Crest Way';
-export const LEGAL_NAME = 'Ship Crest Way';
-export const TAGLINE = 'Ship Crest Way';
+export const COMPANY = 'Cargo Veltrix';
+export const COMPANY_SHORT = 'Cargo Veltrix';
+export const LEGAL_NAME = 'Cargo Veltrix';
+export const TAGLINE = 'Global Logistics Solutions';
 
-export const EMAIL = 'info@shipcrestway.com';
-export const DOMAIN = 'shipcrestway.com';
+export const EMAIL = 'info@cargoveltrix.com';
+export const DOMAIN = 'cargoveltrix.com';
 export const SITE_URL = `https://${DOMAIN}`;
 
 // Logo files in Public/brand (BRAND_GUIDE §6). Full colour on light surfaces, white on Ink.
@@ -21,7 +21,7 @@ export const LOGO_ALT = COMPANY;
 // The full-size PNGs above stay for the PDFs and the admin console.
 export const LOGO_WEB = '/brand/logo-web.webp';
 export const LOGO_WHITE_WEB = '/brand/logo-white-web.webp';
-export const LOGO_WEB_WIDTH = 618;
+export const LOGO_WEB_WIDTH = 661;
 export const LOGO_WEB_HEIGHT = 192;
 
 // The admin console lives at this path on the main domain, served by the same app and API
@@ -45,20 +45,20 @@ export function displayOperator(operator?: string | null): string {
   return !operator || operator === 'Super Admin' ? ADMIN_ROLE_LABEL : operator;
 }
 // Public-facing desk names (CONTENT §10).
-export const OPERATIONS_CENTRE = `${COMPANY_SHORT} Operations Centre`;
-export const INTAKE_DESK = `${COMPANY_SHORT} Intake Desk`;
+export const OPERATIONS_CENTRE = `${COMPANY_SHORT} Control Tower`;
+export const INTAKE_DESK = `${COMPANY_SHORT} Booking Desk`;
 
 // Tracking ID = prefix + 6 characters, 8 total (BRAND_GUIDE §7).
-export const TRACKING_PREFIX = 'SC';
+export const TRACKING_PREFIX = 'CV';
 // Example ID for placeholders and help text.
 export const TRACKING_ID_EXAMPLE = `${TRACKING_PREFIX}7K2M9P`;
 
-// Non-tracking references (tickets, invoices, seals) start with this, e.g. SC-TKT-123456.
-export const REFERENCE_PREFIX = 'SC';
+// Non-tracking references (tickets, invoices, seals) start with this, e.g. CV-TKT-123456.
+export const REFERENCE_PREFIX = 'CV';
 
 // Supplied by the owner; '' until then.
 export const PHONE = '';
-export const WHATSAPP = '+1 (940) 617-0740';
+export const WHATSAPP = '';
 export const HQ_ADDRESS = '';
 
 export const SOCIAL = {
@@ -72,6 +72,6 @@ export const SOCIAL = {
 // Smartsupp live chat widget key (public: it ships in the page). Loaded on the public site only by
 // src/services/liveChat.ts. Set to '' to turn the chat off, and remove the provider from the privacy
 // policy's "Other services" (legalDocs.ts, CONTENT §13) if you do.
-export const SMARTSUPP_KEY = 'd7d4d2003f8ad74ac17f4b1d156dd79df90d8845';
+export const SMARTSUPP_KEY = '';
 
 export type SocialNetwork = keyof typeof SOCIAL;

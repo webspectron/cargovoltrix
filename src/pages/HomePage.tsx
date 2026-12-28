@@ -10,8 +10,6 @@ import {
   Headphones,
   CheckCircle2,
   ArrowRight,
-  Phone,
-  Mail,
   Sparkles,
   Activity,
   Zap,
@@ -34,7 +32,6 @@ import { HeroSlider } from '../components/HeroSlider';
 import { SiteImageName } from '../data/siteImages';
 import { GATEWAYS, getGateway, getLanePartners, formatGatewayTime } from '../data/gateways';
 import { useNow } from '../utils/useNow';
-import { useCompanyContact } from '../utils/useCompanyContact';
 import { COMPANY, COMPANY_SHORT, TRACKING_ID_EXAMPLE } from '../config/brand';
 import { api } from '../services/api';
 import './HomePage.css';
@@ -49,32 +46,32 @@ type IndustryTab = 'auto' | 'medical' | 'ecommerce' | 'tech';
 // Copy: docs/CONTENT.md §2. Alt text: CONTENT.md §12.
 const SERVICES: { title: string; body: string; cta: string; image: SiteImageName; alt: string }[] = [
   {
-    title: 'Priority Express Courier',
-    body: 'Time-critical documents and parcels, door to door, with the fastest available routing and customs pre-clearance where possible.',
-    cta: 'Explore Express',
+    title: 'Veltrix Express',
+    body: 'Urgent parcels and papers go straight to the quickest route, door to door, with customs cleared ahead of arrival where the lane allows.',
+    cta: 'See Express',
     image: 'service-priority-express',
-    alt: 'A courier wheeling parcels on a hand truck from a delivery van'
+    alt: 'A courier stacking boxes beside a delivery van'
   },
   {
-    title: 'Scheduled Freight & Linehaul',
-    body: 'Air, ocean (FCL and LCL) and road freight on fixed departures, for regular volumes that need predictable transit times.',
-    cta: 'Explore Freight',
+    title: 'Global Freight Forwarding',
+    body: 'Full or shared containers, air cargo and trucking on set departure days, so repeat volumes arrive when you planned for them.',
+    cta: 'See Freight',
     image: 'service-freight-linehaul',
-    alt: 'The bow of a loaded container ship, seen from directly above'
+    alt: 'A container ship being loaded by cranes, seen from above'
   },
   {
-    title: 'Vehicle Shipping & Transport',
-    body: 'Cars, motorcycles and fleet vehicles moved by container, RoRo or enclosed carrier, with documentation handled end to end.',
-    cta: 'Explore Vehicle Shipping',
+    title: 'Vehicle Logistics',
+    body: 'From a single motorcycle to a whole fleet, shipped by RoRo, container or covered transporter with the export paperwork done for you.',
+    cta: 'See Vehicle Logistics',
     image: 'service-vehicle-transport',
-    alt: 'Roll-on/roll-off vehicle carrier ship berthed at a harbour quay'
+    alt: 'A car raised on a workshop lift while being checked'
   },
   {
-    title: 'Secure Vault & High-Value',
-    body: 'Sealed, tamper-evident transport for valuables, sensitive documents, pharmaceuticals and high-value electronics, with restricted hand-offs.',
-    cta: 'Explore Secure Vault',
+    title: 'High-Security Cargo',
+    body: 'Numbered seals and named hand-offs protect valuables, confidential files, medicines and premium electronics from door to door.',
+    cta: 'See High-Security',
     image: 'service-secure-vault',
-    alt: 'Close-up of the combination lock on a metal security case'
+    alt: 'A row of locked security vault cabinets'
   }
 ];
 
@@ -83,79 +80,79 @@ const INDUSTRIES: { id: IndustryTab; icon: React.ReactNode; title: string; body:
     id: 'auto',
     icon: <Car size={16} />,
     title: 'Automotive & Vehicles',
-    body: 'Spare parts, components and complete vehicles, moved to keep production lines and dealerships running.',
+    body: 'Keep assembly lines fed and showrooms stocked, from a single component to finished cars.',
     bullets: ['Line-side parts express', 'Vehicle export & import documentation', 'Enclosed and container shipping'],
     image: 'industry-automotive',
-    alt: 'Aerial view of rows of new cars waiting for shipment'
+    alt: 'Robotic arms assembling a car on a production line'
   },
   {
     id: 'medical',
     icon: <ShieldCheck size={16} />,
     title: 'Healthcare & Life Sciences',
-    body: 'Samples, medical devices and pharmaceuticals handled with care, controlled hand-offs and full traceability.',
+    body: 'Traceable, carefully handled movement for devices, medicines and laboratory samples.',
     bullets: ['Temperature-sensitive handling (on request)', 'Sealed chain of custody', 'Priority customs lodgement'],
     image: 'industry-healthcare',
-    alt: 'Gloved hands holding a sealed vaccine shipment box'
+    alt: 'A laboratory worker handling sample vials'
   },
   {
     id: 'ecommerce',
     icon: <Package size={16} />,
     title: 'E-Commerce & Retail',
-    body: 'Cross-border parcels, stock replenishment and returns for growing online brands.',
+    body: 'International orders, restocking runs and returns for online sellers and retailers.',
     bullets: ['Multi-piece shipments under one ID', 'Scheduled consolidations', 'Simple returns with linked tracking'],
     image: 'industry-ecommerce',
-    alt: 'Parcels stacked inside a delivery van'
+    alt: 'A courier handing flat parcel boxes to a customer'
   },
   {
     id: 'tech',
     icon: <Zap size={16} />,
     title: 'Technology & Electronics',
-    body: 'High-value hardware and components moved securely, on time and fully insured on request.',
+    body: 'Servers, boards and devices carried under tight security, with insurance available when you ask.',
     bullets: ['Secure vault option', 'Anti-static, protected packing guidance', 'Signature-only release'],
     image: 'industry-technology',
-    alt: 'Server rack with network cables and status lights'
+    alt: 'A technician working on a circuit board'
   }
 ];
 
 const STEPS: { title: string; body: string; icon: React.ReactNode }[] = [
   {
-    title: 'Book & Label',
-    body: `Book online or with a coordinator. You get your 8-character ${COMPANY_SHORT} tracking ID and a barcode label for every piece straight away.`,
+    title: 'Plan the Route',
+    body: `Book online or with our team and receive an 8-character ${COMPANY_SHORT} tracking ID plus a barcode label for each piece.`,
     icon: <FileText size={22} className="text-accent" />
   },
   {
-    title: 'Collect & Verify',
-    body: 'We collect from your door, weigh and scan every piece at the origin gateway, and prepare the export and customs documents.',
+    title: 'Pick Up & Check',
+    body: 'Your cargo is collected, weighed and scanned at the first gateway while we assemble the export paperwork.',
     icon: <Warehouse size={22} className="text-accent" />
   },
   {
-    title: 'Move Across Borders',
-    body: 'Your cargo travels on the fastest suitable lane: air, ocean or road. Customs clearance and each transfer are logged live.',
+    title: 'In Motion',
+    body: 'Sea, air or road, whichever suits the deadline and the budget, with every transfer and customs step logged.',
     icon: <Globe size={22} className="text-accent" />
   },
   {
-    title: 'Deliver & Sign',
-    body: 'Final-mile delivery to the door, with a signed digital proof of delivery sent to you the moment it lands.',
+    title: 'Signed For',
+    body: 'The last mile ends with a signature, and the digital proof of delivery reaches you straight away.',
     icon: <ShieldCheck size={22} className="text-accent" />
   }
 ];
 
 const TRUST_TILES: { title: string; body: string; icon: React.ReactNode }[] = [
-  { title: 'Integrity Guarantee', body: 'What you hand us is exactly what arrives: counted, sealed and signed for.', icon: <ShieldCheck size={22} className="text-accent" /> },
-  { title: 'Committed Schedules', body: 'Agreed windows, proactive updates and no silent delays.', icon: <Clock size={22} className="text-accent" /> },
-  { title: 'Vetted Handlers', body: 'Every driver, agent and handler in our chain is vetted and accountable.', icon: <Users size={22} className="text-accent" /> },
-  { title: 'Privacy by Design', body: 'Public tracking masks names and addresses. Your data stays yours.', icon: <Lock size={22} className="text-accent" /> },
-  { title: 'Compliance First', body: 'Export, import and dangerous-goods rules are respected on every lane.', icon: <Shield size={22} className="text-accent" /> },
-  { title: 'Digital Documents', body: 'Waybills, invoices and proof of delivery, available online at any time.', icon: <FileText size={22} className="text-accent" /> },
-  { title: 'Piece-Level Barcodes', body: 'Every carton carries its own scannable label, linked to one tracking ID.', icon: <ScanBarcode size={22} className="text-accent" /> },
-  { title: '24/7 Support', body: 'A real coordinator, whatever the hour and wherever you are.', icon: <Headphones size={22} className="text-accent" /> }
+  { title: 'Count In, Count Out', body: 'Pieces are counted and sealed at pickup, then checked and signed for at delivery.', icon: <ShieldCheck size={22} className="text-accent" /> },
+  { title: 'Dates We Stand By', body: 'We agree the window up front and tell you early if it shifts.', icon: <Clock size={22} className="text-accent" /> },
+  { title: 'Checked Partners', body: 'Drivers, agents and handlers are screened before they touch your cargo.', icon: <Users size={22} className="text-accent" /> },
+  { title: 'Discreet Tracking', body: 'Names and addresses are hidden on the public tracking page.', icon: <Lock size={22} className="text-accent" /> },
+  { title: 'By the Rulebook', body: 'Customs, export and hazardous-goods regulations are followed on every route.', icon: <Shield size={22} className="text-accent" /> },
+  { title: 'Paperwork Online', body: 'Download waybills, invoices and delivery proof whenever you need them.', icon: <FileText size={22} className="text-accent" /> },
+  { title: 'A Barcode per Box', body: 'Each carton gets its own label, all tied to one tracking ID.', icon: <ScanBarcode size={22} className="text-accent" /> },
+  { title: 'Help Around the Clock', body: 'Reach a person at any hour, from any time zone.', icon: <Headphones size={22} className="text-accent" /> }
 ];
 
 // CONTENT.md §2.10 Option A: stands in for testimonials until real, permitted ones exist.
 const COMMITMENTS: { quote: string; body: string }[] = [
-  { quote: 'You’ll always know where it is.', body: 'Live milestones on every shipment, with no exceptions.' },
-  { quote: 'You’ll always reach a person.', body: 'A coordinator who knows your shipment, any time zone.' },
-  { quote: 'You’ll hear from us first.', body: 'If something changes, we tell you before you have to ask.' }
+  { quote: 'Your cargo stays in view.', body: 'Every shipment gets live milestones.' },
+  { quote: 'Your questions get a human.', body: 'Someone who knows the consignment, in any time zone.' },
+  { quote: 'Changes reach you early.', body: 'When plans shift, we call before you need to.' }
 ];
 
 // CONTENT.md §2.11: replaces the client-logo strip. Real partner logos only with written permission.
@@ -170,30 +167,29 @@ const MODES: { label: string; icon: React.ReactNode }[] = [
 
 const FAQS = [
   {
-    q: 'Do I need an account to track a shipment?',
-    a: `No. Enter your 8-character tracking ID (for example ${TRACKING_ID_EXAMPLE}) on the Track page and you’ll see its status and milestones straight away. Personal details are masked for privacy.`
+    q: 'Can I track without signing up?',
+    a: `No. Enter your 8-character tracking ID (for example ${TRACKING_ID_EXAMPLE}) on the Track page to see the status and milestones immediately. Personal details stay hidden.`
   },
   {
-    q: 'How does live tracking work?',
-    a: 'Every piece is scanned at each hand-off: collection, gateway, departure, arrival, customs and delivery. Between scans, we show your shipment’s estimated position on its route.'
+    q: 'Where does the live position come from?',
+    a: 'Each hand-off is scanned, from pickup through customs to delivery. Between those scans the map shows an estimated position along the route.'
   },
   {
-    q: 'Can I track a multi-piece shipment under one ID?',
-    a: `Yes. All pieces share one tracking ID, and each piece has its own label (for example ${TRACKING_ID_EXAMPLE}-01, -02), so you can see every carton individually.`
+    q: 'What if my shipment has several boxes?',
+    a: `Yes. They travel under one tracking ID, and every box has its own label (for example ${TRACKING_ID_EXAMPLE}-01, -02), so you can follow each one.`
   },
   {
-    q: 'Do you handle customs clearance?',
-    a: 'Yes. We prepare the export and import documentation with you and manage clearance on your behalf. Duties and taxes are billed as agreed at booking.'
+    q: 'Who deals with customs?',
+    a: 'We do. We build the export and import documents with you and handle clearance, billing duties and taxes the way you agreed at booking.'
   },
   {
-    q: 'Are my documents available online?',
-    a: 'Yes. Your waybill, invoice and signed proof of delivery can be viewed and downloaded from your tracking page.'
+    q: 'Can I download my paperwork?',
+    a: 'Yes. Waybill, invoice and signed delivery proof are all on your tracking page.'
   }
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
-  // Empty phone values hide their element (no placeholders).
-  const { phone: supportPhone, email: dispatchEmail } = useCompanyContact();
+  const [trackId, setTrackId] = useState('');
 
   // Industry Solutions Interactive Tab State
   const [industryTab, setIndustryTab] = useState<IndustryTab>('auto');
@@ -217,7 +213,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
   const activeGatewayTime = formatGatewayTime(activeGateway.timeZone, now);
   const activeGatewayLanes = getLanePartners(activeGateway.code).map((code) => getGateway(code)?.city ?? code);
 
-  // Stored as a message in the admin inbox; the server issues the SC-TKT reference.
+  // Stored as a message in the admin inbox; the server issues the CV-TKT reference.
   const handleCallbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!cbName.trim() || !cbPhone.trim() || cbSubmitting) return;
@@ -246,273 +242,52 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
   };
 
   return (
-    <div className="ngf-homepage-container">
+    <div className="cv-homepage-container">
       {/* =========================================================================
           1. HERO (CONTENT.md §2.1)
           ========================================================================= */}
       <HeroSlider onNavigate={onNavigate}>
-          {/* Service promise panel */}
-          <div className="corp-hero-service-showcase">
-            <div className="hero-showcase-header">
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={18} className="text-accent" />
-                <span className="showcase-header-title font-mono">OUR SERVICE PROMISE</span>
-              </div>
-            </div>
-
-            <div className="hero-feature-rows">
-              <div className="hero-feat-item">
-                <div className="hero-feat-icon">
-                  <Clock size={20} className="text-accent" />
-                </div>
-                <div className="hero-feat-text">
-                  <strong>Agreed Delivery Windows</strong>
-                  <p>You get a committed pickup and delivery window, and we tell you the moment anything changes.</p>
-                </div>
-              </div>
-
-              <div className="hero-feat-item">
-                <div className="hero-feat-icon">
-                  <ShieldCheck size={20} className="text-emerald" />
-                </div>
-                <div className="hero-feat-text">
-                  <strong>Unbroken Chain of Custody</strong>
-                  <p>Every hand-off is scanned, every high-value item is sealed, and every delivery is signed.</p>
-                </div>
-              </div>
-
-              <div className="hero-feat-item">
-                <div className="hero-feat-icon">
-                  <Headphones size={20} className="text-sky" />
-                </div>
-                <div className="hero-feat-text">
-                  <strong>Real People, Every Time Zone</strong>
-                  <p>A named coordinator follows your shipment and replies around the clock.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-showcase-bottom">
-              {supportPhone ? (
-                <>
-                  <Phone size={15} className="text-accent" />
-                  <span>Priority line: <strong><a href={`tel:${supportPhone.replace(/[^\d+]/g, '')}`}>{supportPhone}</a></strong></span>
-                </>
-              ) : (
-                <>
-                  <Mail size={15} className="text-accent" />
-                  <span><strong><a href={`mailto:${dispatchEmail}`}>{dispatchEmail}</a></strong></span>
-                </>
-              )}
-            </div>
-          </div>
+        <form
+          className="hero-track"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const id = trackId.trim();
+            if (id) onTrack(id);
+          }}
+        >
+          <label htmlFor="hero-track-id">Already shipped? Follow it here</label>
+          <input
+            id="hero-track-id"
+            value={trackId}
+            onChange={(e) => setTrackId(e.target.value)}
+            placeholder={`Tracking ID, e.g. ${TRACKING_ID_EXAMPLE}`}
+            autoComplete="off"
+            required
+          />
+          <button type="submit" className="btn-corp-primary">
+            <span>Track</span>
+            <ArrowRight size={16} />
+          </button>
+        </form>
       </HeroSlider>
 
       {/* =========================================================================
-          2. WHY SHIPPERS CHOOSE US (CONTENT.md §2.2)
+          11. SEA · SKY · ROAD AND BEYOND (CONTENT.md §2.11)
           ========================================================================= */}
-      <section className="corp-why-choose-section">
-        <div className="ngf-container-wide">
-          <div className="section-center-header">
-            <span className="section-eyebrow">WHY {COMPANY_SHORT.toUpperCase()}</span>
-            <h2>Why shippers around the world choose {COMPANY_SHORT}</h2>
-            <p className="section-desc-sub">
-              Global reach only matters if every shipment is handled like it’s the only one. That’s the standard we work to.
-            </p>
-            <div className="section-header-line" />
-          </div>
-
-          <div className="why-choose-grid">
-            {/* Card 1 */}
-            <div className="why-card">
-              <div className="why-icon-bubble">
-                <Zap size={24} />
-              </div>
-              <h3>Priority Express, Worldwide</h3>
-              <p>
-                Door-to-door express for documents and parcels that can’t wait. Booked in minutes, collected fast, cleared and delivered on an agreed window.
-              </p>
-              <button
-                type="button"
-                className="btn-why-readmore"
-                onClick={() => onNavigate('services')}
-              >
-                <span>Read more</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
-
-            {/* Card 2 */}
-            <div className="why-card">
-              <div className="why-icon-bubble">
-                <Truck size={24} />
-              </div>
-              <h3>Scheduled Freight on Every Mode</h3>
-              <p>
-                Air, ocean and road departures on fixed schedules. Consolidated or dedicated, with one booking, one tracking ID and one invoice.
-              </p>
-              <button
-                type="button"
-                className="btn-why-readmore"
-                onClick={() => onNavigate('services')}
-              >
-                <span>Read more</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
-
-            {/* Card 3 */}
-            <div className="why-card">
-              <div className="why-icon-bubble">
-                <Activity size={24} />
-              </div>
-              <h3>Visibility at Every Checkpoint</h3>
-              <p>
-                Every scan, hand-off and customs milestone appears on your tracking page as it happens. No chasing, no guesswork.
-              </p>
-              <button
-                type="button"
-                className="btn-why-readmore"
-                onClick={() => onNavigate('track')}
-              >
-                <span>Read more</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3. HOW IT WORKS (CONTENT.md §2.3)
-          ========================================================================= */}
-      <section className="corp-how-it-works-section">
-        <div className="ngf-container-wide">
-          <div className="section-center-header">
-            <span className="section-eyebrow">HOW IT WORKS</span>
-            <h2>How {COMPANY_SHORT} moves your shipment</h2>
-            <p className="section-desc-sub">
-              Four stages, one tracking ID, and full visibility from the first scan to the final signature.
-            </p>
-            <div className="section-header-line" />
-          </div>
-
-          <div className="kinetic-pipeline-container">
-            <div className="pipeline-laser-beam"><span className="pipeline-laser-track" aria-hidden="true" /></div>
-            <div className="pipeline-nodes-row">
-              {STEPS.map((step, i) => {
-                const num = String(i + 1).padStart(2, '0');
-                return (
-                  <div key={step.title} className="pipeline-step-node">
-                    <div className="pipeline-connector-top">
-                      <div className="node-ring font-mono">
-                        <span className="node-num">{num}</span>
-                        <div className="node-ring-pulse" />
-                      </div>
-                      <div className="node-icon-bubble">{step.icon}</div>
-                    </div>
-                    <div className="node-body">
-                      <span className="node-eyebrow font-mono">STEP {num}</span>
-                      <h3>{step.title}</h3>
-                      <p>{step.body}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* CTA strip: CONTENT.md §3.6 */}
-          <div className="how-it-works-action-strip">
-            <div className="flex items-center gap-3">
-              <Sparkles size={20} className="text-accent" />
-              <span>Ready to ship with {COMPANY_SHORT}? Get a rate in minutes, or talk to a coordinator about your lane.</span>
-            </div>
-            <div className="flex gap-3">
-              <button
-                type="button"
-                className="btn-corp-primary"
-                onClick={() => onNavigate('quote')}
-              >
-                <span>Get a Quote</span>
-                <ArrowRight size={16} />
-              </button>
-              <button
-                type="button"
-                className="btn-corp-ghost-dark"
-                onClick={() => onNavigate('contact')}
-              >
-                <span>Contact Us</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          4. ABOUT STRIP (CONTENT.md §2.4)
-          ========================================================================= */}
-      <section className="corp-about-section">
-        <div className="ngf-container-wide corp-about-grid">
-          {/* Left Stacked Image Stage */}
-          <div className="about-image-stage">
-            <div className="about-main-img-wrapper">
-              <ResponsiveImage
-                name="about-operations"
-                alt="Warehouse staff member checking stock on a tablet between loaded pallet racks"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                imgClassName="about-main-img"
-              />
-            </div>
-
-            {/* Floating Secondary Thumbnail */}
-            <div className="about-thumb-overlap">
-              <ResponsiveImage
-                name="about-team"
-                alt="Smiling support coordinator wearing a headset"
-                sizes="72px"
-                imgClassName="about-thumb-img"
-              />
-              <div className="about-thumb-caption">
-                <strong>Real People, Every Time Zone</strong>
-                <small>A named coordinator follows your shipment</small>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Text Content */}
-          <div className="about-text-content">
-            <span className="section-eyebrow">ABOUT {COMPANY_SHORT}</span>
-            <h2>We believe global shipping should feel local: visible, fast and dependable.</h2>
-            <p className="about-lead">
-              {COMPANY} was built for shippers who are tired of losing sight of their cargo the moment it leaves the building. We bring express, freight and secure transport under one roof, so one team owns your shipment from pickup to proof of delivery, wherever in the world it’s going.
-            </p>
-
-            {/* "Years moving cargo" stays hidden until the owner confirms the founding year;
-                "Continents served" (CONTENT §2.7) fills the third tile. */}
-            <div className="about-stats-strip">
-              <div className="about-stat-item">
-                <strong className="font-mono text-accent">24/7</strong>
-                <span>Global operations desk</span>
-              </div>
-              <div className="about-stat-item">
-                <strong className="font-mono text-accent">1</strong>
-                <span>Tracking ID from start to finish</span>
-              </div>
-              <div className="about-stat-item">
-                <strong className="font-mono text-accent">5</strong>
-                <span>Continents served</span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="btn-corp-primary"
-              onClick={() => onNavigate('about')}
-            >
-              <span>More about {COMPANY_SHORT}</span>
-              <ArrowRight size={16} />
-            </button>
+      <section className="corp-partners-strip">
+        <div className="cv-container-wide">
+          <div className="partners-label">SEA · SKY · ROAD AND BEYOND</div>
+          <div className="modes-ticker">
+            {[false, true].map((copy) => (
+              <ul key={String(copy)} className="modes-row" aria-hidden={copy || undefined}>
+                {MODES.map((mode) => (
+                  <li key={mode.label} className="mode-card">
+                    {mode.icon}
+                    <span>{mode.label}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
         </div>
       </section>
@@ -521,10 +296,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
           5. SERVICES (CONTENT.md §2.5)
           ========================================================================= */}
       <section className="corp-services-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="section-center-header light">
-            <span className="section-eyebrow text-accent">WHAT WE MOVE</span>
-            <h2>Specialised transport for cargo that matters</h2>
+            <span className="section-eyebrow text-accent">OUR SERVICES</span>
+            <h2>Four ways we carry your cargo</h2>
             <div className="section-header-line accent" />
           </div>
 
@@ -559,13 +334,154 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
       </section>
 
       {/* =========================================================================
+          3. HOW IT WORKS (CONTENT.md §2.3)
+          ========================================================================= */}
+      <section className="corp-how-it-works-section">
+        <div className="cv-container-wide">
+          <div className="section-center-header">
+            <span className="section-eyebrow">HOW IT WORKS</span>
+            <h2>From your door to theirs</h2>
+            <p className="section-desc-sub">
+              Four checkpoints on one route, each one recorded under your tracking ID.
+            </p>
+            <div className="section-header-line" />
+          </div>
+
+          <div className="kinetic-pipeline-container">
+            <div className="pipeline-laser-beam"><span className="pipeline-laser-track" aria-hidden="true" /></div>
+            <div className="pipeline-nodes-row">
+              {STEPS.map((step, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                return (
+                  <div key={step.title} className="pipeline-step-node">
+                    <div className="pipeline-connector-top">
+                      <div className="node-ring font-mono">
+                        <span className="node-num">{num}</span>
+                        <div className="node-ring-pulse" />
+                      </div>
+                      <div className="node-icon-bubble">{step.icon}</div>
+                    </div>
+                    <div className="node-body">
+                      <span className="node-eyebrow font-mono">STEP {num}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* CTA strip: CONTENT.md §3.6 */}
+          <div className="how-it-works-action-strip">
+            <div className="flex items-center gap-3">
+              <Sparkles size={20} className="text-accent" />
+              <span>Have cargo waiting? Ask for a rate, or talk your route through with our team.</span>
+            </div>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                className="btn-corp-primary"
+                onClick={() => onNavigate('quote')}
+              >
+                <span>Get My Rate</span>
+                <ArrowRight size={16} />
+              </button>
+              <button
+                type="button"
+                className="btn-corp-ghost-dark"
+                onClick={() => onNavigate('contact')}
+              >
+                <span>Contact Us</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          2. WHY SHIPPERS CHOOSE US (CONTENT.md §2.2)
+          ========================================================================= */}
+      <section className="corp-why-choose-section">
+        <div className="cv-container-wide">
+          <div className="section-center-header">
+            <span className="section-eyebrow">THE VELTRIX DIFFERENCE</span>
+            <h2>Built to keep your cargo moving</h2>
+            <p className="section-desc-sub">
+              Distance is the easy part. Keeping every consignment visible and on course is where we put our effort.
+            </p>
+            <div className="section-header-line" />
+          </div>
+
+          <div className="why-choose-grid">
+            {/* Card 1 */}
+            <div className="why-card">
+              <div className="why-icon-bubble">
+                <Zap size={24} />
+              </div>
+              <h3>Urgent Means Now</h3>
+              <p>
+                Book in minutes and we collect, clear and deliver your urgent parcel inside the window we agreed with you.
+              </p>
+              <button
+                type="button"
+                className="btn-why-readmore"
+                onClick={() => onNavigate('services')}
+              >
+                <span>Read more</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+
+            {/* Card 2 */}
+            <div className="why-card">
+              <div className="why-icon-bubble">
+                <Truck size={24} />
+              </div>
+              <h3>Freight With a Timetable</h3>
+              <p>
+                We line up sea, air and road legs under a single booking, whether you share the space or take all of it.
+              </p>
+              <button
+                type="button"
+                className="btn-why-readmore"
+                onClick={() => onNavigate('services')}
+              >
+                <span>Read more</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+
+            {/* Card 3 */}
+            <div className="why-card">
+              <div className="why-icon-bubble">
+                <Activity size={24} />
+              </div>
+              <h3>Nothing Out of Sight</h3>
+              <p>
+                Scans, departures and customs releases land on your tracking page as they happen, so you never have to ask around.
+              </p>
+              <button
+                type="button"
+                className="btn-why-readmore"
+                onClick={() => onNavigate('track')}
+              >
+                <span>Read more</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           6. INDUSTRIES (CONTENT.md §2.6)
           ========================================================================= */}
       <section className="corp-industry-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="section-center-header">
             <span className="section-eyebrow">INDUSTRIES</span>
-            <h2>Logistics shaped around your industry</h2>
+            <h2>Know-how for the goods you ship</h2>
             <div className="section-header-line" />
           </div>
 
@@ -595,7 +511,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
                   ))}
                 </ul>
                 <button className="btn-corp-primary mt-4" onClick={() => onNavigate('quote')}>
-                  Get a Rate Quote
+                  Price My Shipment
                 </button>
               </div>
               <div className="ind-img-col">
@@ -615,11 +531,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
           7. GLOBAL NETWORK MAP (CONTENT.md §2.7)
           ========================================================================= */}
       <section className="corp-hubs-map-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="hubs-map-header">
             <div>
               <span className="section-eyebrow text-accent">GLOBAL NETWORK</span>
-              <h2>Connected across the world's key trade lanes</h2>
+              <h2>Gateways on the routes that matter</h2>
             </div>
             <div className="hubs-selector-pills" role="group" aria-label="Select a gateway">
               {GATEWAYS.map((gw) => (
@@ -663,7 +579,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
               </div>
 
               <p className="hub-description-text">
-                Our gateways link Europe, the Middle East, Asia, the Americas and Oceania, so your shipment always has a direct, well-travelled route.
+                Choose a gateway to see its modes, local time and direct lanes across Europe, the Middle East, Asia, the Americas and Oceania.
               </p>
 
               <div className="network-side-stats">
@@ -689,40 +605,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
       </section>
 
       {/* =========================================================================
-          8. TRUST MATRIX (CONTENT.md §2.8)
-          ========================================================================= */}
-      <section className="corp-trust-matrix-section">
-        <div className="ngf-container-wide">
-          <div className="section-center-header">
-            <span className="section-eyebrow">SAFE HANDS</span>
-            <h2>Your cargo is safe with us</h2>
-            <div className="section-header-line" />
-          </div>
-
-          <div className="trust-matrix-grid">
-            {TRUST_TILES.map((tile) => (
-              <div key={tile.title} className="trust-pillar-card">
-                <div className="trust-pillar-icon">{tile.icon}</div>
-                <div>
-                  <h3>{tile.title}</h3>
-                  <p>{tile.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           9. BARCODE SPOTLIGHT (CONTENT.md §2.9)
           ========================================================================= */}
       <section className="corp-barcode-spotlight-section">
-        <div className="ngf-container-wide barcode-spotlight-grid">
+        <div className="cv-container-wide barcode-spotlight-grid">
           <div className="barcode-text-col">
-            <span className="section-eyebrow text-accent">SMART LABELS</span>
-            <h2>One label. Every checkpoint. Zero guesswork.</h2>
+            <span className="section-eyebrow text-accent">SCAN BY SCAN</span>
+            <h2>The label is the thread through the whole journey.</h2>
             <p>
-              Every {COMPANY_SHORT} piece carries a high-density Code 128 barcode linked to your tracking ID. Each scan, at collection, at the gateway, through customs and at the door, updates your tracking page instantly.
+              {COMPANY_SHORT} prints a Code 128 barcode for every piece. Scan it at pickup, gateway, customs or doorstep and your tracking page moves with it.
             </p>
             <div className="barcode-specs-row">
               <div className="b-spec">
@@ -765,7 +656,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
                 </div>
                 <div className="th-cell">
                   <small>SERVICE</small>
-                  <strong>PRIORITY EXPRESS</strong>
+                  <strong>VELTRIX EXPRESS</strong>
                 </div>
               </div>
 
@@ -784,13 +675,81 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
       </section>
 
       {/* =========================================================================
-          10. OUR COMMITMENTS (CONTENT.md §2.10, Option A)
+          4. ABOUT STRIP (CONTENT.md §2.4)
+          ========================================================================= */}
+      <section className="corp-about-section">
+        <div className="cv-container-wide corp-about-grid">
+          {/* Left Stacked Image Stage */}
+          <div className="about-image-stage">
+            <div className="about-main-img-wrapper">
+              <ResponsiveImage
+                name="about-operations"
+                alt="A warehouse worker scanning stock while holding a tablet"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                imgClassName="about-main-img"
+              />
+            </div>
+
+            {/* Floating Secondary Thumbnail */}
+            <div className="about-thumb-overlap">
+              <ResponsiveImage
+                name="about-team"
+                alt="A warehouse coordinator checking a tablet"
+                sizes="72px"
+                imgClassName="about-thumb-img"
+              />
+              <div className="about-thumb-caption">
+                <strong>A Team That Answers</strong>
+                <small>One contact stays with your cargo</small>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Text Content */}
+          <div className="about-text-content">
+            <span className="section-eyebrow">WHO WE ARE</span>
+            <h2>A world of routes, run like one well-planned journey.</h2>
+            <p className="about-lead">
+              {COMPANY} brings express, freight, vehicle and high-security transport together. The team that books your cargo stays with it until it is signed for, so you have one place to ask and one answer.
+            </p>
+
+            {/* "Years moving cargo" stays hidden until the owner confirms the founding year;
+                "Continents served" (CONTENT §2.7) fills the third tile. */}
+            <div className="about-stats-strip">
+              <div className="about-stat-item">
+                <strong className="font-mono text-accent">24/7</strong>
+                <span>Global operations desk</span>
+              </div>
+              <div className="about-stat-item">
+                <strong className="font-mono text-accent">1</strong>
+                <span>Tracking ID from start to finish</span>
+              </div>
+              <div className="about-stat-item">
+                <strong className="font-mono text-accent">5</strong>
+                <span>Continents served</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="btn-corp-primary"
+              onClick={() => onNavigate('about')}
+            >
+              <span>Meet {COMPANY_SHORT}</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          10. OUR PROMISES (CONTENT.md §2.10, Option A)
           ========================================================================= */}
       <section className="corp-testimonial-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="section-center-header">
-            <span className="section-eyebrow">OUR COMMITMENTS</span>
-            <h2>What you can hold us to</h2>
+            <span className="section-eyebrow">OUR PROMISES</span>
+            <h2>Three things we will always do</h2>
             <div className="section-header-line" />
           </div>
 
@@ -807,19 +766,64 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
       </section>
 
       {/* =========================================================================
-          11. MODES WE CONNECT (CONTENT.md §2.11)
+          8. TRUST MATRIX (CONTENT.md §2.8)
           ========================================================================= */}
-      <section className="corp-partners-strip">
-        <div className="ngf-container-wide">
-          <div className="partners-label">MODES WE CONNECT</div>
-          <ul className="modes-row">
-            {MODES.map((mode) => (
-              <li key={mode.label} className="mode-card">
-                {mode.icon}
-                <span>{mode.label}</span>
-              </li>
+      <section className="corp-trust-matrix-section">
+        <div className="cv-container-wide">
+          <div className="section-center-header">
+            <span className="section-eyebrow">CARGO CARE</span>
+            <h2>How we look after your goods</h2>
+            <div className="section-header-line" />
+          </div>
+
+          <div className="trust-matrix-grid">
+            {TRUST_TILES.map((tile) => (
+              <div key={tile.title} className="trust-pillar-card">
+                <div className="trust-pillar-icon">{tile.icon}</div>
+                <div>
+                  <h3>{tile.title}</h3>
+                  <p>{tile.body}</p>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          13. FAQ (CONTENT.md §2.13)
+          ========================================================================= */}
+      <section className="corp-faq-section">
+        <div className="cv-container">
+          <div className="section-center-header">
+            <span className="section-eyebrow">GOOD TO KNOW</span>
+            <h2>Questions we hear often</h2>
+            <div className="section-header-line" />
+          </div>
+
+          <div className="faq-accordion-list">
+            {FAQS.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div key={index} className={`faq-item-card ${isOpen ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-question-toggle"
+                    onClick={() => setOpenFaq(isOpen ? null : index)}
+                    aria-expanded={isOpen}
+                  >
+                    <span>{faq.q}</span>
+                    {isOpen ? <ChevronUp size={18} className="text-accent" /> : <ChevronDown size={18} />}
+                  </button>
+                  {isOpen && (
+                    <div className="faq-answer-pane animate-fade-in">
+                      <p>{faq.a}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -835,10 +839,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
           imgClassName="callback-banner-img"
         />
         <div className="callback-banner-overlay" />
-        <div className="ngf-container callback-inner">
+        <div className="cv-container callback-inner">
           <div className="callback-text-block">
-            <h3>Need an urgent collection or a custom rate?</h3>
-            <p>Leave your number and a coordinator will call you back, usually within 30 minutes during business hours.</p>
+            <h3>Time-critical pickup or unusual cargo?</h3>
+            <p>Leave a number and our team calls you back, usually within 30 minutes in business hours.</p>
           </div>
 
           {cbReference ? (
@@ -881,7 +885,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
               />
 
               <button type="submit" className="btn-callback-submit" disabled={cbSubmitting}>
-                <span>{cbSubmitting ? 'Sending…' : 'Request a Callback'}</span>
+                <span>{cbSubmitting ? 'Sending…' : 'Call Me Back'}</span>
                 <ArrowRight size={16} />
               </button>
             </form>
@@ -892,42 +896,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
         </div>
       </section>
 
-      {/* =========================================================================
-          13. FAQ (CONTENT.md §2.13)
-          ========================================================================= */}
-      <section className="corp-faq-section">
-        <div className="ngf-container">
-          <div className="section-center-header">
-            <span className="section-eyebrow">COMMON QUESTIONS</span>
-            <h2>Frequently Asked Questions</h2>
-            <div className="section-header-line" />
-          </div>
-
-          <div className="faq-accordion-list">
-            {FAQS.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div key={index} className={`faq-item-card ${isOpen ? 'open' : ''}`}>
-                  <button
-                    type="button"
-                    className="faq-question-toggle"
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    aria-expanded={isOpen}
-                  >
-                    <span>{faq.q}</span>
-                    {isOpen ? <ChevronUp size={18} className="text-accent" /> : <ChevronDown size={18} />}
-                  </button>
-                  {isOpen && (
-                    <div className="faq-answer-pane animate-fade-in">
-                      <p>{faq.a}</p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

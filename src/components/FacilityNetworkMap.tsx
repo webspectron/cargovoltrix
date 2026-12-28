@@ -59,7 +59,7 @@ export const FacilityNetworkMap: React.FC<FacilityNetworkMapProps> = ({ onContac
 
         // Outer glow
         L.polyline(arc, {
-          color: '#D3070B',
+          color: '#C74300',
           weight: 4,
           opacity: 0.2,
           dashArray: '8, 8'
@@ -67,7 +67,7 @@ export const FacilityNetworkMap: React.FC<FacilityNetworkMapProps> = ({ onContac
 
         // Inner crisp line
         L.polyline(arc, {
-          color: '#D3070B',
+          color: '#C74300',
           weight: 2,
           opacity: 0.75,
           dashArray: '6, 6'

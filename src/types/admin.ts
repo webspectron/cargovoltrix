@@ -75,7 +75,7 @@ export interface QuoteRequest {
   // Internal Admin Area
   internalNotes?: string;
   pricing?: QuoteRequestPricing;
-  convertedShipmentId?: string; // Linked shipment e.g. SC7K2M9P
+  convertedShipmentId?: string; // Linked shipment e.g. CV7K2M9P
 }
 
 export interface AuditLogEntry {
@@ -102,7 +102,7 @@ export interface AdminDocument {
   id: string; // e.g. LBL-2026-00881, REC-2026-00481, INV-2026-00321, BOL-2026-00184
   docType: DocumentType;
   title: string;
-  shipmentTracking: string; // e.g. SC7K2M9P
+  shipmentTracking: string; // e.g. CV7K2M9P
   
   // Parties
   senderName: string;

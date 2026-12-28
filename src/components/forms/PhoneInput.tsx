@@ -65,10 +65,10 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
   const plausible = isPlausiblePhone(country, national);
 
   return (
-    <div className="ngf-phone-input">
+    <div className="cv-phone-input">
       <select
         aria-label="Country calling code"
-        className={`${className} ngf-phone-code`}
+        className={`${className} cv-phone-code`}
         value={country}
         onChange={(e) => {
           setCountry(e.target.value);
@@ -84,7 +84,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
         type="tel"
         inputMode="tel"
         autoComplete="tel-national"
-        className={`${className} ngf-phone-number`}
+        className={`${className} cv-phone-number`}
         placeholder={placeholder}
         required={required}
         value={national}
@@ -94,7 +94,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
           emit(country, e.target.value);
         }}
       />
-      {!plausible && <small className="ngf-phone-hint">Check the number for {getCountry(country)?.name || country}.</small>}
+      {!plausible && <small className="cv-phone-hint">Check the number for {getCountry(country)?.name || country}.</small>}
     </div>
   );
 };

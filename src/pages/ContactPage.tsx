@@ -48,7 +48,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
   const [tracking, setTracking] = useState('');
   const [gatewayCode, setGatewayCode] = useState(getGateway(initialGateway) ? initialGateway : '');
   const [message, setMessage] = useState('');
-  // The server's reference (SC-TKT-######) and the email it was sent with.
+  // The server's reference (CV-TKT-######) and the email it was sent with.
   const [ticket, setTicket] = useState<{ id: string; email: string } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -66,7 +66,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
       return;
     }
 
-    // The server stores the message and issues the SC-TKT reference.
+    // The server stores the message and issues the CV-TKT reference.
     setSubmitting(true);
     try {
       const saved = await api.submitContactMessage({
@@ -106,13 +106,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
   };
 
   return (
-    <div className="ngf-page-contact">
+    <div className="cv-page-contact">
       {/* =========================================================================
           1. HERO (CONTENT §8.3)
           ========================================================================= */}
-      <section className="ngf-contact-hero">
+      <section className="cv-contact-hero">
         <div className="contact-hero-bg-overlay" />
-        <div className="ngf-container-wide contact-hero-inner">
+        <div className="cv-container-wide contact-hero-inner">
           {/* Regulatory line from admin Settings, only when set (tracker Blocked #20). */}
           {regulatoryLine && (
             <div className="contact-hero-pill animate-fade-in">
@@ -120,10 +120,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
             </div>
           )}
 
-          <h1 className="contact-hero-title animate-fade-in">Talk to {COMPANY_SHORT}</h1>
+          <h1 className="contact-hero-title animate-fade-in">Let’s talk cargo</h1>
 
           <p className="contact-hero-lead animate-fade-in">
-            Questions, quotes or a shipment that needs attention: a real coordinator will get back to you.
+            Ask about a route, a rate or a consignment already on its way. A person will reply.
           </p>
         </div>
       </section>
@@ -131,7 +131,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
       {/* =========================================================================
           2. FORM & CHANNELS
           ========================================================================= */}
-      <div className="ngf-container-wide ngf-contact-body">
+      <div className="cv-container-wide cv-contact-body">
         <div className="contact-grid">
           {/* Left Column: Form & Confirmation */}
           <div className="contact-form-card">
@@ -140,7 +140,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                 <div className="success-icon-badge">
                   <CheckCircle2 size={48} className="text-emerald" />
                 </div>
-                <h2>Message received.</h2>
+                <h2>Your message is in.</h2>
 
                 <div className="ticket-summary-box">
                   <p>
@@ -164,7 +164,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                       className="btn-corp-ghost"
                       onClick={() => onNavigate('track')}
                     >
-                      <span>Track a Shipment</span>
+                      <span>Track My Cargo</span>
                       <ArrowRight size={16} />
                     </button>
                   )}
@@ -173,7 +173,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
             ) : (
               <form onSubmit={handleSubmit} className="contact-form">
                 <div className="form-header-row">
-                  <h2>Send us a message</h2>
+                  <h2>Write to us</h2>
                 </div>
 
                 {formError && (
@@ -193,7 +193,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                       autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="ngf-input"
+                      className="cv-input"
                     />
                   </div>
 
@@ -207,14 +207,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="ngf-input"
+                      className="cv-input"
                     />
                   </div>
                 </div>
 
                 <div className="form-row-2">
                   <div className="form-group">
-                    <label htmlFor="contact-phone">Phone <span className="ngf-field-optional">(optional)</span></label>
+                    <label htmlFor="contact-phone">Phone <span className="cv-field-optional">(optional)</span></label>
                     <input
                       id="contact-phone"
                       type="tel"
@@ -222,7 +222,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="With country code, e.g. +44"
-                      className="ngf-input"
+                      className="cv-input"
                     />
                   </div>
 
@@ -233,7 +233,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                       required
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="ngf-input"
+                      className="cv-input"
                     >
                       <option value="" disabled>Choose a topic</option>
                       {TOPICS.map((t) => (
@@ -245,24 +245,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
 
                 <div className="form-row-2">
                   <div className="form-group">
-                    <label htmlFor="contact-tracking">Tracking ID <span className="ngf-field-optional">(optional)</span></label>
+                    <label htmlFor="contact-tracking">Tracking ID <span className="cv-field-optional">(optional)</span></label>
                     <input
                       id="contact-tracking"
                       type="text"
                       value={tracking}
                       onChange={(e) => setTracking(e.target.value)}
                       placeholder={`e.g. ${TRACKING_ID_EXAMPLE}`}
-                      className="ngf-input font-mono"
+                      className="cv-input font-mono"
                     />
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="contact-gateway">Gateway <span className="ngf-field-optional">(optional)</span></label>
+                    <label htmlFor="contact-gateway">Gateway <span className="cv-field-optional">(optional)</span></label>
                     <select
                       id="contact-gateway"
                       value={gatewayCode}
                       onChange={(e) => setGatewayCode(e.target.value)}
-                      className="ngf-input"
+                      className="cv-input"
                     >
                       <option value="">No specific gateway</option>
                       {GATEWAYS.map((gw) => (
@@ -280,7 +280,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="ngf-input"
+                    className="cv-input"
                   />
                 </div>
 
@@ -339,7 +339,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
                   <Clock size={18} className="text-amber" />
                   <strong>24/7 Operations Desk.</strong>
                 </div>
-                <p>For active shipments, include your tracking ID for the fastest help.</p>
+                <p>Quote your tracking ID and we can look into it straight away.</p>
               </div>
             </div>
           </div>
@@ -348,7 +348,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate, initialGat
         {/* =========================================================================
             3. QUICK ANSWERS (CONTENT §8.3, items from §8.2)
             ========================================================================= */}
-        <section className="ngf-contact-faq-section">
+        <section className="cv-contact-faq-section">
           <div className="section-center-header">
             <h2>Quick answers</h2>
             <div className="section-header-line" />

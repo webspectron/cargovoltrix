@@ -1,6 +1,6 @@
-# Ship Crest Way
+# Cargo Veltrix
 
-Website and operations platform for Ship Crest Way (shipcrestway.com): public site with live shipment
+Website and operations platform for Cargo Veltrix (cargoveltrix.com): public site with live shipment
 tracking, quotes and bookings, and a private admin console for shipments, tracking events, documents,
 quotes and messages.
 

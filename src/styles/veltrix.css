@@ -1,0 +1,153 @@
+/* Cargo Veltrix brand layer (BRAND_GUIDE §9). Loaded after the page styles. It carries the logo's
+   forward lean: leaf-cornered buttons and cards, speed lines under headings, an orange swoosh. */
+
+/* Buttons: two sharp corners, two round ones. */
+.cv-app-shell .btn-corp-primary,
+.cv-app-shell .btn-corp-ghost,
+.cv-app-shell .btn-corp-ghost-dark,
+.cv-app-shell .btn-callback-submit,
+.cv-app-shell .cv-btn-top-quote {
+  border-radius: 3px 14px 3px 14px;
+}
+
+/* Header: navy utility bar closed by the orange stripe. */
+.cv-app-shell .cv-topbar {
+  border-bottom: 3px solid var(--cv-flame);
+}
+
+/* Section headings: leaning display type with three speed lines beneath. */
+.cv-app-shell .section-center-header h2 {
+  font-style: italic;
+}
+
+.cv-app-shell .section-header-line {
+  width: 72px;
+  height: 14px;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--cv-flame), var(--cv-flame)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--cv-primary-900), var(--cv-primary-900)) 12px 6px / 70% 3px no-repeat,
+    linear-gradient(var(--cv-flame), var(--cv-flame)) 24px 12px / 36% 2px no-repeat;
+  transform: skewX(-24deg);
+}
+
+.cv-app-shell .light .section-header-line {
+  background:
+    linear-gradient(var(--cv-flame), var(--cv-flame)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--cv-white), var(--cv-white)) 12px 6px / 70% 3px no-repeat,
+    linear-gradient(var(--cv-flame), var(--cv-flame)) 24px 12px / 36% 2px no-repeat;
+}
+
+/* Cards: leaf corners and a stripe that runs across on hover. */
+.cv-app-shell :is(.why-card, .trust-pillar-card, .commitment-card, .mode-card, .faq-item-card) {
+  border-radius: 4px 22px 4px 22px;
+}
+
+.cv-app-shell :is(.why-card, .trust-pillar-card, .commitment-card) {
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-app-shell :is(.why-card, .trust-pillar-card, .commitment-card)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--cv-flame);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-app-shell :is(.why-card, .trust-pillar-card, .commitment-card):hover::after {
+  transform: scaleX(1);
+}
+
+/* Home: the "why us" cards no longer overlap the hero (the order changed). */
+.cv-app-shell .why-choose-grid {
+  margin-top: 0;
+}
+
+/* Services: two wide columns instead of four narrow ones. */
+.cv-app-shell .services-showcase-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cv-app-shell .service-card {
+  border-radius: 4px 28px 4px 28px;
+}
+
+/* Footer: an orange swoosh along the top edge. */
+.cv-app-shell .cv-pro-footer-main {
+  border-top: 4px solid var(--cv-flame);
+}
+
+/* Home: transport modes as a slow ticker. */
+.cv-app-shell .modes-ticker {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.cv-app-shell .modes-ticker .modes-row {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  gap: 1rem;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 1rem 0 0;
+  animation: cv-ticker 32s linear infinite;
+}
+
+.cv-app-shell .modes-ticker .mode-card {
+  flex: none;
+  flex-direction: row;
+  gap: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  white-space: nowrap;
+}
+
+.cv-app-shell .modes-ticker:hover .modes-row {
+  animation-play-state: paused;
+}
+
+@keyframes cv-ticker {
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@media (max-width: 700px) {
+  .cv-app-shell .services-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-app-shell .modes-ticker {
+    mask-image: none;
+  }
+
+  .cv-app-shell .modes-ticker .modes-row {
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .cv-app-shell .modes-ticker .modes-row[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* Hero highlight in the logo orange: large text on navy. */
+.cv-app-shell .corp-hero-title .cv-highlight {
+  color: var(--cv-flame);
+}
+
+/* The same orange on the other dark page banners. */
+.cv-app-shell :is(.about-highlight-accent, .services-highlight-accent, .locations-highlight-accent) {
+  color: var(--cv-flame);
+}

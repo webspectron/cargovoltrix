@@ -12,23 +12,23 @@ export interface ServiceOption {
 export const SERVICE_OPTIONS: ServiceOption[] = [
   {
     id: 'express',
-    name: 'Priority Express Courier',
-    summary: 'Our fastest door-to-door service for urgent documents and parcels, worldwide.',
+    name: 'Veltrix Express',
+    summary: 'The quickest way we move urgent parcels and papers, to addresses around the world.',
   },
   {
     id: 'freight',
-    name: 'Scheduled Freight & Linehaul',
-    summary: 'Air, ocean and road freight on fixed departures, built for regular volumes and predictable transit.',
+    name: 'Global Freight Forwarding',
+    summary: 'Air, sea and road capacity on set departure days, planned around volumes that repeat.',
   },
   {
     id: 'vehicle',
-    name: 'Vehicle Shipping & Transport',
-    summary: 'International and domestic shipping for cars, motorcycles and fleet vehicles.',
+    name: 'Vehicle Logistics',
+    summary: 'Cars, bikes and fleets moved at home or across oceans.',
   },
   {
     id: 'vault',
-    name: 'Secure Vault & High-Value',
-    summary: 'Sealed, tamper-evident transport with restricted hand-offs for valuables and sensitive cargo.',
+    name: 'High-Security Cargo',
+    summary: 'Sealed carriage and tightly controlled hand-offs for cargo you cannot afford to lose.',
   },
 ];
 

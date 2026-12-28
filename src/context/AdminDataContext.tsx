@@ -12,7 +12,7 @@ import { shipmentStatusLabel } from '../shared/shipmentStatus';
 
 // The server assigns every tracking ID (BRAND_GUIDE §7). Shipments are built here as drafts
 // without one, and this stamps the ID the server returned onto the draft: the ID, the barcode,
-// and each piece's id and child label (SC7K2M9P-01).
+// and each piece's id and child label (CV7K2M9P-01).
 function withTrackingId<T extends Partial<Shipment>>(draft: T, trackingNumber: string): T {
   return {
     ...draft,
@@ -52,7 +52,7 @@ interface AdminDataContextType {
   convertQuoteToShipment: (quoteId: string) => Promise<Shipment | undefined>;
   /** Persists a new shipment; resolves with the server-assigned tracking ID applied. Rejects if the server refuses it. */
   createShipment: (shipmentData: Partial<Shipment>) => Promise<Shipment>;
-  /** Return to origin, persisted server-side: the return is its own shipment with a server-assigned SC ID. */
+  /** Return to origin, persisted server-side: the return is its own shipment with a server-assigned CV ID. */
   initiateReturn: (trackingNumber: string, reason: string) => Promise<{ success: boolean; error?: string; returnTrackingNumber?: string }>;
   updateSettings: (newSettings: Partial<AdminSettings>) => Promise<{ success: boolean; error?: string }>;
   markNotificationRead: (id: string) => void;
@@ -221,7 +221,7 @@ const normalizeShipment = (s: any): Shipment => {
     return () => unsubscribe();
   }, []);
 
-  // Normalises tracking IDs ("sc 7k2-m9p", child label SC7K2M9P-01 -> SC7K2M9P); anything else is
+  // Normalises tracking IDs ("cv 7k2-m9p", child label CV7K2M9P-01 -> CV7K2M9P); anything else is
   // matched as typed.
   const getShipment = (trackingNumber: string) => {
     const wanted = parseTrackingInput(trackingNumber)?.trackingId ?? trackingNumber.trim().toUpperCase();
@@ -739,7 +739,7 @@ const normalizeShipment = (s: any): Shipment => {
       recipientState: destState,
       cargoDescription: tq.cargoDescription || 'Commercial Freight Cargo',
       shipmentType: tq.cargoType || 'Parcel',
-      service: tq.requestedService || 'Priority Express',
+      service: tq.requestedService || 'Veltrix Express',
       weightLbs: tq.totalWeightLbs || 0,
       pieces: typeof tq.pieces === 'number' ? tq.pieces : 1,
       // The accepted quote price, if one was published; no invented amount otherwise.
@@ -775,7 +775,7 @@ const normalizeShipment = (s: any): Shipment => {
       recipientState: destState,
       cargoDescription: tq.cargoDescription || 'Commercial Freight Cargo',
       shipmentType: tq.cargoType || 'Parcel',
-      service: tq.requestedService || 'Priority Express',
+      service: tq.requestedService || 'Veltrix Express',
       weightLbs: tq.totalWeightLbs || 0,
       pieces: typeof tq.pieces === 'number' ? tq.pieces : 1,
       fileSize: '95 KB',

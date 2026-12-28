@@ -69,14 +69,14 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="ngf-header-wrapper">
-      <button type="button" className="ngf-skip-link" onClick={skipToContent}>
+    <header className="cv-header-wrapper">
+      <button type="button" className="cv-skip-link" onClick={skipToContent}>
         Skip to main content
       </button>
       {/* 1. TOP UTILITY BAR (Hidden completely on mobile to eliminate clutter) */}
-      <div className="ngf-topbar hide-mobile-topbar">
-        <div className="ngf-container-wide ngf-topbar-inner">
-          <div className="ngf-topbar-left">
+      <div className="cv-topbar hide-mobile-topbar">
+        <div className="cv-container-wide cv-topbar-inner">
+          <div className="cv-topbar-left">
             <div className="topbar-item">
               <Clock size={13} className="text-emerald" />
               <span>24/7 Global Support</span>
@@ -104,23 +104,23 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* 2. MAIN NAVIGATION BAR */}
-      <div className="ngf-main-header">
-        <div className="ngf-container-wide ngf-header-inner">
+      <div className="cv-main-header">
+        <div className="cv-container-wide cv-header-inner">
           {/* Brand Logo */}
-          <a href="#/" className="ngf-logo-wrap" onClick={goHome} aria-label={`${COMPANY} home`}>
+          <a href="#/" className="cv-logo-wrap" onClick={goHome} aria-label={`${COMPANY} home`}>
             <img
               src={LOGO_WEB}
               width={LOGO_WEB_WIDTH}
               height={LOGO_WEB_HEIGHT}
               alt={LOGO_ALT}
-              className="ngf-brand-logo-img"
+              className="cv-brand-logo-img"
               onError={(e) => {
                 const target = e.currentTarget;
                 target.style.display = 'none';
                 const parent = target.parentElement;
-                if (parent && !parent.querySelector('.ngf-fallback-logo')) {
+                if (parent && !parent.querySelector('.cv-fallback-logo')) {
                   const fallback = document.createElement('div');
-                  fallback.className = 'ngf-fallback-logo';
+                  fallback.className = 'cv-fallback-logo';
                   fallback.textContent = COMPANY;
                   parent.appendChild(fallback);
                 }
@@ -129,59 +129,59 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="ngf-nav-links">
+          <nav className="cv-nav-links">
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'track' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'track' ? 'active' : ''}`}
               onClick={() => handleNav('track')}
             >
               Track
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'ship' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'ship' ? 'active' : ''}`}
               onClick={() => handleNav('ship')}
             >
               Ship
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'services' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'services' ? 'active' : ''}`}
               onClick={() => handleNav('services')}
             >
               Services
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'locations' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'locations' ? 'active' : ''}`}
               onClick={() => handleNav('locations')}
             >
               Network
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'about' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'about' ? 'active' : ''}`}
               onClick={() => handleNav('about')}
             >
               About
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'reviews' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'reviews' ? 'active' : ''}`}
               onClick={() => handleNav('reviews')}
             >
               Reviews
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'help' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'help' ? 'active' : ''}`}
               onClick={() => handleNav('help')}
             >
               Help
             </button>
             <button
               type="button"
-              className={`ngf-nav-link ${activePage === 'contact' ? 'active' : ''}`}
+              className={`cv-nav-link ${activePage === 'contact' ? 'active' : ''}`}
               onClick={() => handleNav('contact')}
             >
               Contact
@@ -189,21 +189,21 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Header Primary Action Button */}
-          <div className="ngf-header-actions">
+          <div className="cv-header-actions">
             <button
               type="button"
-              className="ngf-btn-top-quote"
+              className="cv-btn-top-quote"
               onClick={() => handleNav('quote')}
             >
               <Calculator size={15} />
-              <span>Get a Quote</span>
+              <span>Get My Rate</span>
             </button>
           </div>
 
           {/* Mobile Hamburger Toggle Button */}
           <button
             type="button"
-            className={`ngf-mobile-toggle-btn ${mobileMenuOpen ? 'is-active' : ''}`}
+            className={`cv-mobile-toggle-btn ${mobileMenuOpen ? 'is-active' : ''}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
@@ -215,9 +215,9 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* 3. EXECUTIVE MOBILE DRAWER OVERLAY */}
       {mobileMenuOpen && (
-        <div className="ngf-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
+        <div className="cv-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
           <div
-            className="ngf-mobile-drawer-sheet animate-slide-left"
+            className="cv-mobile-drawer-sheet animate-slide-left"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -249,7 +249,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <Package size={20} />
                 </div>
                 <div className="action-text">
-                  <strong>Track a Shipment</strong>
+                  <strong>Track My Cargo</strong>
                   <small>Live milestones for your tracking ID</small>
                 </div>
                 <ChevronRight size={16} className="action-arrow" />
@@ -264,7 +264,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <Calculator size={20} />
                 </div>
                 <div className="action-text">
-                  <strong>Get a Quote</strong>
+                  <strong>Get My Rate</strong>
                   <small>A coordinator sends your rate</small>
                 </div>
                 <ChevronRight size={16} className="action-arrow" />

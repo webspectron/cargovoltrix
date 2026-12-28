@@ -68,7 +68,7 @@ export interface PackagePiece {
   id: string;
   pieceNumber: number;
   totalPieces: number;
-  trackingNumber: string; // e.g. "SC7K2M9P-01"
+  trackingNumber: string; // e.g. "CV7K2M9P-01"
   status: ShipmentStatus;
   statusText: string;
   currentLocation: string;

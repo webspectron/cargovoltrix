@@ -22,32 +22,32 @@ export const LocationsPage: React.FC<LocationsPageProps> = ({ onNavigate }) => {
     .filter((group) => group.gateways.length > 0);
 
   return (
-    <div className="ngf-page-locations">
+    <div className="cv-page-locations">
       {/* =========================================================================
           1. CINEMATIC HERO SECTION
           ========================================================================= */}
-      <section className="ngf-locations-hero">
+      <section className="cv-locations-hero">
         <ResponsiveImage
           name="locations-hero"
-          alt="A cargo ship sailing through sea mist, seen from above"
+          alt="A cargo ship in harbour at dusk"
           eager
           sizes="100vw"
           className="locations-hero-media"
           imgClassName="locations-hero-img"
         />
         <div className="locations-hero-bg-overlay" />
-        <div className="ngf-container-wide locations-hero-inner">
+        <div className="cv-container-wide locations-hero-inner">
           <div className="locations-hero-pill animate-fade-in">
             <span className="locations-pulse-dot" />
             <span>GLOBAL NETWORK</span>
           </div>
 
           <h1 className="locations-hero-title animate-fade-in">
-            Wherever it's going, <span className="locations-highlight-accent">we're already connected.</span>
+            Wherever you send it, <span className="locations-highlight-accent">we have a route there.</span>
           </h1>
 
           <p className="locations-hero-lead animate-fade-in">
-            Our gateways and trade lanes link the world's major markets, so your cargo moves on routes we know well.
+            Our gateways connect major markets, giving your cargo a familiar path between them.
           </p>
         </div>
       </section>
@@ -55,17 +55,17 @@ export const LocationsPage: React.FC<LocationsPageProps> = ({ onNavigate }) => {
       {/* =========================================================================
           2. MAIN BODY: MAP & GATEWAY CARDS
           ========================================================================= */}
-      <div className="ngf-container-wide ngf-locations-content">
+      <div className="cv-container-wide cv-locations-content">
         <div className="locations-map-feature animate-fade-in">
           <div className="map-card-header">
             <div className="map-badge-pill font-mono">GLOBAL NETWORK</div>
-            <h2>Gateways & scheduled trade lanes</h2>
+            <h2>Hubs and the lanes between them</h2>
           </div>
           <FacilityNetworkMap onContactGateway={contactGateway} />
         </div>
 
         <div className="facilities-section-head">
-          <h2>Our gateways</h2>
+          <h2>Gateway directory</h2>
         </div>
 
         <div className="gateway-regions">
@@ -122,7 +122,7 @@ export const LocationsPage: React.FC<LocationsPageProps> = ({ onNavigate }) => {
         </div>
 
         <p className="gateways-footnote">
-          Don't see your city? We deliver well beyond these gateways. Ask us about your lane.
+          City not listed? Deliveries reach well past our gateways, so ask about your route.
         </p>
       </div>
     </div>

@@ -1,6 +1,6 @@
-# Ship Crest Way — Brand Guide
+# Cargo Veltrix — Brand Guide
 
-> **Context:** The Ship Crest Way platform is **already built and working**: public website, tracking engine, Express/SQLite API,
+> **Context:** The Cargo Veltrix platform is **already built and working**: public website, tracking engine, Express/SQLite API,
 > admin console, documents and quotes. Claude is acting as a **senior professional developer** maintaining and improving
 > this existing codebase. Nothing here is built from scratch; every task modifies the working system in place and must
 > leave it working. See `CLAUDE.md §0`.
@@ -11,20 +11,20 @@
 
 | Context | Use |
 |---|---|
-| Legal line, invoices, terms, footer copyright | **Ship Crest Way** (`LEGAL_NAME`) |
-| First mention on a page, titles, meta | **Ship Crest Way** (`COMPANY`) |
-| Repeated mentions, buttons, UI labels | **Ship Crest Way** (`COMPANY_SHORT`) |
+| Legal line, invoices, terms, footer copyright | **Cargo Veltrix** (`LEGAL_NAME`) |
+| First mention on a page, titles, meta | **Cargo Veltrix** (`COMPANY`) |
+| Repeated mentions, buttons, UI labels | **Cargo Veltrix** (`COMPANY_SHORT`) |
 
-All three come from `src/config/brand.ts`; never hard-code them. The full name is also the short name. `SC` is an ID prefix only, not a name for copy.
+All three come from `src/config/brand.ts`; never hard-code them. The full name is also the short name. `CV` is an ID prefix only, not a name for copy.
 
-Copyright line: `© {currentYear} Ship Crest Way. All rights reserved.` (year computed, not hard-coded).
+Copyright line: `© {currentYear} Cargo Veltrix. All rights reserved.` (year computed, not hard-coded).
 
 ## 2. Positioning
 
-**One line:** Ship Crest Way moves time-critical and high-value cargo across borders, with one tracking number
+**One line:** Cargo Veltrix moves time-critical and high-value cargo across borders, with one tracking number
 and one accountable team from pickup to proof of delivery.
 
-**Tagline:** *Ship Crest Way* (`TAGLINE` in `brand.ts`).
+**Tagline:** *Global Logistics Solutions* (`TAGLINE` in `brand.ts`).
 
 **Pillars** (every page should reinforce at least one):
 1. **Global reach.** Air, ocean and road connected under one network.
@@ -46,12 +46,11 @@ and one accountable team from pickup to proof of delivery.
 
 ## 4. Colour
 
-The palette follows the logo: black lettering with red accents. Tokens live in
-`src/styles/tokens.css`.
+The palette comes from the logo: deep navy and flame orange. Tokens live in `src/styles/tokens.css`.
 
-- **Brand Primary** = graphite (the logo black).
-- **Brand Accent** = brand red (500 = `#D3070B`).
-- **Ink / Deep** = a very dark graphite for the dark hero, footer and admin sidebar.
+- **Brand Primary** = navy (the "CARGO VEL" lettering).
+- **Brand Accent** = orange. 500 (`#C74300`) is the text-safe shade; `--cv-flame` (`#F85000`) is the logo orange for large text and decoration.
+- **Ink / Deep** = very dark navy for the dark hero, footer and admin sidebar.
 - **Contrast:** body text on backgrounds ≥ 4.5:1; large text/buttons ≥ 3:1. Adjust lightness, not hue.
 
 ### 4.1 Token names
@@ -59,61 +58,59 @@ The palette follows the logo: black lettering with red accents. Tokens live in
 ```css
 :root {
   /* Brand */
-  --ngf-primary-50 … --ngf-primary-900;   /* graphite */
-  --ngf-accent-50  … --ngf-accent-900;    /* brand red */
-  --ngf-ink-950, --ngf-ink-900, --ngf-ink-800, --ngf-ink-700;  /* deep surfaces */
+  --cv-primary-50 … --cv-primary-900;   /* navy */
+  --cv-accent-50  … --cv-accent-900;    /* orange */
+  --cv-ink-950, --cv-ink-900, --cv-ink-800, --cv-ink-700;  /* deep surfaces */
 
   /* Semantic (keep: shipment status colours must stay universally readable) */
-  --ngf-success-*  (green)   /* Delivered */
-  --ngf-warning-*  (amber)   /* Delayed / Exception pending */
-  --ngf-danger-*   (red)     /* Exception / Held */
-  --ngf-info-*     (blue)    /* In transit */
+  --cv-success-*  (green)   /* Delivered */
+  --cv-warning-*  (amber)   /* Delayed / Exception pending */
+  --cv-danger-*   (red)     /* Exception / Held */
+  --cv-info-*     (blue)    /* In transit */
 
   /* Neutrals */
-  --ngf-slate-50 … --ngf-slate-900, --ngf-white;
+  --cv-slate-50 … --cv-slate-900, --cv-white;
 
   /* Role aliases, which components should use */
-  --ngf-color-bg, --ngf-color-surface, --ngf-color-text, --ngf-color-muted,
-  --ngf-color-brand, --ngf-color-brand-contrast, --ngf-color-accent, --ngf-color-border, --ngf-color-focus;
+  --cv-color-bg, --cv-color-surface, --cv-color-text, --cv-color-muted,
+  --cv-color-brand, --cv-color-brand-contrast, --cv-color-accent, --cv-color-border, --cv-color-focus;
 }
 ```
 
-Component classes use the `ngf-` prefix (e.g. `.ngf-nav-link`, `.ngf-timeline-card`).
+Component classes use the `cv-` prefix (e.g. `.cv-nav-link`, `.cv-timeline-card`).
 
 ### 4.2 Palette
 
 | Role | Hex | Notes |
 |---|---|---|
-| Primary 900 (main buttons, headings) | `#171717` | graphite; full scale in `src/styles/tokens.css` |
-| Accent 500 | `#D3070B` | brand red (Track button, highlights). Use Accent 600 `#B50407` for small red text on white, Accent 400 `#FE7060` for small red text on Ink |
-| Ink 950 | `#141414` | hero/footer/admin sidebar (7.8% lightness) |
-| Text on light | `#171717` | 17.93:1 on white (muted `#525252`: 7.81:1) |
-| Text on dark | `#FFFFFF` | 18.42:1 on Ink 950 (muted `#D4D4D4`: 12.43:1). Accent 500 on Ink is 3.34:1: large text/icons only |
+| Primary 900 (headings, mark) | `#061438` | navy |
+| Accent 500 (buttons, small text on white) | `#C74300` | white text passes 4.5:1 |
+| Accent 400 (small text on Ink) | `#FF7A2E` | |
+| Flame (large headlines, stripes) | `#F85000` | the logo orange; not for small text on white |
+| Ink 950 | `#040E2C` | hero, footer, admin sidebar |
 
 ## 5. Typography
 
-Keep the current, well-performing trio (already loaded in `index.html`):
+Self-hosted (`src/assets/fonts/`, Latin and Latin Extended WOFF2, `font-display: swap`).
 
 | Use | Font | Weights |
 |---|---|---|
-| Display / headings | Plus Jakarta Sans | 600, 700, 800 |
-| Body / UI | Inter | 400, 500, 600 |
-| Tracking IDs, codes, labels | JetBrains Mono | 500, 600 |
+| Display / headings | Sora | 600, 700, 800 |
+| Body / UI | Manrope | 400, 500, 600 |
+| Tracking IDs, codes, labels | IBM Plex Mono | 500, 600 |
 
-- Headings: tight tracking (-0.02em), line-height 1.1.
+- Headings: tight tracking (-0.02em), line-height 1.1. Hero and centred section headings lean (italic), like the logo.
 - Body: 16px min (17–18px on marketing pages), line-height 1.6.
-- Fonts are self-hosted (`src/assets/fonts/`, Latin and Latin Extended WOFF2, `font-display: swap`); see the README there.
 
 ## 6. Logo usage
 
-- Source: `images/Logo.png` (2148×732 transparent PNG; a vector original is still wanted): container ship, red parcel
-  box, red "SHIP", black "CREST WAY".
+- Source: `images/Cargo Veltrix Global Logistics Logo.png` (2170×725 transparent PNG; a vector original is still wanted):
+  globe, aircraft, container ship and truck emblem, navy and orange wordmark.
   `scripts/optimize-images.mjs --brand` builds the files in `Public/brand/`: `logo.png` (full colour), `logo-white.png`
-  (dark surfaces: only the black "CREST WAY" lettering turns white), `mark.png` (the red parcel box),
-  the favicons and app icons, `og-image.jpg`, and the small WebP copies `logo-web.webp` and `logo-white-web.webp`
-  (618×192). `/brand` files are cached for 30 days, so after a logo change give them a new name or `?v=` query.
-- Header uses the full-colour logo on light surfaces, the white logo on Ink.
-- Clear space = height of the "C" in "CREST" around the logo. Minimum width: 180px (the lockup is about 3.2:1).
+  (dark surfaces: navy lettering turns white and the emblem gets a white keyline), `mark.png` (an orange "V" swoosh on navy,
+  drawn in the script), the favicons and app icons, `og-image.jpg`, and the small WebP copies (661×192).
+- Header uses the full-colour logo; dark surfaces use the white one.
+- Clear space = the height of the "C" in "CARGO" around the logo. Minimum width: 180px.
 - Never stretch, recolour, add shadows, or place on busy photos without an overlay.
 
 ## 7. Tracking ID and other identifiers
@@ -121,16 +118,16 @@ Keep the current, well-performing trio (already loaded in `index.html`):
 **Tracking ID (8 characters exactly):** `SC` + 6 characters from the safe alphabet (`TRACKING_PREFIX` in `brand.ts`).
 
 ```
-Format:    SC + [6 chars]            e.g. SC7K2M9P, SCQ4X8TA
+Format:    CV + [6 chars]            e.g. CV7K2M9P, CVQ4X8TA
 Alphabet:  23456789ABCDEFGHJKLMNPQRSTUVWXYZ   (no 0/O, 1/I, to avoid misreading)
 Capacity:  32^6 = 1,073,741,824 unique IDs
-Regex:     ^SC[2-9A-HJ-NP-Z]{6}$
-Input:     trim, uppercase, strip spaces and dashes before validating ("sc 7k2-m9p" → SC7K2M9P)
+Regex:     ^CV[2-9A-HJ-NP-Z]{6}$
+Input:     trim, uppercase, strip spaces and dashes before validating ("sc 7k2-m9p" → CV7K2M9P)
 ```
 
 - One shared module, `src/shared/trackingId.ts`, used by the server and the client. **The server is the authority:**
   `server/trackingIds.ts` generates with `crypto.randomInt`, checks uniqueness against the DB and retries on collision.
-- **Multi-piece child labels:** base ID + piece suffix, e.g. `SC7K2M9P-01`, `SC7K2M9P-02`. The tracking ID
+- **Multi-piece child labels:** base ID + piece suffix, e.g. `CV7K2M9P-01`, `CV7K2M9P-02`. The tracking ID
   itself stays 8 characters, and a search for a child label resolves to the parent.
 - **Returns:** a return gets its own new SC ID and is linked to the original (no `RTO-` prefix).
 
@@ -139,11 +136,11 @@ Input:     trim, uppercase, strip spaces and dashes before validating ("sc 7k2-m
 
 | Reference | Format | Example |
 |---|---|---|
-| Security seal | `SC-SL-######` | SC-SL-892401 |
-| Support / contact ticket | `SC-TKT-######` | SC-TKT-418230 |
-| Invoice | `SC-INV-######` | SC-INV-004091 |
-| Customer review | `SC-REV-######` | SC-REV-305718 |
-| Tracking ID not yet assigned | `SC······` placeholder | shown until the server returns the ID |
+| Security seal | `CV-SL-######` | CV-SL-892401 |
+| Support / contact ticket | `CV-TKT-######` | CV-TKT-418230 |
+| Invoice | `CV-INV-######` | CV-INV-004091 |
+| Customer review | `CV-REV-######` | CV-REV-305718 |
+| Tracking ID not yet assigned | `CV······` placeholder | shown until the server returns the ID |
 | Quote | `QR-2026-#####` | server-issued; format still open (tracker Blocked #35) |
 
 ## 8. Imagery
@@ -153,15 +150,17 @@ handing over parcels, customs and documentation, vehicles on carriers. Natural l
 cheesy stock handshakes. Diverse global settings (Africa, Europe, Asia, the Americas, the Middle East).
 No photo may show a company name or logo.
 
-**Pipeline:** source photos live in `images/free-stock/` (credits in `SOURCES.md`) and `images/free-cc0/`.
+**Pipeline:** source photos live in `images/veltrix/` (credits in `SOURCES.md`).
 `scripts/optimize-images.mjs` writes WebP + JPG per width into `Public/images/site/` and the manifest
 `src/data/siteImages.ts` (`SITE_IMAGES`), which `<ResponsiveImage>` reads. Slot names, pages and alt text: CONTENT §12.
 
 ## 9. UI details that carry the brand
 
-- **Radius:** 14px cards, 10px inputs, 999px pills.
-- **Shadows:** soft and layered (they also sell the 3D depth), e.g.
-  `0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .08)`; lifted state adds `0 24px 48px rgb(0 0 0 / .12)`.
-- **Buttons:** Primary = brand fill; Secondary = outline; the "Track" button always uses the accent.
-- **Icons:** lucide-react, 1.75 stroke, sized 18/20/24.
-- **Status chips:** fixed semantic colours (see §4.1), never brand colours, so status is always readable.
+The brand layer is `src/styles/veltrix.css` plus `veltrix-pages.css` (inner page layouts), loaded after the page styles.
+
+- **Leaf corners:** buttons and cards have two sharp and two round corners.
+- **Speed lines:** three slanted bars under section headings.
+- **Flame stripe:** closes the utility bar, tops the footer and hero tracking dock, and runs across cards on hover.
+- **Motion:** "slipstream" reveals (blocks uncovered with a slight forward lean), a drifting hero photo and a transport-mode ticker. All stop under `prefers-reduced-motion`.
+- **Icons:** lucide-react, sized 18/20/24.
+- **Status chips:** fixed semantic colours (see §4.1), never brand colours.

@@ -45,7 +45,7 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   const priority = eager ? { fetchpriority: 'high' } : {};
 
   return (
-    <picture className={`ngf-responsive-picture ${className}`.trim()}>
+    <picture className={`cv-responsive-picture ${className}`.trim()}>
       {mobileName && (
         <>
           <source media={MOBILE_QUERY} type="image/webp" srcSet={srcSet(mobileName, 'webp')} sizes={sizes} />
@@ -54,7 +54,7 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
       )}
       <source type="image/webp" srcSet={srcSet(name, 'webp')} sizes={sizes} />
       <img
-        className={`ngf-responsive-image ${imgClassName}`.trim()}
+        className={`cv-responsive-image ${imgClassName}`.trim()}
         src={`/images/site/${name}-${largest(name)}.jpg`}
         srcSet={srcSet(name, 'jpg')}
         sizes={sizes}

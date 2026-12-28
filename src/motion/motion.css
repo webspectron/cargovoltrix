@@ -1,5 +1,5 @@
 /* Scroll motion (useReveal). Opacity and transform only. */
-.ngf-app-shell {
+.cv-app-shell {
   overflow-x: clip; /* side entrances never cause sideways scrolling */
 }
 
@@ -8,35 +8,44 @@
 }
 
 [data-reveal='in'] {
-  animation: ngf-reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: cv-reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: calc(var(--reveal-i, 0) * 110ms);
 }
 
 [data-reveal='in'][data-from='left'] {
-  animation-name: ngf-reveal-left;
+  animation-name: cv-reveal-left;
 }
 
 [data-reveal='in'][data-from='right'] {
-  animation-name: ngf-reveal-right;
+  animation-name: cv-reveal-right;
 }
 
-@keyframes ngf-reveal-up {
+/* "Slipstream": blocks are uncovered in the direction of travel with a slight forward lean. */
+@keyframes cv-reveal-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 56px, 0);
+    transform: translate3d(0, 28px, 0) scale(0.96);
   }
 }
 
-@keyframes ngf-reveal-left {
+@keyframes cv-reveal-left {
   from {
     opacity: 0;
-    transform: translate3d(-80px, 0, 0);
+    clip-path: inset(-10% 100% -10% -10%);
+    transform: translate3d(-36px, 0, 0) skewX(5deg);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
   }
 }
 
-@keyframes ngf-reveal-right {
+@keyframes cv-reveal-right {
   from {
     opacity: 0;
-    transform: translate3d(80px, 0, 0);
+    clip-path: inset(-10% -10% -10% 100%);
+    transform: translate3d(36px, 0, 0) skewX(-5deg);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
   }
 }

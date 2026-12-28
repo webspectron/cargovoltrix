@@ -27,11 +27,11 @@ fs.mkdirSync(BRAND_OUT, { recursive: true });
 fs.mkdirSync(PHOTO_OUT, { recursive: true });
 
 // ---------------------------------------------------------------------------------------------
-// Logo: the supplied file (images/Logo.png, 2148x732, transparent): ship, parcel box and the
-// "SHIP CREST WAY" wordmark. Its alpha channel is noisy: a faint haze around the artwork, and solid
-// areas that stop just short of fully opaque. Both are levelled here so edges stay clean on any surface.
+// Logo: the supplied file, transparent: a globe, aircraft, container ship and truck emblem beside
+// the "CARGO VELTRIX" wordmark. Its alpha channel is noisy (faint haze, and solid areas that stop
+// short of fully opaque), so both are levelled here to keep edges clean on any surface.
 // ---------------------------------------------------------------------------------------------
-const LOGO_SRC = 'Logo.png';
+const LOGO_SRC = 'Cargo Veltrix Global Logistics Logo.png';
 const ALPHA_FLOOR = 40;   // at or below this is haze: fully transparent
 const ALPHA_FULL = 200;   // at or above this is solid artwork: fully opaque
 
@@ -59,61 +59,43 @@ async function trimTransparent(pngBuffer) {
   return sharp(pngBuffer).extract({ left: minX, top: minY, width: maxX - minX + 1, height: maxY - minY + 1 }).png().toBuffer();
 }
 
-// How strongly a pixel reads as the logo's red (0 = neutral grey/black/white).
-const redness = (r, g, b) => r - Math.max(g, b);
-const RED_MIN = 60;
+// The wordmark sits to the right of the emblem. Measured on the 2170 px original.
+const WORDMARK_LEFT = 895;
 
-// The black "CREST WAY" lettering, measured on the original.
-const WORDMARK = { left: 1030, top: 455, right: 2148, bottom: 592 };
-
-// Reversed logo for dark surfaces: only the black lettering is inverted to white. The ship, box and
-// red artwork keep their original colours.
-async function toWhiteVersion(pngBuffer) {
-  const { data, info } = await sharp(pngBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let y = WORDMARK.top; y < Math.min(WORDMARK.bottom, info.height); y++) {
-    for (let x = WORDMARK.left; x < Math.min(WORDMARK.right, info.width); x++) {
-      const i = (y * info.width + x) * 4;
-      if (redness(data[i], data[i + 1], data[i + 2]) < RED_MIN) {
-        const light = 255 - Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-        data[i] = data[i + 1] = data[i + 2] = light >= 180 ? 255 : light;
-      }
-    }
+// Reversed logo for dark surfaces. The navy lettering turns white; the emblem keeps its colours and
+// gets a white keyline so its navy globe and hull don't disappear into a navy background.
+async function toWhiteVersion(source) {
+  const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  for (let y = 0; y < height; y++) for (let x = WORDMARK_LEFT; x < width; x++) {
+    const i = (y * width + x) * 4;
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    if (r - b < 60) data[i] = data[i + 1] = data[i + 2] = 255;
   }
-  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+  const art = await sharp(data, { raw: { width, height, channels: 4 } }).png().toBuffer();
+
+  // Keyline: the emblem's alpha, blurred and thresholded to grow it by a few pixels, filled white.
+  const grown = await sharp(source).ensureAlpha().extractChannel('alpha').blur(4).linear(12, -300).raw().toBuffer();
+  const halo = Buffer.alloc(width * height * 4);
+  for (let y = 0; y < height; y++) for (let x = 0; x < WORDMARK_LEFT; x++) {
+    const p = y * width + x;
+    halo.fill(255, p * 4, p * 4 + 3);
+    halo[p * 4 + 3] = grown[p];
+  }
+  return sharp(halo, { raw: { width, height, channels: 4 } }).composite([{ input: art }]).png().toBuffer();
 }
 
-// Icon mark: the red parcel box, centred on a transparent square. It stays readable at tab-icon
-// size. The outline is measured on the original.
-const MARK_OUTLINE = [[815, 302], [984, 357], [981, 492], [842, 570], [694, 501], [694, 366]];
+// Icon mark: an original "V" in flight, drawn from the wordmark's two colours. The full emblem is far
+// too detailed to read at tab-icon size.
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#061438"/>
+  <path d="M76 132h102l68 184 58-92 62 14-102 170h-92z" fill="#ffffff"/>
+  <path d="M250 300 368 148l-34-18 130-54-10 140-30-26c-44 74-100 118-174 144z" fill="#F85000"/>
+  <path d="M60 420c118 40 270 34 392-52-84 110-260 134-392 52z" fill="#F85000"/>
+</svg>`;
 
-function insidePolygon(x, y, points) {
-  let inside = false;
-  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-    const [xi, yi] = points[i], [xj, yj] = points[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-
-async function cropMark(pngBuffer) {
-  const { data, info } = await sharp(pngBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
-    if (!insidePolygon(x, y, MARK_OUTLINE)) data[(y * info.width + x) * 4 + 3] = 0;
-  }
-  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
-}
-
-async function buildSquareMark(transparent) {
-  const mark = await trimTransparent(await cropMark(transparent));
-  const markMeta = await sharp(mark).metadata();
-  const side = Math.max(markMeta.width, markMeta.height);
-  return sharp(mark)
-    .extend({
-      top: Math.floor((side - markMeta.height) / 2), bottom: Math.ceil((side - markMeta.height) / 2),
-      left: Math.floor((side - markMeta.width) / 2), right: Math.ceil((side - markMeta.width) / 2),
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png().toBuffer();
+async function buildSquareMark() {
+  return sharp(Buffer.from(MARK_SVG)).png().toBuffer();
 }
 
 // Browser, home-screen and PWA icons, all rendered straight from the square mark at their exact
@@ -121,26 +103,22 @@ async function buildSquareMark(transparent) {
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 const ICONS = [
   // Tab icons sit on a white rounded tile so the red mark stays visible on dark browser tabs.
-  { file: 'favicon-16.png', size: 16, inset: 1, bg: '#ffffff', tile: true },  // browser tab (standard DPI)
-  { file: 'favicon-32.png', size: 32, inset: 0.94, bg: '#ffffff', tile: true }, // browser tab (retina), taskbar
-  { file: 'icon-192.png', size: 192, inset: 0.92, bg: CLEAR },        // Android home screen, manifest
+  { file: 'favicon-16.png', size: 16, inset: 1, bg: CLEAR },  // browser tab (standard DPI)
+  { file: 'favicon-32.png', size: 32, inset: 1, bg: CLEAR }, // browser tab (retina), taskbar
+  { file: 'icon-192.png', size: 192, inset: 1, bg: CLEAR },           // Android home screen, manifest
   { file: 'favicon.png', size: 512, inset: 0.92, bg: CLEAR },         // manifest, install splash
-  { file: 'icon-maskable-512.png', size: 512, inset: 0.64, bg: '#ffffff' }, // Android adaptive: fits the 80% safe circle
-  { file: 'apple-touch-icon.png', size: 180, inset: 0.76, bg: '#ffffff' },  // iOS fills transparency with black, so white
+  { file: 'icon-maskable-512.png', size: 512, inset: 0.8, bg: '#061438' }, // Android adaptive: fits the 80% safe circle
+  { file: 'apple-touch-icon.png', size: 180, inset: 1, bg: '#061438' },     // iOS fills transparency, so navy
 ];
 
 async function buildIcons(squareMark) {
-  for (const { file, size, inset, bg, tile } of ICONS) {
+  for (const { file, size, inset, bg } of ICONS) {
     const inner = Math.round(size * inset);
     const edge = size - inner;
     let icon = sharp(squareMark)
       .resize(inner, inner, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' })
       .extend({ top: Math.floor(edge / 2), bottom: Math.ceil(edge / 2), left: Math.floor(edge / 2), right: Math.ceil(edge / 2), background: CLEAR });
-    if (tile) {
-      const r = Math.round(size * 0.22);
-      const card = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}" fill="${bg}"/></svg>`);
-      icon = sharp(card).composite([{ input: await icon.png().toBuffer() }]);
-    } else if (bg !== CLEAR) {
+    if (bg !== CLEAR) {
       icon = sharp(await icon.png().toBuffer()).flatten({ background: bg });
     }
     // Full-colour PNG for the tiny sizes: palette quantising visibly bands 16/32 px edges.
@@ -150,7 +128,7 @@ async function buildIcons(squareMark) {
 }
 
 const LOGO_PNG = { palette: true, quality: 90, effort: 10, compressionLevel: 9 };
-const OG_BACKGROUND = '#181818'; // --ngf-ink-950, the dark hero/footer surface
+const OG_BACKGROUND = '#040E2C'; // --cv-ink-950, the dark hero/footer surface
 const OG_LOGO_WIDTH = 1060;
 const LOGO_WEB_HEIGHT = 192; // 2x the footer logo, the largest on the public site
 const LOGO_FULL_WIDTH = 1200; // plenty for PDFs and the admin console
@@ -171,7 +149,7 @@ async function buildBrand() {
   await sharp(trimmed).resize({ height: LOGO_WEB_HEIGHT, kernel: 'lanczos3' }).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(BRAND_OUT, 'logo-web.webp'));
   await sharp(white).resize({ height: LOGO_WEB_HEIGHT, kernel: 'lanczos3' }).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(BRAND_OUT, 'logo-white-web.webp'));
 
-  const squareMark = await buildSquareMark(transparent);
+  const squareMark = await buildSquareMark();
   await sharp(squareMark).png(LOGO_PNG).toFile(path.join(BRAND_OUT, 'mark.png'));
   await buildIcons(squareMark);
 
@@ -190,37 +168,36 @@ async function buildBrand() {
 // kind 'card' = fixed CARD_SIZE square (plus 640 when the source allows it).
 // kind 'hero' = keeps the given aspect ratio, widths from STEP_WIDTHS up to the source width (or `maxWidth`);
 // `widths` limits a hero to the step widths its page actually uses.
-// free-stock/* are full-resolution Pexels originals (see images/free-stock/SOURCES.md); each hero
-// slot has its own photo. Outputs stay capped at STEP_WIDTHS / CARD_STEP_SIZES.
+// veltrix/* are Pexels photos (see images/veltrix/SOURCES.md); each slot has its own photo.
+// Outputs stay capped at STEP_WIDTHS / CARD_STEP_SIZES.
 const PHOTOS = [
-  { name: 'hero-home', src: 'free-stock/hero-home.jpg', kind: 'hero', aspect: 16 / 9 },
-  // Phones only (below 768px): 1290 px covers a 430 px-wide screen at 3x, so larger portrait files are never needed.
-  { name: 'hero-home-mobile', src: 'free-stock/hero-home-mobile.jpg', kind: 'hero', aspect: 9 / 16, maxWidth: 1290 },
-  { name: 'track-hero', src: 'free-stock/track-hero.jpg', kind: 'hero', aspect: 2 / 1 },
-  { name: 'locations-hero', src: 'free-stock/locations-hero.jpg', kind: 'hero', aspect: 2 / 1 },
-  // Wide strip behind the Home callback banner.
-  { name: 'callback-banner', src: 'free-stock/callback-banner.jpg', kind: 'hero', aspect: 3 / 1 },
-  { name: 'services-hero', src: 'free-stock/services-hero.jpg', kind: 'hero', aspect: 12 / 5 },
-  { name: 'about-hero', src: 'free-stock/about-hero.jpg', kind: 'hero', aspect: 12 / 5 },
-  // About has its own photos so nothing on that page repeats another page's image.
-  { name: 'about-compliance', src: 'free-stock/about-compliance.jpg', kind: 'hero', aspect: 3 / 1 },
-  // CSS background heroes (ShipPage.css, PublicQuoteResultPage.css) reference the 1024 and 1600 widths.
-  // Rippled sea compresses poorly; it sits under a dark overlay, so lower quality keeps 1600w under 250 KB.
-  { name: 'ship-hero', src: 'free-stock/ship-hero.jpg', kind: 'hero', aspect: 16 / 9, quality: { webp: 66, jpeg: 70 }, maxWidth: 1600, widths: [1024, 1600] },
-  { name: 'quote-result-hero', src: 'free-stock/quote-result-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600] },
-  { name: 'service-priority-express', src: 'free-stock/service-priority-express.jpg', kind: 'card' },
-  { name: 'service-freight-linehaul', src: 'free-stock/service-freight-linehaul.jpg', kind: 'card' },
-  { name: 'service-vehicle-transport', src: 'free-cc0/service-vehicle-transport.webp', kind: 'card' },
-  { name: 'service-secure-vault', src: 'free-cc0/service-secure-vault.webp', kind: 'card' },
-  { name: 'industry-healthcare', src: 'free-stock/industry-healthcare.jpg', kind: 'card' },
-  { name: 'industry-technology', src: 'free-cc0/industry-technology.webp', kind: 'card' },
-  { name: 'industry-automotive', src: 'free-stock/industry-automotive.jpg', kind: 'card' },
-  { name: 'industry-ecommerce', src: 'free-stock/industry-ecommerce.jpg', kind: 'card' },
-  { name: 'track-result-vehicle', src: 'free-stock/track-result-vehicle.jpg', kind: 'card' },
-  { name: 'about-operations', src: 'free-pexels/about-operations.jpg', kind: 'card' },
-  { name: 'about-story', src: 'free-stock/about-story.jpg', kind: 'card' },
-  // Shown as a 72 px thumbnail: crop tight on the face.
-  { name: 'about-team', src: 'free-pexels/about-team.jpg', kind: 'card', crop: { left: 950, top: 80, width: 900, height: 900 } },
+  { name: 'hero-home', src: 'veltrix/hero-home.jpg', kind: 'hero', aspect: 16 / 9, quality: { webp: 68, jpeg: 70 } },
+  { name: 'hero-home-mobile', src: 'veltrix/hero-home-mobile.jpg', kind: 'hero', aspect: 9 / 16, maxWidth: 1290, quality: { webp: 66, jpeg: 68 } },
+  { name: 'track-hero', src: 'veltrix/track-hero.jpg', kind: 'hero', aspect: 2 / 1 },
+  { name: 'locations-hero', src: 'veltrix/locations-hero.jpg', kind: 'hero', aspect: 2 / 1 },
+  { name: 'callback-banner', src: 'veltrix/callback-banner.jpg', kind: 'hero', aspect: 3 / 1, quality: { webp: 66, jpeg: 70 } },
+  { name: 'services-hero', src: 'veltrix/services-hero.jpg', kind: 'hero', aspect: 12 / 5 },
+  { name: 'about-hero', src: 'veltrix/about-hero.jpg', kind: 'hero', aspect: 12 / 5 },
+  { name: 'about-compliance', src: 'veltrix/about-compliance.jpg', kind: 'hero', aspect: 3 / 1 },
+  // CSS background heroes (ShipPage.css and friends) reference the 1024 and 1600 widths.
+  { name: 'ship-hero', src: 'veltrix/ship-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'quote-result-hero', src: 'veltrix/quote-result-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'quote-hero', src: 'veltrix/quote-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'contact-hero', src: 'veltrix/contact-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'help-hero', src: 'veltrix/help-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'legal-hero', src: 'veltrix/legal-hero.jpg', kind: 'hero', aspect: 16 / 9, maxWidth: 1600, widths: [1024, 1600], quality: { webp: 66, jpeg: 70 } },
+  { name: 'service-priority-express', src: 'veltrix/service-priority-express.jpg', kind: 'card' },
+  { name: 'service-freight-linehaul', src: 'veltrix/service-freight-linehaul.jpg', kind: 'card' },
+  { name: 'service-vehicle-transport', src: 'veltrix/service-vehicle-transport.jpg', kind: 'card' },
+  { name: 'service-secure-vault', src: 'veltrix/service-secure-vault.jpg', kind: 'card' },
+  { name: 'industry-healthcare', src: 'veltrix/industry-healthcare.jpg', kind: 'card' },
+  { name: 'industry-technology', src: 'veltrix/industry-technology.jpg', kind: 'card' },
+  { name: 'industry-automotive', src: 'veltrix/industry-automotive.jpg', kind: 'card' },
+  { name: 'industry-ecommerce', src: 'veltrix/industry-ecommerce.jpg', kind: 'card' },
+  { name: 'track-result-vehicle', src: 'veltrix/track-result-vehicle.jpg', kind: 'card' },
+  { name: 'about-operations', src: 'veltrix/about-operations.jpg', kind: 'card' },
+  { name: 'about-story', src: 'veltrix/about-story.jpg', kind: 'card' },
+  { name: 'about-team', src: 'veltrix/about-team.jpg', kind: 'card' },
 ];
 
 // `position` picks which part of the source a cover crop keeps (sharp: 'centre', 'top', 'bottom', ...).
@@ -308,7 +285,7 @@ if (process.argv.includes('--photos')) {
   writeManifest({ ...readManifest(), ...await buildPhotos(PHOTOS.filter(p => names.includes(p.name))) });
   console.log('Photos done.');
 } else if (process.argv.includes('--icons')) {
-  await buildIcons(await buildSquareMark(await loadSourceLogo()));
+  await buildIcons(await buildSquareMark());
   console.log('Icons done.');
 } else if (process.argv.includes('--brand')) {
   // --brand rebuilds logos, mark, icons and the OG image, leaving the photos untouched.

@@ -23,22 +23,22 @@ export const MultiPieceList: React.FC<MultiPieceListProps> = ({
 }) => {
   const [unitSystem] = useUnitSystem();
   return (
-    <div className={`ngf-pieces-card ${className}`}>
-      <div className="ngf-pieces-header">
-        <h3 className="ngf-pieces-title">Pieces</h3>
-        <span className="ngf-pieces-count-badge">{pieces.length}</span>
+    <div className={`cv-pieces-card ${className}`}>
+      <div className="cv-pieces-header">
+        <h3 className="cv-pieces-title">Pieces</h3>
+        <span className="cv-pieces-count-badge">{pieces.length}</span>
       </div>
 
-      <div className="ngf-pieces-grid">
+      <div className="cv-pieces-grid">
         {pieces.map((piece) => (
-          <div key={piece.id} className="ngf-piece-item">
+          <div key={piece.id} className="cv-piece-item">
             <div className="piece-item-top">
               <div className="piece-meta">
                 <span className="piece-label">Piece {String(piece.pieceNumber).padStart(2, '0')}</span>
                 <span className="piece-tracking-id">{piece.trackingNumber}</span>
               </div>
               <div className="piece-status-wrap">
-                <span className="ngf-badge-in-transit-sm">{statusLabel.toUpperCase()}</span>
+                <span className="cv-badge-in-transit-sm">{statusLabel.toUpperCase()}</span>
                 {locationText && <span className="piece-location">{locationText}</span>}
               </div>
             </div>

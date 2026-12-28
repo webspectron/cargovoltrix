@@ -294,8 +294,8 @@ const ReviewForm: React.FC<{ onBack: () => void; onNavigate?: (page: string, par
           Your review <strong className="rv-mono">{reference}</strong> is with our team. Once it's approved, it will appear on this page.
         </p>
         <div className="rv-success-actions">
-          <button type="button" className="ngf-btn-dark" onClick={onBack}>Back to reviews</button>
-          <button type="button" className="ngf-btn-secondary" onClick={() => onNavigate?.('track')}>Track a shipment</button>
+          <button type="button" className="cv-btn-dark" onClick={onBack}>Back to reviews</button>
+          <button type="button" className="cv-btn-secondary" onClick={() => onNavigate?.('track')}>Track a shipment</button>
         </div>
       </div>
     );
@@ -548,17 +548,17 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
 
   if (view === 'write') {
     return (
-      <div className="ngf-page-reviews">
+      <div className="cv-page-reviews">
         <section className="rv-hero rv-hero-compact">
-          <div className="ngf-container-wide rv-hero-inner">
+          <div className="cv-container-wide rv-hero-inner">
             <button type="button" className="rv-back" onClick={goList}>
               <ArrowLeft size={16} aria-hidden="true" /> {COMPANY_SHORT} reviews
             </button>
             <h1 className="rv-title">Write a review</h1>
-            <p className="rv-lead">Tell us and other customers about your experience. Our team reads every review before it's published.</p>
+            <p className="rv-lead">Share how your shipment went. We read each review before publishing it.</p>
           </div>
         </section>
-        <div className="ngf-container-wide rv-layout rv-layout-write">
+        <div className="cv-container-wide rv-layout rv-layout-write">
           <div className="rv-main">
             <ReviewForm onBack={goList} onNavigate={onNavigate} />
           </div>
@@ -573,10 +573,10 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
   const ready = summary !== null;
 
   return (
-    <div className="ngf-page-reviews">
+    <div className="cv-page-reviews">
       {/* 1. Summary band (CONTENT §14.2) */}
       <section className="rv-hero" aria-labelledby="rv-page-title">
-        <div className="ngf-container-wide rv-hero-inner rv-hero-split">
+        <div className="cv-container-wide rv-hero-inner rv-hero-split">
           <div className="rv-hero-score">
             <span className="rv-eyebrow">Customer reviews</span>
             <h1 id="rv-page-title" className="rv-title">{COMPANY} reviews</h1>
@@ -605,14 +605,14 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
           </div>
           <div className="rv-cta-card">
             <span className="rv-cta-icon"><PenLine size={22} aria-hidden="true" /></span>
-            <p>Shipped with us? Tell other customers how it went.</p>
+            <p>Has your cargo arrived? Tell others how we did.</p>
             <button type="button" className="rv-cta-btn" onClick={goWrite}>Write a review</button>
           </div>
         </div>
       </section>
 
       {/* 2. Body: sidebar + list */}
-      <div className="ngf-container-wide rv-layout">
+      <div className="cv-container-wide rv-layout">
         <aside className="rv-sidebar">
           <RatingBreakdown summary={shownSummary} active={ratingFilter} onSelect={changeFilter} />
           <HowReviewsWork />
@@ -644,7 +644,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
             <div className="rv-state rv-state-error" role="alert">
               <AlertTriangle size={26} aria-hidden="true" />
               <p>We couldn't load reviews just now. Please try again in a moment.</p>
-              <button type="button" className="ngf-btn-secondary" onClick={() => load(1)}>
+              <button type="button" className="cv-btn-secondary" onClick={() => load(1)}>
                 <RefreshCw size={15} aria-hidden="true" /> Try again
               </button>
             </div>
@@ -660,7 +660,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
             ratingFilter ? (
               <div className="rv-state">
                 <p>No {ratingFilter}-star reviews yet.</p>
-                <button type="button" className="ngf-btn-secondary" onClick={() => changeFilter(null)}>Clear filter</button>
+                <button type="button" className="cv-btn-secondary" onClick={() => changeFilter(null)}>Clear filter</button>
               </div>
             ) : (
               <div className="rv-state rv-state-empty">
@@ -680,7 +680,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
 
           {!error && reviews.length < total && (
             <div className="rv-more">
-              <button type="button" className="ngf-btn-secondary" onClick={() => load(page + 1)} disabled={loading}>
+              <button type="button" className="cv-btn-secondary" onClick={() => load(page + 1)} disabled={loading}>
                 {loading ? 'Loading…' : 'Show more reviews'}
               </button>
             </div>

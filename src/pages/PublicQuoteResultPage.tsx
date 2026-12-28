@@ -43,7 +43,7 @@ const QUOTE_STATUS_LABELS: Record<string, string> = {
 };
 
 // CONTENT §7.1 side card, reused as the quote's terms.
-const QUOTE_PROMISE = 'Your quote includes the service, estimated transit time and every known charge, so the price you accept is the price you pay (duties and taxes as applicable).';
+const QUOTE_PROMISE = 'Each quote lists the service, expected transit time and all known charges. Duties and taxes apply where relevant.';
 
 export const PublicQuoteResultPage: React.FC<PublicQuoteResultPageProps> = ({
   quote,
@@ -104,14 +104,14 @@ export const PublicQuoteResultPage: React.FC<PublicQuoteResultPageProps> = ({
   const askQuestion = () => onNavigate('contact');
 
   return (
-    <div className="ngf-quote-result-page animate-fade-in">
+    <div className="cv-quote-result-page animate-fade-in">
       {/* =========================================================================
           SCREEN-ONLY VIEW (CONTENT §7.2)
           ========================================================================= */}
       <div className="screen-only-quotation-view">
         {/* Top Banner */}
         <div className="quote-res-hero">
-          <div className="ngf-container-wide hero-content-flex">
+          <div className="cv-container-wide hero-content-flex">
             <div>
               <h1>Your {COMPANY_SHORT} quote</h1>
               <p className="hero-subtext">
@@ -134,7 +134,7 @@ export const PublicQuoteResultPage: React.FC<PublicQuoteResultPageProps> = ({
         </div>
 
         {/* Main Content Body */}
-        <div className="ngf-container-wide quote-res-body">
+        <div className="cv-container-wide quote-res-body">
           {/* STATUS BAR */}
           <div className={`quote-status-alert-strip ${isPublished ? 'status-ready' : 'status-review'}`}>
             <div className="alert-left">
@@ -225,7 +225,7 @@ export const PublicQuoteResultPage: React.FC<PublicQuoteResultPageProps> = ({
                             className="btn-track-converted"
                             onClick={() => onTrackShipment(quote.convertedShipmentId!)}
                           >
-                            Track a Shipment <ExternalLink size={14} />
+                            Track My Cargo <ExternalLink size={14} />
                           </button>
                         )}
                       </div>
@@ -356,7 +356,7 @@ export const PublicQuoteResultPage: React.FC<PublicQuoteResultPageProps> = ({
               <div className="side-detail-card guarantee-card">
                 <div className="card-head">
                   <ShieldCheck size={16} className="text-emerald" />
-                  <h4>Straight answers, no surprises.</h4>
+                  <h4>A clear price before you commit.</h4>
                 </div>
                 <div className="card-body">
                   <p className="guarantee-text">{QUOTE_PROMISE}</p>
@@ -482,7 +482,7 @@ export const PublicQuoteResultPage: React.FC<PublicQuoteResultPageProps> = ({
 
         <div className="print-terms-footer">
           <div className="terms-left">
-            <span className="terms-header">Straight answers, no surprises.</span>
+            <span className="terms-header">A clear price before you commit.</span>
             <p>{QUOTE_PROMISE}</p>
           </div>
         </div>

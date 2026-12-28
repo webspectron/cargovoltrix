@@ -1,0 +1,534 @@
+/* Cargo Veltrix layouts for the inner pages (BRAND_GUIDE §9). Loaded after the page styles.
+   Layout changes apply on desktop; phones and tablets keep each page's own stacked layout. */
+
+/* ---------- Page banners: navy panel, orange slash, photo on the right ---------- */
+@media screen and (min-width: 901px) {
+  .cv-app-shell :is(.about-hero-overlay, .services-hero-overlay, .contact-hero-bg-overlay, .help-hero-bg-overlay,
+    .locations-hero-bg-overlay, .track-hero-bg-overlay, .cv-ship-hero-bg, .quote-hero-bg-overlay, .legal-hero-bg-overlay) {
+    background: linear-gradient(105deg,
+      var(--cv-ink-950) 0 56%,
+      var(--cv-flame) 56% 56.6%,
+      transparent 56.6% 57.6%,
+      var(--cv-flame) 57.6% 57.9%,
+      rgba(var(--cv-ink-rgb), 0.12) 57.9%);
+  }
+
+  /* Keep the banner text on the navy side. */
+  .cv-app-shell :is(.about-hero-inner, .services-hero-inner, .contact-hero-inner, .help-hero-inner,
+    .locations-hero-inner, .quote-hero-inner, .legal-hero-inner, .ship-hero-container) > * {
+    max-width: min(100%, 46vw);
+  }
+
+  .cv-app-shell :is(.about-hero-title, .services-hero-title, .locations-hero-title, .contact-hero-title,
+    .help-hero-title, .quote-hero-title, .ship-hero-title, .legal-hero-title) {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-style: italic;
+  }
+
+  /* Tracking: the search card sits on the navy side. */
+  .cv-app-shell .track-hero-container {
+    max-width: 1280px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cv-app-shell .track-hero-container > * {
+    max-width: min(100%, 50vw);
+  }
+
+  .cv-app-shell .quote-res-hero {
+    position: relative;
+  }
+}
+
+.cv-app-shell :is(.form-section-card, .quote-form-card, .contact-form-card, .rv-form-card, .track-terminal-card) {
+  border-top: 4px solid var(--cv-flame);
+  border-radius: 4px 22px 4px 22px;
+}
+
+.cv-app-shell :is(.division-card, .addon-card-cool, .lifecycle-step-card, .reference-card, .facility-card,
+  .help-pillar-card, .about-cta-card, .services-cta-card, .rv-card, .p-step-card) {
+  border-radius: 4px 22px 4px 22px;
+}
+
+@media screen and (min-width: 1025px) {
+  /* ---------- About ---------- */
+  .cv-app-shell .about-story-grid > :last-child {
+    order: -1;
+  }
+
+  /* Divisions: two across, icon beside the text. */
+  .cv-app-shell .about-divisions-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cv-app-shell .division-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    column-gap: 1.5rem;
+  }
+
+  .cv-app-shell .division-card > :first-child {
+    grid-row: 1 / span 4;
+  }
+
+  .cv-app-shell .division-card > :not(:first-child) {
+    grid-column: 2;
+  }
+
+  /* What we run: a vertical route instead of a row. */
+  .cv-app-shell .timeline-connector-bar {
+    display: none;
+  }
+
+  .cv-app-shell .timeline-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: 2.5rem;
+    border-left: 3px solid var(--cv-flame);
+  }
+
+  .cv-app-shell .timeline-cards-grid > * {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.5rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .cv-app-shell .timeline-cards-grid > * > :first-child {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .cv-app-shell .timeline-cards-grid > *::before {
+    content: '';
+    position: absolute;
+    left: calc(-2.5rem - 10px);
+    top: 50%;
+    width: 17px;
+    height: 17px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: var(--cv-white);
+    border: 4px solid var(--cv-primary-900);
+  }
+
+  /* Figures: a navy band that closes the page. */
+  .cv-app-shell .about-stats-section {
+    background: var(--cv-ink-950);
+    border: 0;
+  }
+
+  .cv-app-shell .about-stat-card {
+    align-items: center;
+    text-align: center;
+    border-left: 0;
+    border-top: 3px solid var(--cv-flame);
+    padding: 1.25rem 0.5rem 0;
+  }
+
+  .cv-app-shell .about-stat-card * {
+    color: var(--cv-white);
+  }
+
+  /* ---------- Services: side menus, stacked journey ---------- */
+  .cv-app-shell :is(.services-explorer-section, .services-industry-section) > .cv-container-wide {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .cv-app-shell :is(.services-explorer-section, .services-industry-section) .section-center-header {
+    grid-column: 1 / -1;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .cv-app-shell :is(.services-explorer-section, .services-industry-section) .section-header-line {
+    margin-left: 0;
+  }
+
+  .cv-app-shell .service-tab-nav {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .cv-app-shell .industry-tabs-row {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+  }
+
+  .cv-app-shell .industry-tabs-row > * {
+    justify-content: flex-start;
+    text-align: left;
+    border-radius: 3px 14px 3px 14px;
+  }
+
+  .cv-app-shell .lifecycle-steps-grid {
+    grid-template-columns: 1fr;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .cv-app-shell .lifecycle-step-card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    column-gap: 1.25rem;
+    border-left: 4px solid var(--cv-flame);
+  }
+
+  .cv-app-shell .lifecycle-step-card > :first-child {
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 2.25rem;
+  }
+
+  .cv-app-shell .matrix-table-card thead th {
+    background: var(--cv-primary-900);
+    color: var(--cv-white);
+  }
+
+  .cv-app-shell .addons-grid-cool {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cv-app-shell .addon-card-cool {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
+    align-content: start;
+  }
+
+  .cv-app-shell .addon-card-cool > :first-child {
+    grid-row: 1 / span 3;
+  }
+
+  .cv-app-shell .addon-card-cool > :not(:first-child) {
+    grid-column: 2;
+  }
+
+  /* ---------- Contact: details first, on navy ---------- */
+  .cv-app-shell .contact-grid {
+    grid-template-columns: 1fr 1.6fr;
+  }
+
+  .cv-app-shell .contact-info-col {
+    order: -1;
+  }
+
+  .cv-app-shell .contact-info-card {
+    background: var(--cv-ink-950);
+    border-color: var(--cv-ink-950);
+    border-top: 4px solid var(--cv-flame);
+    border-radius: 4px 22px 4px 22px;
+  }
+
+  .cv-app-shell .contact-info-card :is(strong, h3, h4, a) {
+    color: var(--cv-white);
+  }
+
+  .cv-app-shell .cv-contact-faq-section {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .cv-app-shell .cv-contact-faq-section .section-center-header {
+    text-align: left;
+    margin: 0;
+  }
+
+  .cv-app-shell .cv-contact-faq-section .section-header-line {
+    margin-left: 0;
+  }
+
+  /* ---------- Help: wide quick actions, questions beside topics ---------- */
+  .cv-app-shell .help-pillars-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cv-app-shell .help-pillar-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.5rem;
+    align-content: start;
+  }
+
+  .cv-app-shell .help-pillar-card > :first-child {
+    grid-row: 1 / span 3;
+  }
+
+  .cv-app-shell .help-pillar-card > :not(:first-child) {
+    grid-column: 2;
+  }
+
+  .cv-app-shell .cv-help-faq-section {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 3rem;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .cv-app-shell .cv-help-faq-section .section-center-header {
+    text-align: left;
+    margin: 0;
+  }
+
+  .cv-app-shell .cv-help-faq-section .section-header-line {
+    margin-left: 0;
+  }
+
+  .cv-app-shell .faq-category-pills {
+    grid-column: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cv-app-shell .help-faq-accordion {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* ---------- Network: region names down the side ---------- */
+  .cv-app-shell .gateway-region-group {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+    padding-top: 2rem;
+    border-top: 3px solid var(--cv-primary-900);
+  }
+
+  .cv-app-shell .gateway-region-title {
+    position: sticky;
+    top: 9rem;
+  }
+
+  /* ---------- Tracking search: help list ---------- */
+  .cv-app-shell .track-reference-grid {
+    grid-template-columns: 1fr;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cv-app-shell .reference-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.5rem;
+    border-left: 4px solid var(--cv-flame);
+  }
+
+  .cv-app-shell .reference-card > :first-child {
+    grid-row: 1 / span 3;
+  }
+
+  .cv-app-shell .reference-card > :not(:first-child) {
+    grid-column: 2;
+  }
+
+  /* ---------- Booking and quotes: summary on the left ---------- */
+  .cv-app-shell .cv-ship-grid {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+
+  .cv-app-shell .cv-ship-sidebar {
+    order: -1;
+  }
+
+  .cv-app-shell .cv-quote-grid {
+    grid-template-columns: 1fr 1.7fr;
+  }
+
+  .cv-app-shell .quote-sidebar-col {
+    order: -1;
+  }
+
+  .cv-app-shell .process-steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ---------- Reviews: list left, ratings right, two cards across ---------- */
+  .cv-app-shell .rv-layout:not(.rv-layout-write) {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .cv-app-shell .rv-layout:not(.rv-layout-write) .rv-sidebar {
+    order: 2;
+  }
+
+  .cv-app-shell .rv-layout-write {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .cv-app-shell .rv-layout-write .rv-sidebar {
+    order: -1;
+  }
+
+  .cv-app-shell .rv-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  /* ---------- Legal: contents on the right ---------- */
+  .cv-app-shell .cv-legal-content-wrap {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .cv-app-shell .cv-legal-sidebar {
+    order: 2;
+  }
+
+  /* ---------- Quote result: summary column on the left ---------- */
+  .cv-app-shell .screen-only-quotation-view .quote-two-column-layout {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+
+  .cv-app-shell .screen-only-quotation-view .quote-two-column-layout > :last-child {
+    order: -1;
+  }
+
+  /* ---------- Tracking result: progress beside the history ---------- */
+  .cv-app-shell .cv-tr-column {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    max-width: 1140px;
+    column-gap: 2rem;
+    align-content: start;
+    align-items: start;
+  }
+
+  .cv-app-shell .cv-tr-column > * {
+    grid-column: 1 / -1;
+  }
+
+  .cv-app-shell .cv-tr-column > .cv-tr-stages {
+    grid-column: 1;
+  }
+
+  .cv-app-shell .cv-tr-column > .cv-tr-stages + * {
+    grid-column: 2;
+  }
+}
+
+.cv-app-shell .cv-tr-card {
+  border-left: 0;
+  border-top: 6px solid var(--cv-flame);
+  border-radius: 4px 22px 4px 22px;
+}
+
+/* ---------- Reviews banner and 404 ---------- */
+.cv-app-shell .rv-hero {
+  background: var(--cv-ink-950);
+  border-bottom: 4px solid var(--cv-flame);
+}
+
+.cv-app-shell .rv-hero-inner :is(.rv-title, .rv-lead, .rv-back, .rv-eyebrow) {
+  color: var(--cv-white);
+}
+
+.cv-app-shell .cv-page-notfound {
+  background: var(--cv-ink-950);
+}
+
+.cv-app-shell .cv-page-notfound :is(h1, p) {
+  color: var(--cv-white);
+}
+
+.cv-app-shell .cv-notfound-inner::before {
+  content: '404';
+  font-family: var(--cv-font-display);
+  font-size: clamp(6rem, 22vw, 14rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cv-flame);
+}
+
+.cv-app-shell .cv-page-notfound :is(.cv-notfound-link, .cv-btn-secondary) {
+  color: var(--cv-accent-400);
+}
+
+.cv-app-shell .cv-page-notfound .cv-btn-secondary {
+  background: transparent;
+  border-color: var(--cv-accent-400);
+}
+
+/* ---------- Fixes to page parts that sit on navy ---------- */
+.cv-app-shell .cv-help-cta-box h2 {
+  color: var(--cv-white);
+}
+
+.cv-app-shell .rv-hero-score :is(.rv-score-num, .rv-score-word, .rv-score-count, .rv-score-detail span, .rv-score-detail p) {
+  color: var(--cv-white);
+}
+
+@media screen and (min-width: 901px) {
+  .cv-app-shell .track-hero-header {
+    text-align: left;
+  }
+
+  .cv-app-shell .track-hero-header > * {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Booking steps: title above its detail ---------- */
+.cv-app-shell .step-nav-item .step-label-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+@media screen and (min-width: 1025px) {
+  .cv-app-shell .cv-ship-workspace {
+    margin-top: 2rem;
+  }
+
+  .cv-app-shell .mobile-step-progress-banner {
+    display: none;
+  }
+}
+
+/* The booking page's small progress bar is for phones only; its hide rule is missing elsewhere. */
+@media screen and (min-width: 769px) {
+  .cv-app-shell .cv-page-ship .mobile-step-summary-bar {
+    display: none;
+  }
+}
+
+.cv-app-shell .rv-hero-score .rv-score-detail strong {
+  color: var(--cv-white);
+}
+
+@media screen and (min-width: 901px) {
+  .cv-app-shell .track-hero-header .track-hero-headline {
+    text-align: left;
+  }
+}
+
+@media screen and (min-width: 901px) {
+  .cv-app-shell .track-hero-container .track-hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline: 0;
+  }
+
+  .cv-app-shell .track-hero-header > * {
+    margin-inline: 0;
+  }
+}

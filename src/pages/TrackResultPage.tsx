@@ -38,14 +38,14 @@ const PaymentSection = lazy(() => import('../components/PaymentSection').then((m
 const Panel: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="ngf-tr-panel">
-      <h2 className="ngf-tr-panel-head">
+    <div className="cv-tr-panel">
+      <h2 className="cv-tr-panel-head">
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span>{title}</span>
           <ChevronDown size={20} aria-hidden="true" />
         </button>
       </h2>
-      {open && <div className="ngf-tr-panel-body animate-fade-in">{children}</div>}
+      {open && <div className="cv-tr-panel-body animate-fade-in">{children}</div>}
     </div>
   );
 };
@@ -369,69 +369,69 @@ export const TrackResultPage: React.FC<TrackResultPageProps> = ({
   };
 
   return (
-    <div className="ngf-redesign-tracking-page animate-fade-in">
-      <div className="ngf-tr-column">
-        <button type="button" className="ngf-tr-back" onClick={() => onNavigate('track')}>
+    <div className="cv-redesign-tracking-page animate-fade-in">
+      <div className="cv-tr-column">
+        <button type="button" className="cv-tr-back" onClick={() => onNavigate('track')}>
           <ArrowLeft size={16} />
           <span>Back to tracking</span>
         </button>
 
-        <section className={`ngf-tr-card${isDelivered ? ' delivered' : ''}`} aria-labelledby="track-card-title">
+        <section className={`cv-tr-card${isDelivered ? ' delivered' : ''}`} aria-labelledby="track-card-title">
           <h1 id="track-card-title">{cardTitle}</h1>
 
           {cardDate ? (
             <>
-              <div className="ngf-tr-date">
+              <div className="cv-tr-date">
                 <div>
-                  <span className="ngf-tr-weekday">{cardDate.toLocaleDateString('en-US', { weekday: 'long' })}</span>
-                  <div className="ngf-tr-dayline">
-                    <span className="ngf-tr-day">{cardDate.getDate()}</span>
-                    <span className="ngf-tr-month">
+                  <span className="cv-tr-weekday">{cardDate.toLocaleDateString('en-US', { weekday: 'long' })}</span>
+                  <div className="cv-tr-dayline">
+                    <span className="cv-tr-day">{cardDate.getDate()}</span>
+                    <span className="cv-tr-month">
                       <span>{cardDate.toLocaleDateString('en-US', { month: 'long' })}</span>
                       <span>{cardDate.getFullYear()}</span>
                     </span>
                   </div>
                 </div>
                 {cardTime && (
-                  <div className="ngf-tr-time">
+                  <div className="cv-tr-time">
                     {cardTimeLabel && <small>{cardTimeLabel}</small>}
                     <strong>{cardTime}</strong>
                   </div>
                 )}
               </div>
-              {!isDelivered && <p className="ngf-tr-zone">Delivery times are in {destZoneName}.</p>}
+              {!isDelivered && <p className="cv-tr-zone">Delivery times are in {destZoneName}.</p>}
             </>
           ) : (
-            !isCancelled && !isReturning && <div className="ngf-tr-date-text">{cardDateText || 'To be confirmed'}</div>
+            !isCancelled && !isReturning && <div className="cv-tr-date-text">{cardDateText || 'To be confirmed'}</div>
           )}
 
           {(isHold || isDelayed) && (
-            <p className="ngf-tr-reason">{statusDisplayLabel}{holdOrDelayReason ? `: ${holdOrDelayReason}` : ''}</p>
+            <p className="cv-tr-reason">{statusDisplayLabel}{holdOrDelayReason ? `: ${holdOrDelayReason}` : ''}</p>
           )}
-          <p className="ngf-tr-message">{statusMessage}</p>
+          <p className="cv-tr-message">{statusMessage}</p>
 
-          <div className="ngf-tr-card-foot">
-            <div className="ngf-tr-number">
+          <div className="cv-tr-card-foot">
+            <div className="cv-tr-number">
               <span>Tracking number</span>
               <strong>{trackingNum}</strong>
-              <button type="button" className="ngf-tr-link" onClick={handleCopyTrackingNumber} aria-label="Copy tracking number">
+              <button type="button" className="cv-tr-link" onClick={handleCopyTrackingNumber} aria-label="Copy tracking number">
                 {copiedNumber ? <Check size={16} /> : <Copy size={16} />}
               </button>
             </div>
-            <p className="ngf-tr-help-title">Need help with this shipment?</p>
-            <div className="ngf-tr-help-links">
-              <button type="button" className="ngf-tr-link" onClick={() => setSupportOpen(true)}>
+            <p className="cv-tr-help-title">Need help with this shipment?</p>
+            <div className="cv-tr-help-links">
+              <button type="button" className="cv-tr-link" onClick={() => setSupportOpen(true)}>
                 <Headphones size={17} />
                 <span>Contact Support</span>
               </button>
               {whatsapp && (
-                <a href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="ngf-tr-link">
+                <a href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="cv-tr-link">
                   <MessageCircle size={17} />
                   <span>WhatsApp</span>
                 </a>
               )}
               {supportPhone && (
-                <a href={phoneHref} className="ngf-tr-link">
+                <a href={phoneHref} className="cv-tr-link">
                   <Phone size={17} />
                   <span>{supportPhone}</span>
                 </a>
@@ -469,14 +469,14 @@ export const TrackResultPage: React.FC<TrackResultPageProps> = ({
           </Suspense>
         )}
 
-        <ol id="shipment-timeline-section" className="ngf-tr-stages" aria-label="Shipment progress">
+        <ol id="shipment-timeline-section" className="cv-tr-stages" aria-label="Shipment progress">
           {stages.map((stage) => (
-            <li key={stage.id} className={`ngf-tr-item ${stage.state}`} aria-current={stage.state === 'current' ? 'step' : undefined}>
-              <span className="ngf-tr-dot" aria-hidden="true" />
-              <span className="ngf-tr-stage-name">{stage.label}</span>
+            <li key={stage.id} className={`cv-tr-item ${stage.state}`} aria-current={stage.state === 'current' ? 'step' : undefined}>
+              <span className="cv-tr-dot" aria-hidden="true" />
+              <span className="cv-tr-stage-name">{stage.label}</span>
               {/* The latest scan only; the full list is the history table below. */}
               {stage.state === 'current' && stage.events.slice(0, 1).map((evt, idx) => (
-                <div key={evt.id || idx} className="ngf-tr-scan">
+                <div key={evt.id || idx} className="cv-tr-scan">
                   <strong>{evt.title}</strong>
                   <span>{[evt.city, evt.state].filter(Boolean).join(', ')}</span>
                   <span>{[evt.displayDate, evt.displayTime].filter(Boolean).join(', ')}</span>
@@ -488,7 +488,7 @@ export const TrackResultPage: React.FC<TrackResultPageProps> = ({
 
         <TrackingHistory events={history} />
 
-        <div className="ngf-tr-panels">
+        <div className="cv-tr-panels">
           <Panel title="Shipment details">
             {/* Cargo-Type-Specific Specifications — shown for the non-Vehicle types that
                 have real, structured data of their own (Pets, Pallet, Container, Freight,
@@ -700,7 +700,7 @@ export const TrackResultPage: React.FC<TrackResultPageProps> = ({
 
             {/* Card 2: Shipment Details (2-Column Icon Grid) */}
             <div className="shipment-details-spec-card">
-              <div className="ngf-heading-with-units">
+              <div className="cv-heading-with-units">
                 <h3 className="card-section-title">Shipment summary</h3>
                 <UnitToggle />
               </div>
@@ -808,7 +808,7 @@ export const TrackResultPage: React.FC<TrackResultPageProps> = ({
             )}
 
             <div className="shipment-details-spec-card">
-              <div className="ngf-tr-barcode">
+              <div className="cv-tr-barcode">
                 <Barcode value={trackingNum} height={54} width={1.5} fontSize={11} displayValue={true} />
               </div>
               <div className="hero-specs-mini-table">

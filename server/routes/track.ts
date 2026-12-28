@@ -56,7 +56,7 @@ function maskEmail(email: string): string | undefined {
 // GET /api/track/:trackingNumber (Public tracking with PII protection)
 trackRouter.get('/:trackingNumber', (req: Request, res: Response) => {
   try {
-    // Normalise first ("sc 7k2-m9p" -> SC7K2M9P; a child label such as SC7K2M9P-01 resolves to
+    // Normalise first ("cv 7k2-m9p" -> CV7K2M9P; a child label such as CV7K2M9P-01 resolves to
     // its parent), and reject anything that can't be a tracking ID before touching the DB.
     const parsed = parseTrackingInput(req.params.trackingNumber as string);
     if (!parsed) {

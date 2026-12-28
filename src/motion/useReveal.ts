@@ -7,7 +7,7 @@ const TARGETS = [
   '.section-center-header', '.hubs-map-header', '.why-card', '.pipeline-step-node', '.about-image-stage',
   '.about-text-content', '.service-card', '.industry-tabs-bar', '.hubs-preview-grid > *', '.trust-pillar-card',
   '.barcode-text-col', '.barcode-visual-col', '.commitment-card', '.mode-card', '.callback-inner', '.faq-item-card',
-  '.ngf-pro-footer-wrapper [class*="-col"]',
+  '.cv-pro-footer-wrapper [class*="-col"]',
   // Only when it's below the fold (phones and tablets); on desktop the slider moves it.
   '.corp-hero-service-showcase',
   // About
@@ -17,7 +17,7 @@ const TARGETS = [
   '.showcase-header', '.active-service-showcase-card', '.lifecycle-step-card', '.matrix-table-card', '.addon-card-cool',
   '.industry-showcase-card', '.services-cta-card',
   // Contact, Help, Locations, Reviews, Track, Quote, Ship
-  '.contact-info-col', '.contact-form-card', '.help-pillar-card', '.ngf-help-cta-box', '.facility-card',
+  '.contact-info-col', '.contact-form-card', '.help-pillar-card', '.cv-help-cta-box', '.facility-card',
   '.rv-card', '.rv-side-card', '.rv-cta-card', '.reference-card', '.track-support-card', '.quote-sidebar-col',
   '.form-section-card', '.p-step-card'
 ].join(', ');
@@ -91,7 +91,7 @@ export function useReveal<T extends HTMLElement>(page: string) {
 
     // Drop the attributes when done, so the element's own hover transforms work as before.
     const done = (e: AnimationEvent) => {
-      if (e.animationName.startsWith('ngf-reveal')) clear(e.target as HTMLElement);
+      if (e.animationName.startsWith('cv-reveal')) clear(e.target as HTMLElement);
     };
     container.addEventListener('animationend', done);
 

@@ -63,22 +63,22 @@ export const PackageImageViewer: React.FC<PackageImageViewerProps> = ({ images, 
   if (!image) return null;
 
   return (
-    <div className="ngf-viewer-backdrop" onClick={onClose}>
+    <div className="cv-viewer-backdrop" onClick={onClose}>
       <div
         ref={dialogRef}
-        className="ngf-viewer"
+        className="cv-viewer"
         role="dialog"
         aria-modal="true"
         aria-label={`Photo ${index + 1} of ${total}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="ngf-viewer-bar">
-          <span className="ngf-viewer-count" aria-live="polite">Photo {index + 1} of {total}</span>
-          <button ref={closeRef} type="button" className="ngf-viewer-btn" onClick={onClose} aria-label="Close">
+        <div className="cv-viewer-bar">
+          <span className="cv-viewer-count" aria-live="polite">Photo {index + 1} of {total}</span>
+          <button ref={closeRef} type="button" className="cv-viewer-btn" onClick={onClose} aria-label="Close">
             <X size={20} aria-hidden="true" />
           </button>
         </div>
-        <figure className="ngf-viewer-figure">
+        <figure className="cv-viewer-figure">
           <img
             key={image.url}
             src={image.url}
@@ -90,10 +90,10 @@ export const PackageImageViewer: React.FC<PackageImageViewerProps> = ({ images, 
         </figure>
         {total > 1 && (
           <>
-            <button type="button" className="ngf-viewer-btn ngf-viewer-prev" onClick={() => go(-1)} aria-label="Previous photo">
+            <button type="button" className="cv-viewer-btn cv-viewer-prev" onClick={() => go(-1)} aria-label="Previous photo">
               <ChevronLeft size={24} aria-hidden="true" />
             </button>
-            <button type="button" className="ngf-viewer-btn ngf-viewer-next" onClick={() => go(1)} aria-label="Next photo">
+            <button type="button" className="cv-viewer-btn cv-viewer-next" onClick={() => go(1)} aria-label="Next photo">
               <ChevronRight size={24} aria-hidden="true" />
             </button>
           </>

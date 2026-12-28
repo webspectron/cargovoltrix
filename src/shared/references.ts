@@ -1,6 +1,6 @@
-// Non-tracking reference numbers (BRAND_GUIDE §7): a prefix plus 6 digits, e.g. SC-SL-892401.
+// Non-tracking reference numbers (BRAND_GUIDE §7): a prefix plus 6 digits, e.g. CV-SL-892401.
 // They aren't tracking IDs, so they're not bound by the 8-character rule. Shared by the browser
-// and the server. SC-REV- marks a customer review (CONTENT §14).
+// and the server. CV-REV- marks a customer review (CONTENT §14).
 import { REFERENCE_PREFIX } from '../config/brand.js';
 
 export const REFERENCE_PREFIXES = {
@@ -14,7 +14,7 @@ export type ReferenceKind = keyof typeof REFERENCE_PREFIXES;
 
 export const REFERENCE_PATTERN = new RegExp(`^${REFERENCE_PREFIX}-(SL|TKT|INV|REV)-\\d{6}$`);
 
-// 6 random digits (leading zeros allowed, as in SC-INV-004091). Rejection sampling keeps
+// 6 random digits (leading zeros allowed, as in CV-INV-004091). Rejection sampling keeps
 // every value equally likely.
 export function generateReference(kind: ReferenceKind): string {
   const buf = new Uint32Array(1);

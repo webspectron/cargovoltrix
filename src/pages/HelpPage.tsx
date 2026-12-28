@@ -22,9 +22,9 @@ interface HelpPageProps {
 
 // CONTENT §8.1 quick links
 const QUICK_LINKS = [
-  { page: 'track', title: 'Track a Shipment', icon: MapPin, tone: 'icon-accent' },
+  { page: 'track', title: 'Track My Cargo', icon: MapPin, tone: 'icon-accent' },
   { page: 'ship', title: 'Book a Collection', icon: Truck, tone: 'icon-emerald' },
-  { page: 'quote', title: 'Request a Quote', icon: FileText, tone: 'icon-sky' },
+  { page: 'quote', title: 'Request My Rate', icon: FileText, tone: 'icon-sky' },
   { page: 'contact', title: '24/7 Operations Desk', icon: Phone, tone: 'icon-amber' }
 ];
 
@@ -55,14 +55,14 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="ngf-page-help">
+    <div className="cv-page-help">
       {/* =========================================================================
           1. HERO + SEARCH (CONTENT §8.1)
           ========================================================================= */}
-      <section className="ngf-help-hero">
+      <section className="cv-help-hero">
         <div className="help-hero-bg-overlay" />
-        <div className="ngf-container-wide help-hero-inner">
-          <h1 className="help-hero-title animate-fade-in">How can we help?</h1>
+        <div className="cv-container-wide help-hero-inner">
+          <h1 className="help-hero-title animate-fade-in">What do you need help with?</h1>
 
           <div className="help-search-container animate-fade-in">
             <div className="help-search-input-wrap">
@@ -89,7 +89,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <div className="ngf-container-wide ngf-help-body">
+      <div className="cv-container-wide cv-help-body">
         {/* =========================================================================
             2. QUICK LINKS
             ========================================================================= */}
@@ -106,9 +106,9 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onNavigate }) => {
         {/* =========================================================================
             3. KNOWLEDGE BASE (CONTENT §8.2)
             ========================================================================= */}
-        <section className="ngf-help-faq-section">
+        <section className="cv-help-faq-section">
           <div className="section-center-header">
-            <h2>Answers to common questions</h2>
+            <h2>Quick answers</h2>
             <div className="section-header-line" />
           </div>
 
@@ -183,9 +183,9 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onNavigate }) => {
         {/* =========================================================================
             4. FOOTER BANNER
             ========================================================================= */}
-        <section className="ngf-help-cta-box">
+        <section className="cv-help-cta-box">
           <div className="help-cta-content">
-            <h2>Still need help with a shipment?</h2>
+            <h2>Didn’t find your answer?</h2>
             <div className="help-cta-buttons">
               <button
                 type="button"

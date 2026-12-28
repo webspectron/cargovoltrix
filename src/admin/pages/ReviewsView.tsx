@@ -169,7 +169,7 @@ export const ReviewsView: React.FC<ReviewsViewProps> = ({ searchQuery, onReviews
   }, [reviews, filter, searchQuery]);
 
   return (
-    <div className="ngf-messages-workspace rva-workspace animate-fade-in">
+    <div className="cv-messages-workspace rva-workspace animate-fade-in">
       {/* Stats */}
       <div className="rva-stats">
         <div className="rva-stat highlight">

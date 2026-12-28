@@ -175,7 +175,7 @@ export function legalDocs({ email, address }: LegalContact): LegalDoc[] {
         {
           heading: 'Packaging',
           body: [
-            'You are responsible for packing your shipment to withstand normal handling: use a strong outer box, cushion every item and seal all seams. For high-value items, ask for our Secure Vault packaging.'
+            'You are responsible for packing your shipment to withstand normal handling: use a strong outer box, cushion every item and seal all seams. For high-value items, ask for our high-security packaging.'
           ]
         },
         {
@@ -304,7 +304,7 @@ export function legalDocs({ email, address }: LegalContact): LegalDoc[] {
         {
           heading: 'Cookies we use',
           body: [
-            `We use one essential cookie, ngf.sid. It keeps ${COMPANY_SHORT} staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.`,
+            `We use one essential cookie, cv.sid. It keeps ${COMPANY_SHORT} staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.`,
             'We do not use analytics or advertising cookies. If we add analytics, we will update this page and ask for your consent where the law requires it.'
           ]
         },
@@ -313,9 +313,9 @@ export function legalDocs({ email, address }: LegalContact): LegalDoc[] {
           body: [
             "Some pages remember a few choices in your browser's local storage. This data stays on your device and is not sent to us:",
             [
-              'ngf_recent_tracking: tracking IDs you looked up recently, so you can open them again.',
-              'ngf_units: whether you prefer metric or imperial units.',
-              'ngf_live_shipment_stream: the latest update for a shipment you are viewing, so other open tabs stay in step.'
+              'cv_recent_tracking: tracking IDs you looked up recently, so you can open them again.',
+              'cv_units: whether you prefer metric or imperial units.',
+              'cv_live_shipment_stream: the latest update for a shipment you are viewing, so other open tabs stay in step.'
             ],
             'You can clear these at any time in your browser settings.'
           ]
@@ -323,7 +323,7 @@ export function legalDocs({ email, address }: LegalContact): LegalDoc[] {
         {
           heading: 'Other services our pages use',
           body: [
-            'Our pages load map tiles from Esri (ArcGIS) and use OpenStreetMap Nominatim and OSRM to look up addresses and routes. The live chat window on our public pages is provided by Smartsupp, which also receives the messages you type in it. Fonts and photos are served from our own site. These services receive your IP address when your browser contacts them.'
+            'Our pages load map tiles from Esri (ArcGIS) and use OpenStreetMap Nominatim and OSRM to look up addresses and routes. Fonts and photos are served from our own site. These services receive your IP address when your browser contacts them.'
           ]
         }
       ]

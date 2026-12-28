@@ -1,5 +1,5 @@
 /* PUBLIC QUOTE RESULT PAGE */
-.ngf-quote-result-page {
+.cv-quote-result-page {
   background-color: #f8fafc;
   min-height: calc(100vh - 200px);
   padding-bottom: 4rem;
@@ -7,7 +7,7 @@
 
 .quote-res-hero {
   position: relative;
-  background-color: var(--ngf-ink-950);
+  background-color: var(--cv-ink-950);
   /* Slot quote-result-hero from scripts/optimize-images.mjs: 1600 here, 1024 on phones. */
   background-image:
     linear-gradient(135deg, rgba(15, 23, 42, 0.93) 0%, rgba(30, 41, 59, 0.88) 100%),
@@ -597,7 +597,7 @@
 }
 
 .contact-desk-card {
-  background: var(--ngf-ink-950);
+  background: var(--cv-ink-950);
   color: #ffffff;
   border: none;
 }
@@ -645,8 +645,8 @@
   /* Hide all website navigation, hero bars, and footers */
   header,
   footer,
-  .ngf-header,
-  .ngf-footer,
+  .cv-header,
+  .cv-footer,
   .screen-only-quotation-view,
   .hero-actions-box,
   .btn-print-quote,
@@ -655,9 +655,9 @@
   }
 
   body,
-  .ngf-app-shell,
-  .ngf-main-view,
-  .ngf-quote-result-page {
+  .cv-app-shell,
+  .cv-main-view,
+  .cv-quote-result-page {
     background: #ffffff !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -671,7 +671,7 @@
     max-width: 800px !important;
     margin: 0 auto !important;
     padding: 20px 30px !important;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     color: #0f172a !important;
     background: #ffffff !important;
   }
@@ -738,7 +738,7 @@
 
   .print-divider {
     height: 2px;
-    background: var(--ngf-ink-950);
+    background: var(--cv-ink-950);
     margin: 12px 0 16px;
   }
 

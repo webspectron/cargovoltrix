@@ -1,4 +1,4 @@
-# Ship Crest Way — Project Tracker
+# Cargo Veltrix — Project Tracker
 
 > **Context:** The platform is **already built and working**: public website, tracking engine, Express/SQLite API,
 > admin console, documents, quotes, package photos and payments. Claude is acting as a **senior professional developer** who
@@ -7,13 +7,13 @@
 >
 **Working method:** treat this like a client engagement on a live system. Before each task, read the affected files; after each task, run `npm run build`, test the flow you touched, commit with a clear message, and log it below.
 
-**Owner:** Ship Crest Way · **Repo:** github.com/webspectron/shipcrestway · **Target:** shipcrestway.com on Hostinger (Node.js app)
+**Owner:** Cargo Veltrix · **Repo:** github.com/<your-account>/cargoveltrix · **Target:** cargoveltrix.com on Hostinger (Node.js app)
 **Status legend:** `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (see Needs owner)
 
 ---
 
 ## Phase 0 — Take over the existing system & record a baseline
-- [x] 0.1 GitHub repo for Ship Crest Way (`origin`).
+- [x] 0.1 GitHub repo for Cargo Veltrix (`origin`).
 - [x] 0.2 Copy `CLAUDE.md` to the repo root and all other docs into `/docs`.
 - [x] 0.3 Run `npm install` and `npm run dev`; confirm the existing site, tracking, admin login, shipment creation, documents and quotes all work (this is the baseline that must never regress).
 - [x] 0.3b Codebase walkthrough: read App.tsx, the main pages, server routes and db.ts; write a short "system notes" summary at the bottom of this tracker so future sessions start with context.
@@ -24,11 +24,11 @@
 ## Phase 1 — Brand foundation (no visual redesign yet)
 - [x] 1.1 Create `src/config/brand.ts` with every value from `CLAUDE.md §2`; replace hard-coded brand strings with imports.
 - [x] 1.2 Extract the colour palette from the logo (BRAND_GUIDE §4), then write the tokens into `src/styles/tokens.css`.
-- [x] 1.3 Brand token prefix `--ngf-*` and class prefix `ngf-` across `src/` (BRAND_GUIDE §4.1).
+- [x] 1.3 Brand token prefix `--cv-*` and class prefix `cv-` across `src/` (BRAND_GUIDE §4.1).
 - [x] 1.4 Replace `logo.png`, footer logo, favicon, apple-touch-icon; add `site.webmanifest` and OG image.
 - [x] 1.5 Update `index.html`: title, description, Open Graph/Twitter tags, theme-color, canonical (CONTENT.md §1).
-- [x] 1.6 `package.json` name `global-swift-courier`; default DB file `shipcrestway.db` (server/db.ts, .env.example, DEPLOYMENT §4).
-- [x] 1.7 Replace all emails with `info@shipcrestway.com` (defaults in `server/db.ts` settings, Header, Contact, PublicQuoteResult, Admin Settings).
+- [x] 1.6 `package.json` name `global-swift-courier`; default DB file `cargoveltrix.db` (server/db.ts, .env.example, DEPLOYMENT §4).
+- [x] 1.7 Replace all emails with `info@cargoveltrix.com` (defaults in `server/db.ts` settings, Header, Contact, PublicQuoteResult, Admin Settings).
 - [x] 1.8 Implement the new tracking-ID generator (`SC` + 6 chars = 8 total) as ONE shared util; replace all generators. *The server assigns every ID; clients adopt it. Tests: `npm test`.*
 - [x] 1.9 Update tracking input validation, placeholders and help text to the new 8-character format.
 - [x] 1.10 Worldwide demo shipments for development *(all demo data removed for launch, 6.7)*.
@@ -109,24 +109,24 @@ Same setup (production build, compression on, Lighthouse 12.8.2). Main JS **707 
 - [x] 6.1 Brand sweep = zero. *Re-run 2026-12-18 over source, docs, `dist/` and `dist-server/`.*
 - [x] 6.2 Functional test: create shipment in admin → track it publicly → documents download → quote flow → contact form. 
 - [!] 6.3 Cross-browser: Chrome, Safari (iOS), Firefox, Samsung Internet; low-end Android test. *Needs the owner's devices (#43). Desktop Chrome checked at 375, 768 and 1440.*
-- [x] 6.4 SEO: per-page titles/descriptions, `robots.txt`, `sitemap.xml`, OG image, structured data (Organization). *`server/seo.ts`: one public robots.txt/sitemap on `https://shipcrestway.com` that never lists the admin path, plus `X-Robots-Tag: noindex, nofollow` on `/admin/`. Hash routing limits indexing to `/` (#44).* **Before announcing the launch:** the OG image URL is absolute (`https://shipcrestway.com/brand/og-image.jpg`) and only works once the domain serves the site; check it with DEPLOYMENT §7.
+- [x] 6.4 SEO: per-page titles/descriptions, `robots.txt`, `sitemap.xml`, OG image, structured data (Organization). *`server/seo.ts`: one public robots.txt/sitemap on `https://cargoveltrix.com` that never lists the admin path, plus `X-Robots-Tag: noindex, nofollow` on `/admin/`. Hash routing limits indexing to `/` (#44).* **Before announcing the launch:** the OG image URL is absolute (`https://cargoveltrix.com/brand/og-image.jpg`) and only works once the domain serves the site; check it with DEPLOYMENT §7.
 - [x] 6.5 Accessibility: keyboard nav, focus states, alt text, contrast, reduced motion. *axe-core (WCAG 2.1 AA) on 11 public pages at 375 and 1440: 0 violations. Not audited: the admin console and later form steps (#45).*
 - [ ] 6.6 Take "after" screenshots → `screens/after/`.
 - [x] 6.7 **Remove ALL demo data before launch (launch blocker).** No mock shipments, demo seed, fake timeline or demo map dot in the code; `SEED_DEMO_DATA` no longer does anything; the production database starts empty. `grep -rn "DEMO DATA" src server` returns nothing.
 
 ## Phase 7 — Deploy (DEPLOYMENT.md)
-- [x] 7.0 GitHub repo (`origin` = webspectron/shipcrestway).
+- [x] 7.0 GitHub repo (`origin` = webspectron/cargoveltrix).
 - [ ] 7.1 Hostinger Node.js app connected to that repo (`main`); Node 22.x (≥ 22.5); install `npm install`, start `npm start`.
 - [ ] 7.2 Env vars: `NODE_ENV=production`, new `ADMIN_PASSWORD_HASH` + `SESSION_SECRET`, `DB_PATH` and `UPLOADS_DIR` outside the deploy folder (DEPLOYMENT §4).
-- [ ] 7.3 Domain `shipcrestway.com`, `www.` redirecting to the root; SSL on both, force HTTPS.
-- [ ] 7.4 Email: info@shipcrestway.com mailbox + SPF/DKIM/DMARC.
+- [ ] 7.3 Domain `cargoveltrix.com`, `www.` redirecting to the root; SSL on both, force HTTPS.
+- [ ] 7.4 Email: info@cargoveltrix.com mailbox + SPF/DKIM/DMARC.
 - [ ] 7.5 Post-deploy smoke test (DEPLOYMENT §7), then daily backup of the database and uploads folder.
 
 ---
 
 ## Phase R — Customer reviews (owner request 2026-12-13; CONTENT §14)
 Anyone can submit a review on `#/reviews/write`; nothing is public until an administrator publishes it in the console.
-- [x] R.1 Copy: CONTENT §14 (page, form, admin, sample list); `SC-REV-######` in BRAND_GUIDE §7 and `src/shared/references.ts`.
+- [x] R.1 Copy: CONTENT §14 (page, form, admin, sample list); `CV-REV-######` in BRAND_GUIDE §7 and `src/shared/references.ts`.
 - [x] R.2 Data + API: `reviews` table (`server/db.ts`, new table only); `server/routes/reviews.ts` at `/api/reviews` (public GET published + POST with `reviewLimiter` 5/hour and a honeypot; admin GET/PATCH/DELETE under `/admin`). Shared rules in `src/shared/reviews.ts`; tests `scripts/reviews.test.ts`.
 - [x] R.3 Public page `#/reviews` + `#/reviews/write` (`ReviewsPage.tsx/.css`): score from 3 reviews, rating breakdown filter, sort, cards, company replies, "How reviews work", form with consent. Header, drawer and footer links.
 - [x] R.4 Admin console: Reviews view (`ReviewsView.tsx/.css`), sidebar badge for pending reviews; publish, reject with reason, hide, verify, reply, delete.
@@ -141,7 +141,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 
 | # | Item | Needed for |
 |---|---|---|
-| 55 | **Launch inputs:** Hostinger app and DNS access; the info@shipcrestway.com mailbox (7.4). | 7 |
+| 55 | **Launch inputs:** Hostinger app and DNS access; the info@cargoveltrix.com mailbox (7.4). | 7 |
 | 62 | **Reviews:** approve the page design and CONTENT §14 copy. | R.6 |
 | 2 | **Phone number(s) + WhatsApp number.** `PHONE` and `WHATSAPP` in `brand.ts` are empty, so the UI hides them. Never invent them (PROMPTS.md Prompt O). | 1.1, 3.1, 3.10 |
 | 3 | **Head-office address** (and any regional offices). `HQ_ADDRESS` is empty and hidden. | 1.1, 3.10, 6.4 |
@@ -164,14 +164,14 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 25 | About timeline cards show no years until real dates are supplied (`MILESTONES` in `AboutPage.tsx`). | 3.4 |
 | 27 | The admin pre-filled customer message per status (TrackingEventsView) is not in CONTENT. | 3.8, 3.13 |
 | 28 | **Track Result: no Documents panel yet.** Needs a decision on which documents the public may download. | 3.8, 3.12 |
-| 31 | **Quote, Quote Result, Ship, Help and Contact labels** recorded in CONTENT §7.4/§8.4 (e.g. `Drop-off at a Ship Crest Way gateway`, `Book shipment`, `Print labels`): confirm or replace. | 3.6, 3.7, 3.9, 3.10 |
+| 31 | **Quote, Quote Result, Ship, Help and Contact labels** recorded in CONTENT §7.4/§8.4 (e.g. `Drop-off at a Cargo Veltrix gateway`, `Book shipment`, `Print labels`): confirm or replace. | 3.6, 3.7, 3.9, 3.10 |
 | 32 | **Quote Result:** no transit time stored, so "Estimated transit" is hidden; the publish form sets one total, so the breakdown shows one Transport line; "Download PDF" opens the print dialog; no rate email is sent (#14). | 3.6 |
-| 33 | **Ship booking:** the server's first tracking event for every new shipment reads "Consignment Registered & Barcode Issued … Linear Code 128 barcode assigned"; the Ship page sends a fixed ETA "2-3 Business Days, by 5:00 PM" and facility "{city} Regional Gateway". Confirm the three collection windows and whether Ship Crest Way accepts drop-off at a gateway. | 3.7, 3.12 |
+| 33 | **Ship booking:** the server's first tracking event for every new shipment reads "Consignment Registered & Barcode Issued … Linear Code 128 barcode assigned"; the Ship page sends a fixed ETA "2-3 Business Days, by 5:00 PM" and facility "{city} Regional Gateway". Confirm the three collection windows and whether Cargo Veltrix accepts drop-off at a gateway. | 3.7, 3.12 |
 | 34 | **Help [confirm] answers:** same-day cut-off, damage reports "within 7 days" (CONTENT §8.2). Help, Contact and Quote heroes use Unsplash photos. | 3.9, 3.10, 4.2 |
 | 35 | **Contact / Quote reference:** "Average response under 30 minutes" is confirmed for callbacks only; confirm for messages. Quotes keep `QR-YYYY-#####` (the quote link and tracking search depend on `QR`); decide whether quotes get a `SC-` reference format. | 3.6, 3.10 |
-| 37 | **Legal facts for the owner and the lawyer:** {{JURISDICTION}} (governing law names "the country in which Ship Crest Way is registered" until known; TODO in `src/data/legalDocs.ts`); dimensional-weight divisor 5000 and 7-day claims window [confirm]; data-retention periods; liability limits; prohibited/restricted items; "we do not sell personal data"; the Cookie Policy lists the real cookie (`ngf.sid`, staff only), the storage keys and third-party services (Esri tiles, Nominatim, OSRM; fonts and photos are self-hosted since 2026-10-13). | 3.11 |
+| 37 | **Legal facts for the owner and the lawyer:** {{JURISDICTION}} (governing law names "the country in which Cargo Veltrix is registered" until known; TODO in `src/data/legalDocs.ts`); dimensional-weight divisor 5000 and 7-day claims window [confirm]; data-retention periods; liability limits; prohibited/restricted items; "we do not sell personal data"; the Cookie Policy lists the real cookie (`cv.sid`, staff only), the storage keys and third-party services (Esri tiles, Nominatim, OSRM; fonts and photos are self-hosted since 2026-10-13). | 3.11 |
 | 38 | **Documents:** no Proof of Delivery or Security Seal Record type yet; Shipping Label, Shipment Receipt and Certificate of Cargo Insurance titles to confirm (CONTENT §11); a shipment created without dimensions stores 12 × 12 × 12 in, which prints on its documents; the PDF is an image (text not selectable). | 3.12 |
-| 39 | **Admin Settings** still shows the U.S. "USDOT & Carrier Authority Number" field with an FMCSA hint. Rename it once you say which registration Ship Crest Way shows. `defaultFuelSurchargeRate` 8.5% is in no doc: confirm or clear. | 3.13 |
+| 39 | **Admin Settings** still shows the U.S. "USDOT & Carrier Authority Number" field with an FMCSA hint. Rename it once you say which registration Cargo Veltrix shows. `defaultFuelSurchargeRate` 8.5% is in no doc: confirm or clear. | 3.13 |
 | 41 | Public pages depend on some admin stylesheet rules, so the admin CSS stays in the main bundle. Follow-up (no visual change, needs its own parity check): move the shared rules to public styles and drop ~29 kB gzip of admin CSS for visitors. No owner decision needed. | 5.8 |
 | 42 | Quote conversion writes the converted shipment's first event with a `350.00` tariff fallback and the "Linear Code 128" wording (same as #33). | 6.2 |
 | 43 | **Manual device checks** on your phone (iPhone Safari, Android Chrome / Samsung Internet): tracking, Ship booking, country and phone pickers, mobile menu, maps, PDF/print, Contact and Callback. | 6.3 |
@@ -194,7 +194,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 2026-11-03 | Unknown paths (incl. `/admins`, `/admin/x`, `/admin-x`) get status 404 and the "Page not found" page (CONTENT §1.1a). |
 | 2026-11-03 | **Live chat (owner):** Smartsupp with this site's own account key (`SMARTSUPP_KEY`), public site only; named in the privacy policy. |
 | 2026-10-12 | Admin login shows the white logo (transparent PNG) on the dark photo above the card; Settings shows the admin console address read-only (owner). |
-| 2026-10-12 | Internal code names `--ngf-*`, `ngf-`, `ngf_*` and the cookie `ngf.sid` are **kept** (invisible to users; the cookie lives in `server/middleware/auth.ts`). |
+| 2026-10-12 | Internal code names `--cv-*`, `cv-`, `cv_*` and the cookie `cv.sid` are **kept** (invisible to users; the cookie lives in `server/middleware/auth.ts`). |
 | 2026-10-11 | Production responses are compressed (`compression`); `/assets/*` is cached for a year (`immutable`), `index.html` is `no-cache`, other static files for 1 hour. `@types/qrcode` is a runtime dependency because Hostinger installs with `NODE_ENV=production`. |
 | 2026-10-11 | Package images, payment requests and proof of payment: design and decisions D-1…D-9 in `docs/update.md`. |
 | 2026-09-30 | No demo data ships: mock shipments, seed, fake timeline and demo map dot removed (6.7). |
@@ -207,38 +207,28 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 2026-09-28 | Admin UI shows "Administrator"; new records store it; older "Super Admin" values are shown via `displayOperator`. |
 | 2026-09-27 | The server assigns every tracking ID: `POST /api/shipments` and quote conversion ignore any `trackingNumber` in the body. If the server fails, nothing is added locally and an error is shown. |
 | 2026-09-27 | Public `/api/track` only accepts IDs in the current format (`TRACKING_PREFIX` + 6 characters; 400 for anything else). |
-| 2026-09-26 | Piece labels use one format for every piece type: base ID + `-NN` (e.g. `SC7K2M9P-01`). A search for a piece label resolves to its parent. |
+| 2026-09-26 | Piece labels use one format for every piece type: base ID + `-NN` (e.g. `CV7K2M9P-01`). A search for a piece label resolves to its parent. |
 | 2026-09-26 | Keep the four service lines (Priority Express, Scheduled Linehaul/Freight, Vehicle Transport, Secure Vault). |
 | 2026-09-26 | Palette from the logo: Primary = graphite, Accent = brand red (500 = `#D3070B`), Ink 950 = `#141414`; Tailwind blues stay as the semantic info colour; in transit = info (blue), delivered = success (green). |
 | 2026-09-26 | All pages carry the brand, including admin and generated documents. |
 | 2026-09-26 | Admin runs on the same app, domain and API as the public site. The separate `ADMIN_PROXY_TARGET` mode is not used (#59). |
 | 2026-09-26 | Owner's source images are in `images/` at the project root and processed into `Public/` by `scripts/optimize-images.mjs`; licence records in `images/*/SOURCES.md`. Every card photo is a 1:1 square. Branded or unverified photos were replaced with free stock; each hero slot has its own photo. |
-| 2026-09-26 | Logo: transparent, white and icon versions are derived by `scripts/optimize-images.mjs --brand` until vector files are supplied (source `images/Ship Crest Way Logo.png`). |
+| 2026-09-26 | Logo: transparent, white and icon versions are derived by `scripts/optimize-images.mjs --brand` until vector files are supplied (source `images/Cargo Veltrix Logo.png`). |
 | 2026-09-26 | Public contact values resolve as: admin Settings (DB) → `src/config/brand.ts` → empty. Empty phone / address / social / licence values hide their element (`src/utils/useCompanyContact.ts`). |
 | 2026-09-26 | `DB_PATH`, `UPLOADS_DIR` and `/api/diag/storage` (admin-only) let production keep data outside the deploy folder (DEPLOYMENT §4). |
 
+## Needs owner (before launch)
+- Phone number, WhatsApp number and office address.
+- A new Smartsupp (live chat) key, then re-add Smartsupp to the privacy policy.
+- Lawyer review of the legal and insurance pages for this company.
+- Confirm the service claims: 24/7 desk, five continents, 30-minute callback, 7-day damage claims, gateway list.
+- A vector copy of the logo.
+
 ## Change log
-- 2026-12-27 `fix:` hero panel moves with the slides; phone/tablet hero photo is a banner above the text; public pages slide content in from left, right and bottom.
-- 2026-12-27 `feat:` 10 new Pexels photos; Home hero is now a 3-slide slider (replaces the planned hero globe for now); scroll reveals and small hover styling on Home.
-- 2026-12-27 `brand:` tracking and reference prefix changed from `PF` to `SC` (owner request).
-- 2026-12-27 `brand:` rebrand to Ship Crest Way: new logo and icons from `images/Logo.png`, info@shipcrestway.com, shipcrestway.com, default database `shipcrestway.db`. Colours unchanged.
 | Date | Task | Note |
 |---|---|---|
-| 2026-12-28 | `content:` Insurance Policy | New tab at `#/legal/insurance` with the owner's text; refund sentence published as non-refundable. Lawyer approval reported by the owner. |
-| 2026-12-27 | `fix:` www redirect | The server sends `www.shipcrestway.com` to `https://shipcrestway.com` with the same path (301; 308 for non-GET). Build passes; checked locally with Host headers. |
-| 2026-12-27 | **GitHub preparation** | Added README, CI workflow (install, build, test on Linux) and stricter `.gitignore`; corrected the repo address. |
-| 2026-12-27 | **Delivery time in Edit Shipment** | Optional time field beside the delivery date; typed times are saved as "by 9:00 PM". |
-| 2026-12-27 | **Admin-to-track-page check** | Quote conversion, Edit Shipment delivery date and Scanner events run through the admin console on a scratch database. History table now shows each scan's customer-facing message (it was never displayed); the quote-conversion message no longer contains the quote ID. |
-| 2026-12-27 | **Tracking history table + WhatsApp** | Owner reference: scan history as a Date / Time / Location / Tracking event table on Track Result. WhatsApp number added to `brand.ts` (shows on Contact and Track Result). |
-| 2026-12-27 | **Fix: made-up delivery dates** | New shipments, online bookings, converted quotes, holds and delays no longer fill in a placeholder delivery date or time; blank shows "To be confirmed". Records already saved with a placeholder keep it until edited. |
-| 2026-12-27 | Live chat key | Smartsupp key replaced with the one the owner supplied (`src/config/brand.ts`); loader unchanged. |
-| 2026-12-27 | **Track Result redesign** | Owner-requested layout from a reference screenshot: expected-delivery card, five-stage scan timeline, collapsible details / parties / route / images; payment section kept in view. New: `src/shared/trackingStages.ts` (+ test), `TrackResultSummary.css`, CONTENT §6.9. Removed from the page: hero banner, planned-milestone dates, progress rail, help banner. Old rules in `TrackResultPage.css` left in place (bundled with other pages' CSS). |
-| 2026-12-20 | **cPanel hosting (GreenGeeks)** | Added the `app.cjs` startup file and a `postinstall` guard for cPanel's `nodevenv`; DEPLOYMENT.md §3a. Build passes, `npm test` 67/67, production-mode run of `app.cjs` serves health, home, `/admin/` and login. |
-| 2026-12-18 | Pre-launch clean-up | Removed sample reviews, the admin "Quick presets"/example buttons and pre-filled sample values in the admin forms, the sample quote row style and old launch documents. |
-| 2026-12-18 | Rebrand | Name, logo, domain, email, ID prefixes and database file set to Ship Crest Way; live chat key replaced. |
-| 2026-12-13 | R.1–R.5 Customer reviews | Reviews page, form, API, `reviews` table and admin Reviews view. |
-
-Earlier entries are in git history.
+| 2026-12-28 | `brand:` inner page layouts | Diagonal-split banners and new desktop layouts on every inner page; About and Services sections reordered (`src/styles/veltrix-pages.css`). |
+| 2026-12-28 | `brand:` Cargo Veltrix | New name, domain, email, logo, palette, fonts, `CV` prefix, `cv` code prefix, database `cargoveltrix.db`, new photos, rewritten copy, restructured home page and new motion. WhatsApp number and live-chat key cleared. |
 
 ---
 
@@ -248,20 +238,20 @@ Earlier entries are in git history.
 
 **Routing.** No router library. `src/App.tsx` keeps `currentPage` in state and syncs it with `location.hash` (`#/services`, `#/track/:id`, `#/quote/:id`). `getInitialPage()` resolves the first paint synchronously; a `hashchange` effect handles the rest. `KNOWN_PAGES` is the allow-list. Admin: `isAdminPath()` (path `/admin/`, exact match) → always `admin`. On localhost, `#/admin` also opens admin; anywhere else `#/admin` falls back to Home. Any other path than `/` is unknown → `not-found` (NotFoundPage); the server answers those with status 404. The admin console code is a lazy-loaded chunk.
 
-**Frontend ↔ API.** `src/services/api.ts` holds relative `fetch('/api/...')` calls. `AdminDataProvider` (`src/context/AdminDataContext.tsx`) wraps the whole app but loads admin lists only with an admin session. Public tracking: quote IDs (`QR…`) first, then `GET /api/track/:id` (PII-masked). The public site reads company contact info from `GET /api/settings`. `simulationEngine` broadcasts across tabs through the localStorage key `ngf_live_shipment_stream`.
+**Frontend ↔ API.** `src/services/api.ts` holds relative `fetch('/api/...')` calls. `AdminDataProvider` (`src/context/AdminDataContext.tsx`) wraps the whole app but loads admin lists only with an admin session. Public tracking: quote IDs (`QR…`) first, then `GET /api/track/:id` (PII-masked). The public site reads company contact info from `GET /api/settings`. `simulationEngine` broadcasts across tabs through the localStorage key `cv_live_shipment_stream`.
 
 **Server progress.** `server/progress.ts` advances progress and the map position on every read. It imports `src/services/{routingEngine,planningEngine,geocodingService}.ts`, so those files are **shared with Node** and must stay DOM-free.
 
-**Tracking IDs.** Allocated only by `server/trackingIds.ts` via `src/shared/trackingId.ts` (`crypto.randomInt`); clients adopt the server's ID. Piece labels are `SCxxxxxx-NN`; `/api/track` normalises input (case, spaces, dashes) and resolves piece labels to their parent.
+**Tracking IDs.** Allocated only by `server/trackingIds.ts` via `src/shared/trackingId.ts` (`crypto.randomInt`); clients adopt the server's ID. Piece labels are `CVxxxxxx-NN`; `/api/track` normalises input (case, spaces, dashes) and resolves piece labels to their parent.
 
-**Admin auth.** A single shared password, checked with `bcrypt.compare` against `ADMIN_PASSWORD_HASH` (rate-limited to 20 per 15 min). It sets `req.session.isAdmin`. Session store is in memory: cookie `ngf.sid`, httpOnly, sameSite=lax, secure in production, 12 h, trust proxy 1. **Every restart or redeploy logs everyone out.** `requireAdminAuth` is a plain session check; CSRF protection relies on SameSite=lax.
+**Admin auth.** A single shared password, checked with `bcrypt.compare` against `ADMIN_PASSWORD_HASH` (rate-limited to 20 per 15 min). It sets `req.session.isAdmin`. Session store is in memory: cookie `cv.sid`, httpOnly, sameSite=lax, secure in production, 12 h, trust proxy 1. **Every restart or redeploy logs everyone out.** `requireAdminAuth` is a plain session check; CSRF protection relies on SameSite=lax.
 
-**DB.** `node:sqlite` (Node ≥ 22.5) at `DB_PATH`, or `<cwd>/data/shipcrestway.db` if unset. WAL mode, foreign keys on. The schema is created in `initDatabase()` with try/catch `ALTER` migrations (incl. `deleted_at_ts` for soft delete). Shipment delete is soft (trash); `/permanent` hard-deletes from the trash. Uploaded photos and proofs live in `UPLOADS_DIR` (`images/`, `proofs/`).
+**DB.** `node:sqlite` (Node ≥ 22.5) at `DB_PATH`, or `<cwd>/data/cargoveltrix.db` if unset. WAL mode, foreign keys on. The schema is created in `initDatabase()` with try/catch `ALTER` migrations (incl. `deleted_at_ts` for soft delete). Shipment delete is soft (trash); `/permanent` hard-deletes from the trash. Uploaded photos and proofs live in `UPLOADS_DIR` (`images/`, `proofs/`).
 
 **Fragile / worth knowing**
 - `/api/diag/storage` is admin-only and returns the server's data paths. Remove it after the Hostinger persistence check (#59).
 - **`GET /api/settings` is public** and returns the whole settings object, including `signatureStampUrl`, `signatoryName`, `defaultFuelSurchargeRate` and `hubSortStatus` once set. Consider returning only the public fields.
-- The session cookie name (`SESSION_COOKIE`), the logout `clearCookie` and the `ngf_live_shipment_stream` key must change together. Renaming them logs everyone out once.
+- The session cookie name (`SESSION_COOKIE`), the logout `clearCookie` and the `cv_live_shipment_stream` key must change together. Renaming them logs everyone out once.
 - Some `'New York'` and `'August 24, 2026'` fallback defaults remain in the server insert path (`server/routes/shipments.ts`) for bodies that omit them.
 - Schema columns (`*_state`, `*_zip`, `*_lbs`) are U.S.-shaped. They stay (rule 10); the worldwide work maps onto them.
 - `CreateShipmentView.tsx` (≈4,000 lines) and `DocumentCenterView.tsx` (≈2,000 lines): edit surgically.

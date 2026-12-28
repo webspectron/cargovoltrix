@@ -1,4 +1,4 @@
-# CLAUDE.md — Ship Crest Way Website
+# CLAUDE.md — Cargo Veltrix Website
 
 > This file is read automatically by Claude Code at the start of every session.
 > Keep it short, current and true. Detailed specs live in `/docs`.
@@ -25,31 +25,32 @@ Work the way a professional developer works on a client's production system:
 
 ## 1. What this project is
 
-**Ship Crest Way** is a **worldwide** logistics company. This repository is its website and operations
+**Cargo Veltrix** is a **worldwide** logistics company. This repository is its website and operations
 platform: a public site with live shipment tracking, quotes and bookings, plus a private admin console for
 shipments, tracking events, documents, quotes and messages.
 
 Every change must keep it:
-1. **On brand:** Ship Crest Way's own logo, colours, images and **original copy** (see `docs/BRAND_GUIDE.md`, `docs/CONTENT.md`).
+1. **On brand:** Cargo Veltrix's own logo, colours, images and **original copy** (see `docs/BRAND_GUIDE.md`, `docs/CONTENT.md`).
 2. **Worldwide:** hubs, maps, addresses, time zones and units work for any country, not one market.
 3. **Honest:** no invented facts, numbers, testimonials or contact details.
 4. **Light:** tasteful **3D and motion** that feel natural and smooth — never heavy (see `docs/MOTION_3D_SPEC.md`).
-5. **Deployable** from GitHub to **Hostinger** (Node.js app) on the Ship Crest Way domain (see `docs/DEPLOYMENT.md`).
+5. **Deployable** from GitHub to **Hostinger** (Node.js app) on the Cargo Veltrix domain (see `docs/DEPLOYMENT.md`).
 
 ## 2. Company facts (single source of truth)
 
 | Field | Value |
 |---|---|
-| Company name | Ship Crest Way (no apostrophe in text) |
-| Short name (UI) | Ship Crest Way |
-| Tagline | Ship Crest Way |
-| Primary email | info@shipcrestway.com |
-| Domain | shipcrestway.com |
+| Company name | Cargo Veltrix (no apostrophe in text) |
+| Short name (UI) | Cargo Veltrix |
+| Tagline | Global Logistics Solutions |
+| Primary email | info@cargoveltrix.com |
+| Domain | cargoveltrix.com |
 | Coverage | Worldwide |
-| Admin console URL | https://shipcrestway.com/admin/ (same Node app, same domain) |
-| Tracking ID prefix | `SC` — full ID is **exactly 8 characters**: `SC` + 6 characters (e.g. `SC7K2M9P`) |
-| Other references | `SC-TKT-`, `SC-INV-`, `SC-SL-` + 6 digits (BRAND_GUIDE §7) |
-| WhatsApp | +1 (940) 617-0740 (owner, 2026-12-27) |
+| Admin console URL | https://cargoveltrix.com/admin/ (same Node app, same domain) |
+| Tracking ID prefix | `CV` — full ID is **exactly 8 characters**: `CV` + 6 characters (e.g. `CV7K2M9P`) |
+| Other references | `CV-TKT-`, `CV-INV-`, `CV-SL-` + 6 digits (BRAND_GUIDE §7) |
+| WhatsApp | **TBD — ask the owner** |
+| Brand colours | Navy `#061438` and orange `#F85000`, from the logo |
 | Phone / HQ address | **TBD — ask the owner. Never invent real-looking numbers or addresses.** |
 
 These values live in `src/config/brand.ts`. If a fact is not in this table or in `docs/BRAND_GUIDE.md`, **ask** rather than invent it.
@@ -63,7 +64,7 @@ These values live in `src/config/brand.ts`. If a fact is not in this table or in
 - **Icons:** lucide-react. **Barcodes:** jsbarcode. **PDFs:** jspdf + html2canvas.
 - **Backend:** Express 5 (`server/`), SQLite via Node's built-in `node:sqlite` (**requires Node ≥ 22.5**),
   express-session auth, helmet, rate limiting.
-- **Admin:** served ONLY at the path **`/admin/`** on the main domain (`https://shipcrestway.com/admin/`), same app and API (`isAdminPath()` in `App.tsx` matches the pathname exactly against `ADMIN_PATH` from `src/config/brand.ts`; the server sends `index.html` there with `X-Robots-Tag: noindex`). `/admin` (no slash) gets a 301 to `/admin/`. The `#/admin` hash route must never open it in production; it works on localhost only.
+- **Admin:** served ONLY at the path **`/admin/`** on the main domain (`https://cargoveltrix.com/admin/`), same app and API (`isAdminPath()` in `App.tsx` matches the pathname exactly against `ADMIN_PATH` from `src/config/brand.ts`; the server sends `index.html` there with `X-Robots-Tag: noindex`). `/admin` (no slash) gets a 301 to `/admin/`. The `#/admin` hash route must never open it in production; it works on localhost only.
 - **Static assets folder is `Public/` (capital P)** — `vite.config.ts` sets `publicDir: 'Public'`. Do not rename it;
   Hostinger's Linux build is case-sensitive.
 
@@ -108,13 +109,13 @@ docs/             Project docs — read the relevant one before each phase
 8. **Don't touch** `.env`, the live database file, or `server/middleware/auth.ts` security logic unless the task
    is explicitly about them.
 9. **No demo data.** The demo shipments, quotes and documents were removed for launch (tracker 6.7). Don't add sample shipments or fake records back to the code or the production database.
-10. **Don't rename the database tables or columns.** The database file is `shipcrestway.db` (or `DB_PATH`); see DEPLOYMENT.md.
+10. **Don't rename the database tables or columns.** The database file is `cargoveltrix.db` (or `DB_PATH`); see DEPLOYMENT.md.
 11. After finishing a task: tick it in `PROJECT_TRACKER.md`, add a one-line entry to its **Change log**, and
     list anything that needs the owner's input under **Blocked / Needs owner**.
 
 ## 7. Conventions
 
-- CSS variables use the `--ngf-*` prefix; component classes use `ngf-`; browser-storage keys use `ngf_`.
+- CSS variables use the `--cv-*` prefix; component classes use `cv-`; browser-storage keys use `cv_`.
 - Brand strings live in **one place**: `src/config/brand.ts` (name, legal name, emails, domain, social links,
   tracking prefix). Import from it — no hard-coded brand strings in components.
 - Tracking IDs are generated by **one shared function** (see BRAND_GUIDE.md §7) used by both server and client.

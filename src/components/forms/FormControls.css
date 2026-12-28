@@ -1,25 +1,25 @@
 /* Shared international form controls: country picker, phone input, unit toggle */
 
-.ngf-country-select {
+.cv-country-select {
   position: relative;
   width: 100%;
 }
 
-.ngf-country-select input {
+.cv-country-select input {
   width: 100%;
   padding-right: 2.25rem;
 }
 
-.ngf-country-chevron {
+.cv-country-chevron {
   position: absolute;
   right: 0.75rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--ngf-slate-500);
+  color: var(--cv-slate-500);
   pointer-events: none;
 }
 
-.ngf-country-list {
+.cv-country-list {
   position: absolute;
   z-index: 50;
   top: calc(100% + 4px);
@@ -30,97 +30,97 @@
   margin: 0;
   padding: 0.25rem;
   list-style: none;
-  background: var(--ngf-white);
-  border: 1px solid var(--ngf-slate-200);
-  border-radius: var(--ngf-radius-md);
-  box-shadow: var(--ngf-shadow-lg);
+  background: var(--cv-white);
+  border: 1px solid var(--cv-slate-200);
+  border-radius: var(--cv-radius-md);
+  box-shadow: var(--cv-shadow-lg);
 }
 
-.ngf-country-option {
+.cv-country-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.5rem 0.625rem;
-  border-radius: var(--ngf-radius-sm);
+  border-radius: var(--cv-radius-sm);
   font-size: 0.875rem;
-  color: var(--ngf-ink-900);
+  color: var(--cv-ink-900);
   cursor: pointer;
 }
 
-.ngf-country-option small {
+.cv-country-option small {
   font-size: 0.6875rem;
-  color: var(--ngf-slate-500);
+  color: var(--cv-slate-500);
   flex-shrink: 0;
 }
 
-.ngf-country-option.active {
-  background: var(--ngf-accent-50);
+.cv-country-option.active {
+  background: var(--cv-accent-50);
 }
 
-.ngf-country-option.selected span {
+.cv-country-option.selected span {
   font-weight: 700;
 }
 
-.ngf-country-empty {
+.cv-country-empty {
   padding: 0.5rem 0.625rem;
   font-size: 0.875rem;
-  color: var(--ngf-slate-500);
+  color: var(--cv-slate-500);
 }
 
-.ngf-phone-input {
+.cv-phone-input {
   display: grid;
   grid-template-columns: minmax(96px, 7.5rem) 1fr;
   gap: 0.5rem;
   width: 100%;
 }
 
-.ngf-phone-input .ngf-phone-code {
+.cv-phone-input .cv-phone-code {
   min-width: 0;
   padding-right: 0.25rem;
 }
 
-.ngf-phone-input .ngf-phone-number {
+.cv-phone-input .cv-phone-number {
   min-width: 0;
 }
 
-.ngf-phone-hint {
+.cv-phone-hint {
   grid-column: 1 / -1;
   font-size: 0.75rem;
-  color: var(--ngf-warning-700);
+  color: var(--cv-warning-700);
 }
 
-.ngf-unit-toggle {
+.cv-unit-toggle {
   display: inline-flex;
-  border: 1px solid var(--ngf-slate-200);
+  border: 1px solid var(--cv-slate-200);
   border-radius: 9999px;
   padding: 2px;
-  background: var(--ngf-white);
+  background: var(--cv-white);
 }
 
-.ngf-unit-toggle button {
+.cv-unit-toggle button {
   border: none;
   background: transparent;
   border-radius: 9999px;
   padding: 0.3rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--ngf-slate-600);
+  color: var(--cv-slate-600);
   cursor: pointer;
 }
 
-.ngf-unit-toggle button.active {
-  background: var(--ngf-ink-900);
-  color: var(--ngf-white);
+.cv-unit-toggle button.active {
+  background: var(--cv-ink-900);
+  color: var(--cv-white);
 }
 
-.ngf-unit-toggle button:focus-visible {
-  outline: 2px solid var(--ngf-accent-500);
+.cv-unit-toggle button:focus-visible {
+  outline: 2px solid var(--cv-accent-500);
   outline-offset: 1px;
 }
 
 /* A form section heading with the unit toggle on the right */
-.ngf-heading-with-units {
+.cv-heading-with-units {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,7 +128,7 @@
   flex-wrap: wrap;
 }
 
-.ngf-field-optional {
+.cv-field-optional {
   font-weight: 500;
-  color: var(--ngf-slate-500);
+  color: var(--cv-slate-500);
 }

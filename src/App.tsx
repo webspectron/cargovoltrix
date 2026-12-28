@@ -85,9 +85,9 @@ const DEFAULT_DESCRIPTION =
 
 const PAGE_META: Record<string, PageMeta> = {
   home: { title: `${COMPANY} | Worldwide Express, Freight & Secure Cargo`, description: DEFAULT_DESCRIPTION },
-  track: { title: `Track a Shipment | ${COMPANY}`, description: `Enter your 8-character ${COMPANY_SHORT} tracking ID to see live milestones, location and delivery status.` },
+  track: { title: `Track My Cargo | ${COMPANY}`, description: `Enter your 8-character ${COMPANY_SHORT} tracking ID to see live milestones, location and delivery status.` },
   services: { title: `Logistics Services | ${COMPANY}`, description: 'Priority express, scheduled air, ocean and road freight, vehicle shipping and secure high-value transport, worldwide.' },
-  quote: { title: `Get a Rate Quote | ${COMPANY}`, description: "Tell us what you're moving and where. A logistics coordinator will send your rate." },
+  quote: { title: `Price My Shipment | ${COMPANY}`, description: "Tell us what you're moving and where. A logistics coordinator will send your rate." },
   ship: { title: `Book a Shipment | ${COMPANY}`, description: 'Book a pickup, build a multi-piece shipment and get your tracking ID in minutes.' },
   about: { title: `About Us | ${COMPANY}`, description: `Who we are, how we work and why shippers around the world trust ${COMPANY_SHORT} with cargo that matters.` },
   locations: { title: `Global Network | ${COMPANY}`, description: `The gateways and trade lanes that connect ${COMPANY_SHORT} shipments across Europe, the Middle East, Asia, the Americas and Oceania.` },
@@ -451,13 +451,13 @@ function MainAppContent() {
   }
 
   return (
-    <div className="ngf-app-shell">
+    <div className="cv-app-shell">
       <Header
         activePage={currentPage}
         onNavigate={handleNavigate}
       />
 
-      <main className="ngf-main-view" ref={revealRoot}>
+      <main className="cv-main-view" ref={revealRoot}>
         {isTrackSearching ? (
           <TrackingLoadingScreen query={trackSearchQuery} />
         ) : (

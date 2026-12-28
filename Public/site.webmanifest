@@ -1,11 +1,11 @@
 {
-  "name": "Ship Crest Way",
-  "short_name": "Ship Crest Way",
-  "description": "Ship Crest Way moves express parcels, freight, vehicles and high-value cargo worldwide, with one tracking ID, live milestones and signed proof of delivery.",
+  "name": "Cargo Veltrix",
+  "short_name": "Cargo Veltrix",
+  "description": "Cargo Veltrix ships parcels, freight, vehicles and valuables worldwide by sea, air and road, with live tracking and signed delivery.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#181818",
+  "theme_color": "#040E2C",
   "icons": [
     {
       "src": "/brand/icon-192.png?v=9",

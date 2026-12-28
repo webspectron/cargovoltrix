@@ -316,7 +316,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   // STEP 7 / Creation State
   // ----------------------------------------------------
   // Set from the server's response on create: the server assigns every tracking ID
-  // (BRAND_GUIDE §7). Until then the UI shows the SC······ placeholder.
+  // (BRAND_GUIDE §7). Until then the UI shows the CV······ placeholder.
   const [generatedTrackingNumber, setGeneratedTrackingNumber] = useState<string>('');
   const [createdShipmentRecord, setCreatedShipmentRecord] = useState<Shipment | null>(null);
   const [isCopied, setIsCopied] = useState(false);
@@ -529,7 +529,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
       finalPrice
     };
     try {
-      localStorage.setItem('ngf_admin_shipment_draft', JSON.stringify(draftData));
+      localStorage.setItem('cv_admin_shipment_draft', JSON.stringify(draftData));
       setDraftSavedToast('Draft manifest saved to local session.');
       setTimeout(() => setDraftSavedToast(null), 3000);
     } catch {
@@ -580,7 +580,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
       }
     }
     setIsCreatingShipment(true);
-    // Piece labels (SCxxxxxx-NN) are stamped from the server-assigned ID in createShipment.
+    // Piece labels (CVxxxxxx-NN) are stamped from the server-assigned ID in createShipment.
     const formattedPieces = shipmentType === 'Vehicle'
       ? [
           {
@@ -1196,7 +1196,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   // MAIN MULTI-STEP WORKSPACE VIEW
   // ----------------------------------------------------
   return (
-    <div className="ngf-create-shipment-workspace">
+    <div className="cv-create-shipment-workspace">
       {draftSavedToast && (
         <div className="draft-saved-toast animate-fade-in">
           <CheckCircle2 size={16} className="text-emerald" />
@@ -1639,7 +1639,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
           {/* ---------------------------------------------------- */}
           {currentStep === 3 && (
             <div className="step-inner-content animate-fade-in">
-              <div className="ngf-heading-with-units admin-units-bar">
+              <div className="cv-heading-with-units admin-units-bar">
                 <span className="dim-label">Weights and dimensions in</span>
                 <UnitToggle />
               </div>
@@ -2593,7 +2593,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                             </span>
                           </div>
                           <div className="opt-radio-circle">
-                            {petIsBrachycephalic && <span className="opt-radio-dot" style={{ backgroundColor: '#D3070B' }} />}
+                            {petIsBrachycephalic && <span className="opt-radio-dot" style={{ backgroundColor: '#C74300' }} />}
                           </div>
                         </div>
                         <p className="opt-desc">

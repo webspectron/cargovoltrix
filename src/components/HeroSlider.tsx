@@ -8,27 +8,27 @@ import './HeroSlider.css';
 const SLIDES: { image: SiteImageName; alt: string; badge: string; title: string; highlight: string; text: string }[] = [
   {
     image: 'hero-home',
-    alt: 'A loaded container ship crossing open water, seen from above',
-    badge: 'WORLDWIDE LOGISTICS NETWORK',
-    title: 'Fast • Safe •',
-    highlight: 'Reliable',
-    text: 'Express parcels, freight, vehicles and high-value cargo, moved across borders by a team that answers, with one tracking ID from pickup to signed delivery.'
+    alt: 'A busy container port at sunset',
+    badge: 'GLOBAL LOGISTICS SOLUTIONS',
+    title: 'Cargo with',
+    highlight: 'momentum.',
+    text: 'Parcels, freight, vehicles and valuables carried between continents, followed on a single tracking ID until someone signs for them.'
   },
   {
     image: 'services-hero',
-    alt: 'A loaded container ship sailing on calm, clear water',
-    badge: 'AIR · OCEAN · ROAD',
-    title: 'Every mode. Every border.',
-    highlight: 'One accountable team.',
-    text: 'Air, ocean and road departures on fixed schedules. Consolidated or dedicated, with one booking, one tracking ID and one invoice.'
+    alt: 'An aerial view of ships loading at a container terminal',
+    badge: 'SEA · SKY · ROAD',
+    title: 'Ships, planes and trucks,',
+    highlight: 'planned as one.',
+    text: 'We line up sea, air and road legs under a single booking, whether you share the space or take all of it.'
   },
   {
     image: 'track-hero',
-    alt: 'A courier unloading parcels from a van at a warehouse',
-    badge: 'LIVE TRACKING',
-    title: 'Visibility at every',
-    highlight: 'checkpoint.',
-    text: 'Every scan, hand-off and customs milestone appears on your tracking page as it happens. No chasing, no guesswork.'
+    alt: 'Two warehouse staff carrying boxes down a racking aisle',
+    badge: 'SHIPMENT VISIBILITY',
+    title: 'Know where it is,',
+    highlight: 'leg by leg.',
+    text: 'Scans, departures and customs releases land on your tracking page as they happen, so you never have to ask around.'
   }
 ];
 
@@ -37,7 +37,7 @@ const SWIPE_PX = 50;
 
 interface HeroSliderProps {
   onNavigate: (page: string) => void;
-  /** Panel shown beside the slide text; it re-enters with each slide. */
+  /** Dock shown along the bottom of the hero (the quick tracking bar). */
   children: React.ReactNode;
 }
 
@@ -103,7 +103,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate, children }) 
       ))}
       <div className="corp-hero-overlay" />
 
-      <div className="ngf-container-wide corp-hero-inner">
+      <div className="cv-container-wide corp-hero-inner">
         <div className="corp-hero-content animate-fade-in" {...engage}>
           <div className="hero-slide-stack" aria-live={playing ? 'off' : 'polite'}>
             {SLIDES.map((slide, i) => {
@@ -116,7 +116,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate, children }) 
                   </div>
                   <Title className="corp-hero-title">
                     {slide.title} <br />
-                    <span className="ngf-highlight">{slide.highlight}</span>
+                    <span className="cv-highlight">{slide.highlight}</span>
                   </Title>
                   <p className="corp-hero-subtitle">{slide.text}</p>
                 </div>
@@ -127,12 +127,12 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate, children }) 
           <div className="corp-hero-cta-row">
             <button type="button" className="btn-corp-primary" onClick={() => onNavigate('quote')}>
               <Calculator size={18} />
-              <span>Get a Rate Quote</span>
+              <span>Price My Shipment</span>
               <ArrowRight size={16} />
             </button>
             <button type="button" className="btn-corp-ghost" onClick={() => onNavigate('track')}>
               <Search size={18} />
-              <span>Track a Shipment</span>
+              <span>Track My Cargo</span>
             </button>
           </div>
 
@@ -159,8 +159,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate, children }) 
           </div>
         </div>
 
-        {/* Keyed by slide, so the panel slides in again from the left each time. */}
-        <div key={index} className="hero-panel-motion" {...engage}>
+        <div className="hero-dock" {...engage}>
           {children}
         </div>
       </div>

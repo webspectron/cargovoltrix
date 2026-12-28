@@ -29,8 +29,8 @@ test('UK sort code and US routing number', () => {
 test('email, https link, phone, SWIFT, cashtag, handle', () => {
   assert.equal(validateEmail('pay@example.com').ok, true);
   assert.equal(validateEmail('pay@example').ok, false);
-  assert.equal(validateHttpsUrl('https://paypal.me/shipcrestway').ok, true);
-  assert.equal(validateHttpsUrl('http://paypal.me/shipcrestway').ok, false);
+  assert.equal(validateHttpsUrl('https://paypal.me/cargoveltrix').ok, true);
+  assert.equal(validateHttpsUrl('http://paypal.me/cargoveltrix').ok, false);
   assert.equal(validateHttpsUrl('javascript:alert(1)').ok, false);
   assert.equal(value(validatePhone('+1 (555) 010-0000')), '+15550100000');
   assert.equal(validatePhone('12345').ok, false);
@@ -74,9 +74,9 @@ test('validatePaymentDetails: required, either/or, normalising, unknown keys dro
   const missing = validatePaymentDetails('uk_bank', { accountName: 'X' });
   assert.ok(!missing.ok && missing.errors.sortCode && missing.errors.bankName);
 
-  const zelle = validatePaymentDetails('zelle', { accountName: 'Ship Crest Way' });
+  const zelle = validatePaymentDetails('zelle', { accountName: 'Cargo Veltrix' });
   assert.ok(!zelle.ok && /email or Zelle phone/.test(zelle.errors._form));
-  assert.ok(validatePaymentDetails('zelle', { accountName: 'Ship Crest Way', phone: '+1 555 010 0000' }).ok);
+  assert.ok(validatePaymentDetails('zelle', { accountName: 'Cargo Veltrix', phone: '+1 555 010 0000' }).ok);
 
   const paypalWrongHost = validatePaymentDetails('paypal', { link: 'https://evil.example/paypal.me' });
   assert.ok(!paypalWrongHost.ok && paypalWrongHost.errors.link);
@@ -87,12 +87,12 @@ test('validatePaymentDetails: required, either/or, normalising, unknown keys dro
   const badNet = validatePaymentDetails('usdt', { network: 'Dogecoin', address: 'x' });
   assert.ok(!badNet.ok && badNet.errors.network);
 
-  const wire = validatePaymentDetails('intl_wire', { beneficiary: 'Ship Crest Way', bankName: 'B', swift: 'NWBKGB2L', country: 'United Kingdom', iban: 'GB82WEST12345698765433' });
+  const wire = validatePaymentDetails('intl_wire', { beneficiary: 'Cargo Veltrix', bankName: 'B', swift: 'NWBKGB2L', country: 'United Kingdom', iban: 'GB82WEST12345698765433' });
   assert.ok(!wire.ok && wire.errors.iban);
 });
 
 test('customerMethodView: link, QR, warning and note per type', () => {
-  const cash = customerMethodView('cashapp', { cashtag: '$ParcelPay', accountName: 'Ship Crest Way' });
+  const cash = customerMethodView('cashapp', { cashtag: '$ParcelPay', accountName: 'Cargo Veltrix' });
   assert.deepEqual(cash.link, { label: 'Open Cash App', url: 'https://cash.app/$ParcelPay' });
   const usdt = customerMethodView('usdt', { network: 'TRC20 (Tron)', address: 'TJRabPrwbZy45sbavfcjinPJC18kjpRTv8' }, 'USDT (main wallet)');
   assert.equal(usdt.label, 'USDT (main wallet)');

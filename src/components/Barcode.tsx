@@ -32,7 +32,7 @@ export const Barcode: React.FC<BarcodeProps> = ({
           width,
           height,
           displayValue,
-          font: 'JetBrains Mono, monospace',
+          font: 'IBM Plex Mono, monospace',
           fontSize,
           fontOptions: '600',
           textMargin: 6,
@@ -47,7 +47,7 @@ export const Barcode: React.FC<BarcodeProps> = ({
   }, [value, width, height, displayValue, fontSize, lineColor, background]);
 
   return (
-    <div className={`ngf-barcode-container ${className}`} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div className={`cv-barcode-container ${className}`} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center' }}>
       <svg ref={svgRef} />
     </div>
   );

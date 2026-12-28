@@ -39,8 +39,8 @@ interface ServiceTier {
 const SERVICE_TIERS: ServiceTier[] = [
   {
     id: 'priority-courier',
-    name: 'Priority Express Courier',
-    summary: 'Our fastest door-to-door service for urgent documents and parcels, worldwide.',
+    name: 'Veltrix Express',
+    summary: 'The quickest way we move urgent parcels and papers, to addresses around the world.',
     highlights: [
       'Same-day collection when booked before the cut-off',
       'Fastest available air routing',
@@ -60,8 +60,8 @@ const SERVICE_TIERS: ServiceTier[] = [
   },
   {
     id: 'scheduled-freight',
-    name: 'Scheduled Freight & Linehaul',
-    summary: 'Air, ocean and road freight on fixed departures, built for regular volumes and predictable transit.',
+    name: 'Global Freight Forwarding',
+    summary: 'Air, sea and road capacity on set departure days, planned around volumes that repeat.',
     highlights: [
       'Air freight consolidations',
       'Ocean FCL and LCL',
@@ -80,8 +80,8 @@ const SERVICE_TIERS: ServiceTier[] = [
   },
   {
     id: 'vehicle-shipping',
-    name: 'Vehicle Shipping & Transport',
-    summary: 'International and domestic shipping for cars, motorcycles and fleet vehicles.',
+    name: 'Vehicle Logistics',
+    summary: 'Cars, bikes and fleets moved at home or across oceans.',
     highlights: [
       'Container or RoRo shipping',
       'Enclosed carrier option',
@@ -99,8 +99,8 @@ const SERVICE_TIERS: ServiceTier[] = [
   },
   {
     id: 'secure-vault',
-    name: 'Secure Vault & High-Value',
-    summary: 'Sealed, tamper-evident transport with restricted hand-offs for valuables and sensitive cargo.',
+    name: 'High-Security Cargo',
+    summary: 'Sealed carriage and tightly controlled hand-offs for cargo you cannot afford to lose.',
     highlights: [
       'Tamper-evident sealed pouches and cases',
       'Restricted, named hand-offs',
@@ -127,7 +127,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Controlled hand-offs, priority customs lodgement and temperature-sensitive handling on request.',
     bullets: ['Temperature-sensitive handling (on request)', 'Sealed chain of custody', 'Priority customs lodgement'],
     image: 'industry-healthcare',
-    alt: 'Gloved hands holding a sealed vaccine shipment box'
+    alt: 'A laboratory worker handling sample vials'
   },
   {
     id: 'technology',
@@ -136,7 +136,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Secure vault options, protected packing guidance and signature-only release.',
     bullets: ['Secure vault option', 'Anti-static, protected packing guidance', 'Signature-only release'],
     image: 'industry-technology',
-    alt: 'Server rack with network cables and status lights'
+    alt: 'A technician working on a circuit board'
   },
   {
     id: 'automotive',
@@ -145,7 +145,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Parts express to keep lines moving, plus complete vehicle shipping.',
     bullets: ['Line-side parts express', 'Vehicle export & import documentation', 'Enclosed and container shipping'],
     image: 'industry-automotive',
-    alt: 'Aerial view of rows of new cars waiting for shipment'
+    alt: 'Robotic arms assembling a car on a production line'
   },
   {
     id: 'commercial',
@@ -154,7 +154,7 @@ const INDUSTRIES: { id: string; title: string; icon: React.ReactNode; desc: stri
     desc: 'Scheduled consolidations, cross-border e-commerce and linked returns.',
     bullets: ['Multi-piece shipments under one ID', 'Scheduled consolidations', 'Simple returns with linked tracking'],
     image: 'industry-ecommerce',
-    alt: 'Parcels stacked inside a delivery van'
+    alt: 'A courier handing flat parcel boxes to a customer'
   }
 ];
 
@@ -168,10 +168,10 @@ const ADD_ONS: { title: string; body: string; icon: React.ReactNode; tone: strin
 
 // CONTENT.md §3.5 (step text reuses §2.3)
 const PROCESS: { title: string; body: string }[] = [
-  { title: 'Digital Booking & Labels', body: `Book online or with a coordinator. You get your 8-character ${COMPANY_SHORT} tracking ID and a barcode label for every piece straight away.` },
-  { title: 'Gateway Scan', body: 'We collect from your door, weigh and scan every piece at the origin gateway, and prepare the export and customs documents.' },
-  { title: 'Linehaul & Border Crossing', body: 'Your cargo travels on the fastest suitable lane: air, ocean or road. Customs clearance and each transfer are logged live.' },
-  { title: 'Signed Proof of Delivery', body: 'Final-mile delivery to the door, with a signed digital proof of delivery sent to you the moment it lands.' }
+  { title: 'Digital Booking & Labels', body: `Book online or with our team and receive an 8-character ${COMPANY_SHORT} tracking ID plus a barcode label for each piece.` },
+  { title: 'Gateway Scan', body: 'Your cargo is collected, weighed and scanned at the first gateway while we assemble the export paperwork.' },
+  { title: 'Linehaul & Border Crossing', body: 'Sea, air or road, whichever suits the deadline and the budget, with every transfer and customs step logged.' },
+  { title: 'Signed Proof of Delivery', body: 'The last mile ends with a signature, and the digital proof of delivery reaches you straight away.' }
 ];
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialServiceId = '', serviceRequest = 0 }) => {
@@ -192,31 +192,31 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
   const activeIndustry = INDUSTRIES.find((ind) => ind.id === activeIndustryTab) || INDUSTRIES[0];
 
   return (
-    <div className="ngf-page-services">
+    <div className="cv-page-services">
       {/* =========================================================================
           1. HERO (CONTENT.md §3)
           ========================================================================= */}
       <section className="services-hero-section">
         <ResponsiveImage
           name="services-hero"
-          alt="A loaded container ship sailing on calm, clear water"
+          alt="An aerial view of ships loading at a container terminal"
           eager
           sizes="100vw"
           className="services-hero-media"
           imgClassName="services-hero-img"
         />
         <div className="services-hero-overlay" />
-        <div className="ngf-container-wide services-hero-inner">
+        <div className="cv-container-wide services-hero-inner">
           <div className="services-hero-badge animate-fade-in">
             <span className="services-badge-dot" />
             <span>OUR SERVICES</span>
           </div>
 
           <h1 className="services-hero-title animate-fade-in">
-            Every mode. Every border. <br /><span className="services-highlight-accent">One accountable team.</span>
+            Ships, planes and trucks, <br /><span className="services-highlight-accent">planned as one.</span>
           </h1>
           <p className="services-hero-sub animate-fade-in">
-            Choose the speed, security and mode that fit your cargo. We'll handle the route, the paperwork and the hand-offs.
+            Pick how fast, how secure and by which mode. We take care of routing, paperwork and transfers.
           </p>
 
           <div className="services-hero-stats-row animate-fade-in">
@@ -244,10 +244,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
           2. SERVICE TIERS (CONTENT.md §3.1)
           ========================================================================= */}
       <section id="service-tiers" className="services-explorer-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="section-center-header">
             <span className="section-eyebrow">SERVICE TIERS</span>
-            <h2>Choose a service to see how it works</h2>
+            <h2>Select a service for the details</h2>
             <div className="section-header-line" />
           </div>
 
@@ -296,7 +296,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
                     className="btn-corp-primary"
                     onClick={() => onNavigate('quote')}
                   >
-                    <span>Get a Rate Quote</span>
+                    <span>Price My Shipment</span>
                     <ArrowRight size={16} />
                   </button>
                   <button
@@ -304,7 +304,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
                     className="btn-corp-ghost"
                     onClick={() => onNavigate('track')}
                   >
-                    <span>Track a Shipment</span>
+                    <span>Track My Cargo</span>
                   </button>
                 </div>
               </div>
@@ -338,13 +338,109 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
       </section>
 
       {/* =========================================================================
+          4. INDUSTRIES (CONTENT.md §3.3)
+          ========================================================================= */}
+      <section className="services-industry-section">
+        <div className="cv-container-wide">
+          <div className="section-center-header">
+            <span className="section-eyebrow">INDUSTRIES</span>
+            <h2>Experience with your kind of goods</h2>
+            <div className="section-header-line" />
+          </div>
+
+          <div className="industry-tabs-row">
+            {INDUSTRIES.map((ind) => (
+              <button
+                key={ind.id}
+                type="button"
+                className={`industry-pill-btn ${ind.id === activeIndustryTab ? 'active' : ''}`}
+                onClick={() => setActiveIndustryTab(ind.id)}
+                aria-pressed={ind.id === activeIndustryTab}
+              >
+                {ind.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="industry-showcase-card animate-fade-in">
+            <div key={activeIndustry.id} className="ind-card-grid">
+              <div className="ind-card-left">
+                <div className="ind-icon-title-row">
+                  <div className="ind-icon-box">{activeIndustry.icon}</div>
+                  <div>
+                    <h3>{activeIndustry.title}</h3>
+                  </div>
+                </div>
+                <p className="ind-desc">{activeIndustry.desc}</p>
+
+                <div className="ind-capabilities-list">
+                  {activeIndustry.bullets.map((cap) => (
+                    <div key={cap} className="ind-cap-row">
+                      <CheckCircle2 size={16} className="text-emerald" />
+                      <span>{cap}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="ind-cta-row">
+                  <button
+                    type="button"
+                    className="btn-corp-primary"
+                    onClick={() => onNavigate('quote')}
+                  >
+                    <span>Price My Shipment</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="ind-card-right">
+                <div className="ind-visual-box">
+                  <ResponsiveImage
+                    name={activeIndustry.image}
+                    alt={activeIndustry.alt}
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="ind-visual-media"
+                    imgClassName="ind-showcase-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          6. PROCESS STRIP (CONTENT.md §3.5)
+          ========================================================================= */}
+      <section className="services-lifecycle-section">
+        <div className="cv-container-wide">
+          <div className="lifecycle-header">
+            <span className="lifecycle-eyebrow">HOW IT WORKS</span>
+            <h3>The journey of a shipment with {COMPANY_SHORT}</h3>
+            <p>Four checkpoints on one route, each one recorded under your tracking ID.</p>
+          </div>
+
+          <div className="lifecycle-steps-grid">
+            {PROCESS.map((step, i) => (
+              <div key={step.title} className="lifecycle-step-card">
+                <span className="step-num font-mono">{String(i + 1).padStart(2, '0')}</span>
+                <h4>{step.title}</h4>
+                <p>{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           3. COMPARISON TABLE (CONTENT.md §3.2)
           ========================================================================= */}
       <section className="services-matrix-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="section-center-header">
             <span className="section-eyebrow">COMPARE</span>
-            <h2>Compare speed and capability</h2>
+            <h2>Side-by-side comparison</h2>
             <div className="section-header-line" />
           </div>
 
@@ -396,86 +492,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
       </section>
 
       {/* =========================================================================
-          4. INDUSTRIES (CONTENT.md §3.3)
-          ========================================================================= */}
-      <section className="services-industry-section">
-        <div className="ngf-container-wide">
-          <div className="section-center-header">
-            <span className="section-eyebrow">INDUSTRIES</span>
-            <h2>Solutions tailored to your industry</h2>
-            <div className="section-header-line" />
-          </div>
-
-          <div className="industry-tabs-row">
-            {INDUSTRIES.map((ind) => (
-              <button
-                key={ind.id}
-                type="button"
-                className={`industry-pill-btn ${ind.id === activeIndustryTab ? 'active' : ''}`}
-                onClick={() => setActiveIndustryTab(ind.id)}
-                aria-pressed={ind.id === activeIndustryTab}
-              >
-                {ind.title}
-              </button>
-            ))}
-          </div>
-
-          <div className="industry-showcase-card animate-fade-in">
-            <div key={activeIndustry.id} className="ind-card-grid">
-              <div className="ind-card-left">
-                <div className="ind-icon-title-row">
-                  <div className="ind-icon-box">{activeIndustry.icon}</div>
-                  <div>
-                    <h3>{activeIndustry.title}</h3>
-                  </div>
-                </div>
-                <p className="ind-desc">{activeIndustry.desc}</p>
-
-                <div className="ind-capabilities-list">
-                  {activeIndustry.bullets.map((cap) => (
-                    <div key={cap} className="ind-cap-row">
-                      <CheckCircle2 size={16} className="text-emerald" />
-                      <span>{cap}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="ind-cta-row">
-                  <button
-                    type="button"
-                    className="btn-corp-primary"
-                    onClick={() => onNavigate('quote')}
-                  >
-                    <span>Get a Rate Quote</span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
-              </div>
-
-              <div className="ind-card-right">
-                <div className="ind-visual-box">
-                  <ResponsiveImage
-                    name={activeIndustry.image}
-                    alt={activeIndustry.alt}
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="ind-visual-media"
-                    imgClassName="ind-showcase-img"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           5. ADD-ONS (CONTENT.md §3.4)
           ========================================================================= */}
       <section className="services-addons-section">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="section-center-header">
             <span className="section-eyebrow">ADD-ONS</span>
-            <h2>Extra care when you need it</h2>
+            <h2>Add-ons for particular cargo</h2>
             <div className="section-header-line" />
           </div>
 
@@ -495,37 +518,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
       </section>
 
       {/* =========================================================================
-          6. PROCESS STRIP (CONTENT.md §3.5)
-          ========================================================================= */}
-      <section className="services-lifecycle-section">
-        <div className="ngf-container-wide">
-          <div className="lifecycle-header">
-            <span className="lifecycle-eyebrow">HOW IT WORKS</span>
-            <h3>How every shipment moves through {COMPANY_SHORT}</h3>
-            <p>Four stages, one tracking ID, and full visibility from the first scan to the final signature.</p>
-          </div>
-
-          <div className="lifecycle-steps-grid">
-            {PROCESS.map((step, i) => (
-              <div key={step.title} className="lifecycle-step-card">
-                <span className="step-num font-mono">{String(i + 1).padStart(2, '0')}</span>
-                <h4>{step.title}</h4>
-                <p>{step.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           7. CTA (CONTENT.md §3.6)
           ========================================================================= */}
       <section className="services-bottom-cta">
-        <div className="ngf-container-wide">
+        <div className="cv-container-wide">
           <div className="services-cta-card">
             <div className="services-cta-content">
-              <h2>Ready to ship with {COMPANY_SHORT}?</h2>
-              <p>Get a rate in minutes, or talk to a coordinator about your lane.</p>
+              <h2>Put your cargo in motion with {COMPANY_SHORT}?</h2>
+              <p>Ask for a rate, or talk your route through with our team.</p>
             </div>
 
             <div className="services-cta-actions">
@@ -534,7 +534,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, initialS
                 className="btn-corp-primary"
                 onClick={() => onNavigate('quote')}
               >
-                <span>Get a Quote</span>
+                <span>Get My Rate</span>
                 <ArrowRight size={16} />
               </button>
 

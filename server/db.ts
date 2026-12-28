@@ -16,7 +16,7 @@ export const dataDir = process.env.DB_PATH
   ? path.dirname(process.env.DB_PATH)
   : path.join(process.cwd(), 'data');
 
-export const DB_FILE = 'shipcrestway.db';
+export const DB_FILE = 'cargoveltrix.db';
 
 // The admin-subdomain deployment runs in proxy mode (ADMIN_PROXY_TARGET, see server/index.ts)
 // and never touches a database — every route file still does a static `import { db } from
@@ -370,7 +370,7 @@ export function initDatabase() {
   try { db.exec(`ALTER TABLE shipments ADD COLUMN handling_requirements_json TEXT;`); } catch (e) {}
   try { db.exec(`ALTER TABLE shipments ADD COLUMN pickup_window TEXT;`); } catch (e) {}
   try { db.exec(`ALTER TABLE shipments ADD COLUMN internal_pricing_note TEXT;`); } catch (e) {}
-  // Returns (BRAND_GUIDE §7): a return is its own shipment row with its own SC ID.
+  // Returns (BRAND_GUIDE §7): a return is its own shipment row with its own CV ID.
   // return_leg_json on the original points at it; return_of_tracking on the return points back.
   try { db.exec(`ALTER TABLE shipments ADD COLUMN return_leg_json TEXT;`); } catch (e) {}
   try { db.exec(`ALTER TABLE shipments ADD COLUMN return_of_tracking TEXT;`); } catch (e) {}

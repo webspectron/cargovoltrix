@@ -71,7 +71,7 @@ export const HomeNetworkMap: React.FC<HomeNetworkMapProps> = ({ activeCode, onSe
       const b = getGateway(to);
       if (!a || !b) return;
       L.polyline(greatCircleSegments([a.lat, a.lng], [b.lat, b.lng]), {
-        color: '#D3070B',
+        color: '#C74300',
         weight: 2,
         opacity: 0.7,
         dashArray: '6, 8',
