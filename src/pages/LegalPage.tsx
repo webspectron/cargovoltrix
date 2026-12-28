@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Shield, FileText, Lock, Eye, Cookie } from 'lucide-react';
+import { Shield, ShieldCheck, FileText, Lock, Eye, Cookie } from 'lucide-react';
 import { useCompanyContact } from '../utils/useCompanyContact';
 import { LEGAL_LAST_UPDATED, legalDocs, type LegalDocId } from '../data/legalDocs';
 import './LegalPage.css';
@@ -13,11 +13,12 @@ const DOC_ICONS: Record<LegalDocId, React.ElementType> = {
   privacy: Lock,
   terms: FileText,
   'shipping-terms': Shield,
+  insurance: ShieldCheck,
   cookies: Cookie,
   accessibility: Eye
 };
 
-// CONTENT §13: Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy · Accessibility
+// CONTENT §13: Privacy Policy · Terms of Service · Shipping Terms · Insurance Policy · Cookie Policy · Accessibility
 export const LegalPage: React.FC<LegalPageProps> = ({ initialSection = 'privacy', onNavigate }) => {
   // Contact values from Settings/brand.ts; an empty address leaves its sentence out.
   const { email, address } = useCompanyContact();

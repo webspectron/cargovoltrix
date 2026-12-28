@@ -48,7 +48,7 @@ Spelling: International/British English (see BRAND_GUIDE §3).
 | Locations | Global Network \| Ship Crest Way | The gateways and trade lanes that connect Ship Crest Way shipments across Europe, the Middle East, Asia, the Americas and Oceania. |
 | Help | Help Centre \| Ship Crest Way | Answers on tracking, booking, customs, documents and deliveries. |
 | Contact | Contact Us \| Ship Crest Way | Talk to a Ship Crest Way coordinator, any time zone, any day. |
-| Legal | Policies \| Ship Crest Way | Privacy, terms of service, shipping terms and accessibility. |
+| Legal | Policies \| Ship Crest Way | Privacy, terms of service, shipping terms, insurance and accessibility. |
 
 ### 1.1a Page not found (404) (added 2026-10-12, **owner to confirm**)
 Shown for any address the site doesn't have (the server answers with status 404).
@@ -608,7 +608,7 @@ No photo shows the Ship Crest Way name or any other company's branding, so the a
 `hero-globe-fallback` is produced in Prompt 24 from the 3D globe.
 
 ## 13. Legal pages: structure (plain-language draft; **lawyer review required before launch**)
-Tabs: **Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy · Accessibility**
+Tabs: **Privacy Policy · Terms of Service · Shipping Terms · Insurance Policy · Cookie Policy · Accessibility**
 
 - **Privacy Policy:** who we are ({{LEGAL_NAME}}, {{HQ_ADDRESS}}, {{EMAIL}}) · what we collect (sender/recipient details, shipment data, contact messages, basic analytics) · why (to carry shipments, customs, support, legal duties) · public tracking masks names and addresses · who we share with (carriers, agents, customs authorities, only as needed) · international transfers · how long we keep it · your rights (access, correction, deletion, objection) under applicable law, e.g. Nigeria's NDPA 2023, UK/EU GDPR · contact for privacy requests.
 - **Terms of Service:** acceptance · use of the website and tracking · accounts and quotes · payment and invoicing · limitation of liability · governing law: {{JURISDICTION}}.
@@ -617,7 +617,7 @@ Tabs: **Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy ·
 - **Accessibility:** commitment to WCAG 2.2 AA · reduced-motion support · how to report a barrier ({{EMAIL}}).
 
 ### 13.1 Draft text (added 2026-09-29 with 3.11, **lawyer review required**)
-The text below is rendered from `src/data/legalDocs.ts`; change both together. Page H1: `Legal`. Each tab shows `Last updated: 29 September 2026`. The Head-office sentence is left out while {{HQ_ADDRESS}} is empty. {{JURISDICTION}} is not shown: the governing-law clause names "the country in which Ship Crest Way is registered" until it is confirmed (TODO in the code). Differences from the outline above: no analytics are installed, so Privacy and Cookies say so; Cookies also lists the browser-storage keys and the third-party services the pages load.
+The text below is rendered from `src/data/legalDocs.ts`; change both together. Page H1: `Legal`. Each tab shows `Last updated: 28 December 2026`. The Head-office sentence is left out while {{HQ_ADDRESS}} is empty. {{JURISDICTION}} is not shown: the governing-law clause names "the country in which Ship Crest Way is registered" until it is confirmed (TODO in the code). Differences from the outline above: no analytics are installed, so Privacy and Cookies say so; Cookies also lists the browser-storage keys and the third-party services the pages load.
 
 **Privacy Policy**
 1. *Who we are.*
@@ -683,6 +683,35 @@ The text below is rendered from `src/data/legalDocs.ts`; change both together. P
    Tell us within 7 days of delivery. Include your tracking ID, a description of the problem, photos of the goods and the packaging, and proof of value (for example the commercial invoice). We will open a claim and keep you updated.
 10. *Return to sender.*
    If a shipment cannot be delivered or cleared through customs, we contact the sender. It may be returned at the sender's cost; a return gets its own tracking ID.
+
+**Insurance Policy** (text supplied by the owner, 2026-12-28)
+1. *Insuring your cargo.*
+   At Ship Crest Way, we strongly recommend insuring your cargo to protect against potential risks during transit. Cargo insurance provides essential coverage for loss, damage, or theft of your goods while they are in our care or under transportation.
+2. *Mandatory insurance.*
+   All shipments must be fully insured before dispatch. This mandatory insurance helps ensure your cargo receives the highest level of care and attention throughout the journey.
+3. *What cargo insurance covers.*
+   Our cargo insurance protects the declared value of your goods plus associated shipping costs. It covers risks such as:
+   - Loss of cargo
+   - Physical damage during handling or transit
+   - Theft
+   Coverage is available for all modes of transport we offer, including Air Logistics, Sea Freight, Land/Road Freight, and Rail Freight.
+4. *Maximum declared value and premiums.*
+   You can insure your cargo up to a maximum declared value (currently up to US$50,000 per shipment, subject to change). Please contact us for higher-value shipments.
+   Insurance premiums are calculated based on the declared value of the goods, the route, and the mode of transport.
+5. *Why insurance is important.*
+   In the logistics and freight industry, insurance provides peace of mind by reducing financial risks associated with loss, damage, or unexpected events in the supply chain. It helps safeguard your business and ensures smooth continuity of operations.
+6. *Who pays for shipping insurance.*
+   The buyer (importer) is generally responsible for paying the insurance premium. However, the seller or shipper can arrange the insurance on behalf of the buyer. In case of any claim, our team will assist with the claims process.
+7. *Refund policy on insurance.*
+   Please note that the insurance premium is non-refundable once the shipment has arrived. Insurance is a protective service and cannot be refunded upon successful delivery.
+8. *Limitations.*
+   Certain items may have restrictions or require additional underwriting (e.g., high-value electronics, perishables, hazardous materials, or fragile goods). Our team will advise you during the quoting process.
+9. *How to insure your shipment.*
+   - Provide your cargo details when requesting a quote.
+   - Declare the accurate value of your goods.
+   - Opt for insurance during booking.
+   - Pay the insurance premium together with your freight charges.
+   Our experienced team is ready to help you choose the right level of protection for your shipment.
 
 **Cookie Policy**
 1. *Cookies we use.*

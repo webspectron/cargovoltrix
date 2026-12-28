@@ -4,7 +4,7 @@
 
 import { COMPANY_SHORT, DOMAIN, LEGAL_NAME } from '../config/brand';
 
-export type LegalDocId = 'privacy' | 'terms' | 'shipping-terms' | 'cookies' | 'accessibility';
+export type LegalDocId = 'privacy' | 'terms' | 'shipping-terms' | 'insurance' | 'cookies' | 'accessibility';
 
 /** A paragraph, or a bulleted list when it is an array. */
 export type LegalBlock = string | string[];
@@ -23,7 +23,7 @@ export interface LegalDoc {
 }
 
 /** Shown on every legal page. Update it whenever the text below changes. */
-export const LEGAL_LAST_UPDATED = '29 September 2026';
+export const LEGAL_LAST_UPDATED = '28 December 2026';
 
 // TODO(owner + lawyer): {{JURISDICTION}} — the country where the company (LEGAL_NAME) is
 // registered. Until it is known the governing-law clause below names no country (nothing is
@@ -218,6 +218,80 @@ export function legalDocs({ email, address }: LegalContact): LegalDoc[] {
           heading: 'Return to sender',
           body: [
             'If a shipment cannot be delivered or cleared through customs, we contact the sender. It may be returned at the sender\'s cost; a return gets its own tracking ID.'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'insurance',
+      label: 'Insurance Policy',
+      title: 'Insurance Policy',
+      sections: [
+        {
+          heading: 'Insuring your cargo',
+          body: [
+            `At ${COMPANY_SHORT}, we strongly recommend insuring your cargo to protect against potential risks during transit. Cargo insurance provides essential coverage for loss, damage, or theft of your goods while they are in our care or under transportation.`
+          ]
+        },
+        {
+          heading: 'Mandatory insurance',
+          body: [
+            'All shipments must be fully insured before dispatch. This mandatory insurance helps ensure your cargo receives the highest level of care and attention throughout the journey.'
+          ]
+        },
+        {
+          heading: 'What cargo insurance covers',
+          body: [
+            'Our cargo insurance protects the declared value of your goods plus associated shipping costs. It covers risks such as:',
+            [
+              'Loss of cargo',
+              'Physical damage during handling or transit',
+              'Theft'
+            ],
+            'Coverage is available for all modes of transport we offer, including Air Logistics, Sea Freight, Land/Road Freight, and Rail Freight.'
+          ]
+        },
+        {
+          heading: 'Maximum declared value and premiums',
+          body: [
+            'You can insure your cargo up to a maximum declared value (currently up to US$50,000 per shipment, subject to change). Please contact us for higher-value shipments.',
+            'Insurance premiums are calculated based on the declared value of the goods, the route, and the mode of transport.'
+          ]
+        },
+        {
+          heading: 'Why insurance is important',
+          body: [
+            'In the logistics and freight industry, insurance provides peace of mind by reducing financial risks associated with loss, damage, or unexpected events in the supply chain. It helps safeguard your business and ensures smooth continuity of operations.'
+          ]
+        },
+        {
+          heading: 'Who pays for shipping insurance',
+          body: [
+            'The buyer (importer) is generally responsible for paying the insurance premium. However, the seller or shipper can arrange the insurance on behalf of the buyer. In case of any claim, our team will assist with the claims process.'
+          ]
+        },
+        {
+          heading: 'Refund policy on insurance',
+          body: [
+            'Please note that the insurance premium is non-refundable once the shipment has arrived. Insurance is a protective service and cannot be refunded upon successful delivery.'
+          ]
+        },
+        {
+          heading: 'Limitations',
+          body: [
+            'Certain items may have restrictions or require additional underwriting (e.g., high-value electronics, perishables, hazardous materials, or fragile goods). Our team will advise you during the quoting process.'
+          ]
+        },
+        {
+          heading: 'How to insure your shipment',
+          body: [
+            [
+              'Provide your cargo details when requesting a quote.',
+              'Declare the accurate value of your goods.',
+              'Opt for insurance during booking.',
+              'Pay the insurance premium together with your freight charges.'
+            ],
+            'Our experienced team is ready to help you choose the right level of protection for your shipment.'
           ]
         }
       ]

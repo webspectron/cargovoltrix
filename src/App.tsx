@@ -93,7 +93,7 @@ const PAGE_META: Record<string, PageMeta> = {
   locations: { title: `Global Network | ${COMPANY}`, description: `The gateways and trade lanes that connect ${COMPANY_SHORT} shipments across Europe, the Middle East, Asia, the Americas and Oceania.` },
   help: { title: `Help Centre | ${COMPANY}`, description: 'Answers on tracking, booking, customs, documents and deliveries.' },
   contact: { title: `Contact Us | ${COMPANY}`, description: `Talk to a ${COMPANY_SHORT} coordinator, any time zone, any day.` },
-  legal: { title: `Policies | ${COMPANY}`, description: 'Privacy, terms of service, shipping terms and accessibility.' },
+  legal: { title: `Policies | ${COMPANY}`, description: 'Privacy, terms of service, shipping terms, insurance and accessibility.' },
   reviews: { title: `Customer Reviews | ${COMPANY}`, description: `Read what customers say about shipping with ${COMPANY}, and share your own experience. Our team checks every review before it appears.` },
 };
 
